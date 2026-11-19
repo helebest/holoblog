@@ -13,10 +13,6 @@
       @apply text-foreground mb-3;
     }
 
-    h3 {
-      @apply italic;
-    }
-
     p,
     strong,
     ol,
@@ -28,7 +24,11 @@
     }
 
     a {
-      @apply text-foreground hover:text-accent wrap-break-word decoration-dashed underline-offset-4 focus-visible:no-underline;
+      @apply text-accent decoration-accent/40 hover:decoration-accent wrap-break-word decoration-1 underline-offset-4 transition-colors focus-visible:no-underline;
+    }
+
+    a.heading-link {
+      @apply text-muted-foreground hover:text-accent;
     }
 
     ul {
@@ -44,7 +44,7 @@
     }
 
     img {
-      @apply border-border mx-auto border;
+      @apply border-border mx-auto rounded-lg border;
     }
 
     img[role="button"] {
@@ -94,15 +94,20 @@
     }
 
     code {
-      @apply bg-muted/75 text-foreground rounded p-1 wrap-break-word before:content-none after:content-none;
+      @apply bg-muted/60 text-foreground rounded px-1.5 py-0.5 text-[0.875em] font-normal wrap-break-word before:content-none after:content-none;
     }
 
     .astro-code code {
-      @apply flex-[1_0_100%] bg-inherit p-0;
+      @apply flex-[1_0_100%] bg-inherit p-0 text-[1em];
     }
 
     blockquote {
-      @apply border-s-accent/80 wrap-break-word opacity-80;
+      @apply border-s-muted-foreground/40 bg-muted/30 text-foreground/85 rounded-e-md py-0.5 ps-5 pe-4 font-normal wrap-break-word not-italic;
+
+      p::before,
+      p::after {
+        content: none;
+      }
     }
 
     details:not(.callout) {
@@ -120,11 +125,16 @@
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
-    @apply outline-border flex border bg-(--shiki-light-bg) text-(--shiki-light) [&_span]:text-(--shiki-light);
+    @apply outline-border bg-code-background flex rounded-lg border text-(--shiki-light) [&_span]:text-(--shiki-light);
   }
 
   html[data-theme="dark"] .astro-code {
-    @apply bg-(--shiki-dark-bg) text-(--shiki-dark) [&_span]:text-(--shiki-dark);
+    @apply bg-code-background text-(--shiki-dark) [&_span]:text-(--shiki-dark);
+  }
+
+  /* Soften bright, light-background figures on the dark theme. */
+  html[data-theme="dark"] .app-prose img {
+    filter: brightness(0.88);
   }
 
   /* Styles for Shiki transformers */

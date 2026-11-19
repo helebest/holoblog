@@ -6,6 +6,13 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @layer base {
+  html {
+    /*
+     * CJK fonts have no italic face; never let the browser fake one by
+     * slanting the glyphs. Latin text still uses real italics when available.
+     */
+    font-synthesis-style: none;
+  }
   * {
     @apply border-border outline-accent/75;
     scrollbar-width: auto;
@@ -31,7 +38,7 @@
 }
 
 @utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+  @apply decoration-accent underline decoration-2 underline-offset-8;
 }
 
 :target {
