@@ -5,8 +5,11 @@ import config from "@/config";
 
 export const BLOG_PATH = "src/data/blog";
 
+// 排除任意层级中以下划线 `_` 开头的文件与目录
+export const CONTENT_GLOB_PATTERN = ["**/*.{md,mdx}", "!**/_*", "!**/_*/**"];
+
 const posts = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` }),
+  loader: glob({ pattern: CONTENT_GLOB_PATTERN, base: `./${BLOG_PATH}` }),
   schema: ({ image }) =>
     z.object({
       author: z.string().default(config.site.author),
@@ -31,7 +34,7 @@ const posts = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/pages" }),
+  loader: glob({ pattern: CONTENT_GLOB_PATTERN, base: "./src/content/pages" }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
