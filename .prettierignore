@@ -1,0 +1,19 @@
+# Ignore everything
+/*
+
+# Except these files & folders
+!/src
+!/public
+!/.github
+!tsconfig.json
+!astro.config.ts
+!site.config.ts
+!package.json
+!.prettierrc
+!eslint.config.js
+!README.md
+!CONTRIBUTING.md
+!.vscode
+
+# Ignore MDX files
+*.mdx

@@ -1,0 +1,8 @@
+---
+// 在每篇文章页的分享链接之后、上下篇导航之前渲染，可用于挂载评论系统或作者卡片。
+import type { CollectionEntry } from "astro:content";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+};
+---
