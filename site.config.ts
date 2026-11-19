@@ -2,11 +2,11 @@ import { defineSiteConfig } from "./src/types/config";
 
 export default defineSiteConfig({
   site: {
-    url: "https://example.com/",
-    title: "我的博客",
+    url: "https://blog.i-am-holo.top/",
+    title: "Holo's Blog",
     description: "一个简洁、响应式、注重阅读体验与 SEO 的个人中文博客。",
-    author: "作者名",
-    profile: "https://example.com/about",
+    author: "Holo",
+    profile: "https://blog.i-am-holo.top/about",
     ogImage: "default-og.png",
     lang: "zh-CN",
     timezone: "Asia/Shanghai",
@@ -28,8 +28,17 @@ export default defineSiteConfig({
     toc: true,
   },
   socials: [
-    { name: "github", url: "https://github.com/your-username" },
-    { name: "mail", url: "mailto:author@example.com" },
+    { name: "x", url: "https://x.com/helebest", linkTitle: "Holo 的 X" },
+    {
+      name: "mail",
+      url: "mailto:helebest@gmail.com",
+      linkTitle: "向 Holo 发送邮件",
+    },
+    {
+      name: "github",
+      url: "https://github.com/helebest",
+      linkTitle: "Holo 的 GitHub",
+    },
   ],
   shareLinks: [
     { name: "x", url: "https://x.com/intent/post?url=" },
