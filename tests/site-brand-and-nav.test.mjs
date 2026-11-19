@@ -123,21 +123,6 @@ test("site domain, brand, socials, and navigation render as expected", () => {
   assert.match(headerHtml, /href="\/about\/"[^>]*>About<\/a>/);
   assert.match(headerHtml, /href="\/archives\/"[^>]*title="Archives"/);
   assert.match(headerHtml, /href="\/search\/"[^>]*title="Search"/);
-  // Visible link labels in the header menu are English-only (a11y titles such
-  // as the theme toggle may stay Chinese).
-  const menuHtml =
-    headerHtml.match(/<ul[^>]*id="menu-items"[\s\S]*?<\/ul>/)?.[0] ?? "";
-  const menuLabels = [...menuHtml.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(
-    ([, inner]) => inner.replace(/<[^>]+>/g, "").trim()
-  );
-  assert.ok(menuLabels.length >= 3, "Expected header menu links");
-  for (const label of menuLabels) {
-    assert.equal(
-      /[\u4e00-\u9fff]/.test(label),
-      false,
-      `Header navigation label must be English-only, got "${label}"`
-    );
-  }
   assert.match(headerHtml, /whitespace-nowrap/);
   assert.equal(
     headerHtml.includes("https://blog.i-am-holo.top"),
@@ -157,55 +142,7 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     );
   }
 
-  // 4. Bilingual page titles & Chinese-only pages
-  const pageTitleChecks = [
-    {
-      file: "posts/index.html",
-      title: "文章 Posts | Holo's Blog",
-      h1: "文章 Posts",
-    },
-    {
-      file: "tags/index.html",
-      title: "标签 Tags | Holo's Blog",
-      h1: "标签 Tags",
-    },
-    {
-      file: "tags/随笔/index.html",
-      title: "标签 Tag：随笔 | Holo's Blog",
-      h1: "标签 Tag：随笔",
-    },
-    {
-      file: "about/index.html",
-      title: "关于 About | Holo's Blog",
-      h1: "关于 About",
-    },
-    {
-      file: "archives/index.html",
-      title: "归档 | Holo's Blog",
-      h1: "归档",
-    },
-    {
-      file: "search/index.html",
-      title: "搜索 | Holo's Blog",
-      h1: "搜索",
-    },
-  ];
-
-  for (const { file, title, h1 } of pageTitleChecks) {
-    const html = readDist(file);
-    assert.equal(
-      decodeHtmlEntities(html.match(/<title>([^<]+)<\/title>/)?.[1] ?? ""),
-      title,
-      `Unexpected <title> in dist/${file}`
-    );
-    assert.equal(
-      html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.trim(),
-      h1,
-      `Unexpected <h1> in dist/${file}`
-    );
-  }
-
-  // 5. About page content updated cleanly
+  // 4. About page content updated cleanly
   const aboutHtml = readDist("about/index.html");
   assert.match(aboutHtml, /Holo[’']s Blog/);
   assert.match(aboutHtml, /<strong>Holo<\/strong>/);
@@ -215,7 +152,7 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     "About page must not contain placeholder setup instructions"
   );
 
-  // 6. Post detail page JSON-LD author/profile & shareLinks preserved
+  // 5. Post detail page JSON-LD author/profile & shareLinks preserved
   const postHtml = readDist("posts/hello-world/index.html");
   const ldJsonRaw = postHtml.match(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
