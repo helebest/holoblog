@@ -1,0 +1,42 @@
+name: Automerge
+
+# This workflow only runs from the default branch (main). It becomes active
+# after this file has been merged to main. GITHUB_TOKEN merges do not trigger
+# further workflows; that is accepted.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  check_run:
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    name: automerge
+    if: >
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'pull_request')
+      ||
+      (github.event_name == 'check_run' &&
+       github.event.check_run.name != 'automerge' &&
+       github.event.check_run.check_suite.app.slug != '' &&
+       !contains(github.event.check_run.name, 'Automerge'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout automerge script
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Decide and maybe squash-merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: "0"
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha || github.event.check_run.head_sha }}
+        run: bash .github/scripts/automerge.sh

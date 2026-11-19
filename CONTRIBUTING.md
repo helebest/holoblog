@@ -8,8 +8,9 @@
 - 推荐工作流：
   1. 从最新的 `main` 分支拉出新分支（如 `post/my-new-article`、`fix/typo-about`、`feat/custom-style`）。
   2. 在特性分支上完成修改并提交。
-  3. 提交前在本地运行 `pnpm install && pnpm build`（以及 `pnpm lint`），确认类型检查与构建全部通过。
-  4. 推送分支到远端并在仓库发起 Pull Request，等待审核通过后合并到 `main`。
+  3. 提交前在本地运行 `pnpm install && pnpm build`（以及 `pnpm lint` 与 `pnpm format:check`），确认类型检查与构建全部通过。
+  4. 推送分支到远端并在仓库发起 Pull Request。不要直接向 `main` 推送。
+  5. CI 全绿、且没有未解决的 review 评论后，符合条件的 PR 会自动 squash merge 到 `main`（见第 6 节）。
 
 ## 2. 文章和图片放哪
 
@@ -85,11 +86,24 @@ featured: false
 
 ## 5. 本地验证
 
-提交 PR 前请确认以下命令均无报错：
+提交 PR 前请确认以下命令均无报错（与 CI 中的检查一致；CI 还会做去品牌扫描）：
 
 ```bash
-pnpm install
-pnpm build
+pnpm install --frozen-lockfile
 pnpm lint
 pnpm format:check
+pnpm test
+pnpm build
 ```
+
+`pnpm build` 已包含 `astro check`。
+
+## 6. CI 与自动合并
+
+- **所有改动都必须通过 Pull Request 合入，禁止直接推送 `main`。**
+- 针对 `main` 的 PR 以及推送到 `main` 的提交会跑 GitHub Actions 工作流 `CI`（job 名称：`CI / build`），包括：依赖安装、去品牌检查（除 `LICENSE` 版权声明外不得出现上游主题原名，大小写与是否带连字符均算）、`pnpm lint`、`pnpm format:check`、`pnpm test`、`pnpm build`（含 `astro check`）。
+- **在 CI 全绿、并且没有未解决的 review 评论（unresolved review threads）之后，带 `automerge` 标签的 PR 会自动 squash merge，并在合并后删除分支。** 外部检查（如 CodeRabbit）也计入「全绿」。Codex 等以评论形式给出的 review **不是** status check，因此不会单独挡住 CI；但合并前必须处理完未解决的 review 评论，否则自动合并工作流会跳过该 PR。
+- 本仓库是免费私有仓库，无法启用 branch protection / ruleset，也不能打开 GitHub 原生 auto-merge（`allow_auto_merge` 不可用）。因此自动合并由 GitHub Actions 工作流 `Automerge` 执行，而不是 `gh pr merge --auto`。
+- **如何开启自动合并：** 给针对 `main` 的、非 draft、同仓库分支的 PR 打上 `automerge` 标签。不要对来自 fork 的 PR 使用该标签（工作流会忽略 fork PR）。
+- 工作流会再次校验当前 head SHA 与检查时所见 SHA 一致，避免合并过期提交。使用 `GITHUB_TOKEN` 合并后，不会再触发后续工作流，这是已知且可接受的限制。
+- `Automerge` 工作流必须位于默认分支 `main` 才会生效。该工作流合入 `main` 之前，请手动 squash merge（仍须 CI 全绿、review 评论已处理）。
