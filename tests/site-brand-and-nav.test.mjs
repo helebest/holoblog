@@ -33,7 +33,7 @@ function decodeHtmlEntities(text) {
     .replaceAll("&amp;", "&");
 }
 
-test("site domain, brand, socials, and bilingual navigation render as expected", () => {
+test("site domain, brand, socials, and navigation render as expected", () => {
   const pnpmCmd = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
   try {
     execFileSync(pnpmCmd, ["build"], {
@@ -99,7 +99,7 @@ test("site domain, brand, socials, and bilingual navigation render as expected",
     /<loc>https:\/\/blog\.i-am-holo\.top\/posts\/<\/loc>/
   );
 
-  // 3. Homepage metadata, relative internal navigation, socials, and bilingual nav
+  // 3. Homepage metadata, relative internal navigation, socials, and English nav
   const indexHtml = readDist("index.html");
   assert.equal(
     decodeHtmlEntities(indexHtml.match(/<title>([^<]+)<\/title>/)?.[1] ?? ""),
@@ -118,11 +118,26 @@ test("site domain, brand, socials, and bilingual navigation render as expected",
   const headerHtml = indexHtml.match(/<header[\s\S]*?<\/header>/)?.[0] ?? "";
   assert.ok(headerHtml.length > 0, "Expected <header> in dist/index.html");
   assert.match(headerHtml, /href="\/"[^>]*>Holo(&#39;|')s Blog<\/a>/);
-  assert.match(headerHtml, /href="\/posts\/"[^>]*>文章 Posts<\/a>/);
-  assert.match(headerHtml, /href="\/tags\/"[^>]*>标签 Tags<\/a>/);
-  assert.match(headerHtml, /href="\/about\/"[^>]*>关于 About<\/a>/);
-  assert.match(headerHtml, /href="\/archives\/"[^>]*title="归档"/);
-  assert.match(headerHtml, /href="\/search\/"[^>]*title="搜索"/);
+  assert.match(headerHtml, /href="\/posts\/"[^>]*>Posts<\/a>/);
+  assert.match(headerHtml, /href="\/tags\/"[^>]*>Tags<\/a>/);
+  assert.match(headerHtml, /href="\/about\/"[^>]*>About<\/a>/);
+  assert.match(headerHtml, /href="\/archives\/"[^>]*title="Archives"/);
+  assert.match(headerHtml, /href="\/search\/"[^>]*title="Search"/);
+  // Visible link labels in the header menu are English-only (a11y titles such
+  // as the theme toggle may stay Chinese).
+  const menuHtml =
+    headerHtml.match(/<ul[^>]*id="menu-items"[\s\S]*?<\/ul>/)?.[0] ?? "";
+  const menuLabels = [...menuHtml.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(
+    ([, inner]) => inner.replace(/<[^>]+>/g, "").trim()
+  );
+  assert.ok(menuLabels.length >= 3, "Expected header menu links");
+  for (const label of menuLabels) {
+    assert.equal(
+      /[\u4e00-\u9fff]/.test(label),
+      false,
+      `Header navigation label must be English-only, got "${label}"`
+    );
+  }
   assert.match(headerHtml, /whitespace-nowrap/);
   assert.equal(
     headerHtml.includes("https://blog.i-am-holo.top"),

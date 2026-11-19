@@ -2,12 +2,13 @@ import type { UIStrings } from "../types";
 
 export default {
   nav: {
-    home: "首页",
-    posts: "文章 Posts",
-    tags: "标签 Tags",
-    about: "关于 About",
-    archives: "归档",
-    search: "搜索",
+    // Header & breadcrumb navigation stays in English by design.
+    home: "Home",
+    posts: "Posts",
+    tags: "Tags",
+    about: "About",
+    archives: "Archives",
+    search: "Search",
   },
   post: {
     publishedAt: "发布于",
