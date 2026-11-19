@@ -1,5 +1,5 @@
 ---
-title: 关于 About
+title: About
 description: 关于 Holo's Blog 与作者 Holo 的简要介绍。
 ---
 
