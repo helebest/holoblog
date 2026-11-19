@@ -1,6 +1,5 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconUnderline from "@/assets/icons/IconUnderline.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
@@ -50,7 +49,7 @@ const isActive = (path: string) => {
   >
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:shrink-0 sm:leading-none md:text-2xl"
+      class="absolute py-1 font-mono text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:shrink-0 sm:leading-none md:text-2xl"
     >
       {site.title}
     </a>
@@ -72,7 +71,7 @@ const isActive = (path: string) => {
       </button>
       <ul
         id="menu-items"
-        class="[&>li>a]:hover:text-accent mt-4 hidden w-48 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:items-center sm:gap-x-2.5 sm:gap-y-0 md:gap-x-4 sm:[&>li]:flex sm:[&>li]:h-8 sm:[&>li]:items-center [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium [&>li>a]:whitespace-nowrap sm:[&>li>a]:px-1.5 sm:[&>li>a]:py-1 sm:[&>li>a]:text-sm md:[&>li>a]:px-2 md:[&>li>a]:text-base"
+        class="[&>li>a]:hover:text-accent mt-4 hidden w-48 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:items-center sm:gap-x-2.5 sm:gap-y-0 md:gap-x-4 sm:[&>li]:flex sm:[&>li]:h-8 sm:[&>li]:items-center [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-mono [&>li>a]:font-medium [&>li>a]:whitespace-nowrap sm:[&>li>a]:px-1.5 sm:[&>li>a]:py-1 sm:[&>li>a]:text-sm md:[&>li>a]:px-2 md:[&>li>a]:text-base"
       >
         <li class="col-span-2">
           <a
@@ -113,9 +112,9 @@ const isActive = (path: string) => {
                 <IconArchive class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" />
                 <span class="sm:sr-only">{t.nav.archives}</span>
                 {isActive("/archives") && (
-                  <IconUnderline
+                  <span
                     aria-hidden="true"
-                    class="scale-125 max-sm:hidden sm:absolute sm:bottom-0 sm:w-6"
+                    class="bg-accent h-0.5 w-5 rounded-full max-sm:hidden sm:absolute sm:-bottom-1 sm:left-1/2 sm:-translate-x-1/2"
                   />
                 )}
               </LinkButton>
@@ -134,9 +133,9 @@ const isActive = (path: string) => {
                 <IconSearch class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" />
                 <span class="sr-only">{t.nav.search}</span>
                 {isActive("/search") && (
-                  <IconUnderline
+                  <span
                     aria-hidden="true"
-                    class="absolute bottom-0 w-6 scale-125 max-sm:inset-s-2"
+                    class="bg-accent absolute -bottom-1 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full"
                   />
                 )}
               </LinkButton>

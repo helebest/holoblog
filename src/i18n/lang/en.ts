@@ -36,7 +36,7 @@ export default {
   },
   footer: {
     copyright: "Copyright",
-    allRightsReserved: "All rights reserved.",
+    allRightsReserved: "All rights reserved",
   },
   pages: {
     tagTitle: "Tag",

@@ -13,12 +13,12 @@ const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 const { title, description, ...props } = data;
 ---
 
-<li class="my-6">
+<li class="border-border group border-b py-6 last:border-b-0">
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
     class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
+      "inline-block text-lg leading-snug font-semibold sm:text-xl",
+      "group-hover:text-accent transition-colors",
       "focus-visible:no-underline focus-visible:underline-offset-0",
     ]}
   >
@@ -26,6 +26,8 @@ const { title, description, ...props } = data;
       {title}
     </Heading>
   </a>
-  <Datetime {...props} />
-  <p>{description}</p>
+  <Datetime {...props} class="mt-1.5" />
+  <p class="text-muted-foreground mt-2 line-clamp-2 leading-relaxed">
+    {description}
+  </p>
 </li>

@@ -2,12 +2,13 @@ import type { UIStrings } from "../types";
 
 export default {
   nav: {
-    home: "首页",
-    posts: "文章 Posts",
-    tags: "标签 Tags",
-    about: "关于 About",
-    archives: "归档",
-    search: "搜索",
+    // Header & breadcrumb navigation stays in English by design.
+    home: "Home",
+    posts: "Posts",
+    tags: "Tags",
+    about: "About",
+    archives: "Archives",
+    search: "Search",
   },
   post: {
     publishedAt: "发布于",
@@ -36,22 +37,22 @@ export default {
   },
   footer: {
     copyright: "版权所有",
-    allRightsReserved: "保留所有权利。",
+    allRightsReserved: "保留所有权利",
   },
   pages: {
-    tagTitle: "标签 Tag",
+    tagTitle: "Tag",
     tagDesc: "包含该标签的所有文章",
 
-    tagsTitle: "标签 Tags",
+    tagsTitle: "Tags",
     tagsDesc: "文章中使用的全部标签。",
 
-    postsTitle: "文章 Posts",
+    postsTitle: "Posts",
     postsDesc: "已发布的全部文章。",
 
-    archivesTitle: "归档",
+    archivesTitle: "Archives",
     archivesDesc: "按时间归档的全部文章。",
 
-    searchTitle: "搜索",
+    searchTitle: "Search",
     searchDesc: "搜索站内文章……",
   },
   a11y: {
@@ -66,7 +67,7 @@ export default {
     goToNextPage: "前往下一页",
   },
   notFound: {
-    title: "404 页面未找到",
+    title: "404 Not Found",
     message: "抱歉，你访问的页面不存在。",
     goHome: "返回首页",
   },

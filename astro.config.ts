@@ -74,7 +74,8 @@ export default defineConfig({
       fallbacks: ["monospace"],
       weights: [300, 400, 500, 600, 700],
       styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      // Browsers only: OG images use their own CJK font (src/utils/ogImage.ts).
+      formats: ["woff2"],
     },
   ],
   env: {

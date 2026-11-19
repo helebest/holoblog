@@ -32,9 +32,10 @@ const t = useTranslations(locale);
 
   <Breadcrumb />
 
-  <Main pageTitle={t.pages.searchTitle} pageDesc={t.pages.searchDesc}>
+  <Main pageTitle={t.pages.searchTitle}>
     <div
       id="pagefind-search"
+      class="mt-6"
       transition:persist
       data-backurl={backUrl}
       data-bundle-path={pagefindBundlePath}
@@ -161,6 +162,11 @@ const t = useTranslations(locale);
 
     input:focus-visible {
       outline: 1px solid var(--accent);
+    }
+
+    input::placeholder {
+      color: var(--muted-foreground);
+      opacity: 1;
     }
 
     .pagefind-ui__result-title a {

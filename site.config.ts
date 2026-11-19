@@ -7,7 +7,6 @@ export default defineSiteConfig({
     description: "一个简洁、响应式、注重阅读体验与 SEO 的个人中文博客。",
     author: "Holo",
     profile: "https://blog.i-am-holo.top/about",
-    ogImage: "default-og.png",
     lang: "zh-CN",
     timezone: "Asia/Shanghai",
     dir: "ltr",
@@ -18,7 +17,7 @@ export default defineSiteConfig({
   },
   features: {
     lightAndDarkMode: true,
-    dynamicOgImage: false,
+    dynamicOgImage: true,
     showArchives: true,
     showBackButton: true,
     editPost: {
