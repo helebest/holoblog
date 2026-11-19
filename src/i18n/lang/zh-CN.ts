@@ -3,9 +3,9 @@ import type { UIStrings } from "../types";
 export default {
   nav: {
     home: "首页",
-    posts: "文章",
-    tags: "标签",
-    about: "关于",
+    posts: "文章 Posts",
+    tags: "标签 Tags",
+    about: "关于 About",
     archives: "归档",
     search: "搜索",
   },
@@ -39,13 +39,13 @@ export default {
     allRightsReserved: "保留所有权利。",
   },
   pages: {
-    tagTitle: "标签",
+    tagTitle: "标签 Tag",
     tagDesc: "包含该标签的所有文章",
 
-    tagsTitle: "标签",
+    tagsTitle: "标签 Tags",
     tagsDesc: "文章中使用的全部标签。",
 
-    postsTitle: "文章",
+    postsTitle: "文章 Posts",
     postsDesc: "已发布的全部文章。",
 
     archivesTitle: "归档",

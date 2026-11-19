@@ -1,11 +1,11 @@
 ---
-title: 关于
-description: 关于本站与作者的简要介绍。
+title: 关于 About
+description: 关于 Holo's Blog 与作者 Holo 的简要介绍。
 ---
 
-欢迎来到**我的博客**。
+欢迎来到 **Holo's Blog**。
 
-这里是一个基于 [Astro](https://astro.build/) 和 [Tailwind CSS](https://tailwindcss.com/) 构建的静态中文博客，用于记录技术实践、学习笔记与个人随笔。
+这里是 Holo 的个人中文博客，基于 [Astro](https://astro.build/) 和 [Tailwind CSS](https://tailwindcss.com/) 构建，用于记录技术实践、学习笔记与个人随笔。
 
 ## 站点特性
 
@@ -17,5 +17,5 @@ description: 关于本站与作者的简要介绍。
 
 ## 关于作者
 
-- 作者：**作者名**（请在 `site.config.ts` 与本页面中替换为你的实际信息）
-- 联系方式：可通过页脚的社交链接或邮箱取得联系
+- 作者：**Holo**
+- 联系方式：可通过 [X](https://x.com/helebest)、[GitHub](https://github.com/helebest) 或邮箱 [helebest@gmail.com](mailto:helebest@gmail.com) 取得联系

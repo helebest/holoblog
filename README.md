@@ -51,7 +51,7 @@ pnpm install
 
 ## 站点配置
 
-站点基本信息位于 [`site.config.ts`](./site.config.ts)，默认使用占位站名与作者名，首次使用请按需修改：
+站点基本信息位于 [`site.config.ts`](./site.config.ts)，可按需修改：
 
 - `site.title`：站点名称
 - `site.author`：默认作者名
