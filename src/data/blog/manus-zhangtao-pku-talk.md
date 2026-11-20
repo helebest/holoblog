@@ -1,5 +1,5 @@
 ---
-title: AI 时代如何做产品：Manus张涛北大分享逐字稿
+title: AI 时代如何做产品：Manus 张涛北大分享逐字稿
 pubDatetime: 2026-11-20T12:24:55+08:00
 author: Viviennn ★（@whereisvivien）整理；张涛演讲
 tags:
