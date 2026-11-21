@@ -11,12 +11,14 @@
   /*
    * Body text uses a proportional system stack: each OS pairs its Latin UI
    * font with its native CJK font (SF + PingFang, Segoe + YaHei, ...), so
-   * mixed Chinese / English lines keep an even rhythm.
+   * mixed Chinese / English lines keep an even rhythm. The self-hosted CJK
+   * font covers browsers without suitable system glyphs.
    */
   --font-app:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
-    "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+    "Noto Sans SC", "Source Han Sans SC", system-ui, var(--font-noto-sans-sc),
+    sans-serif;
 }
 
 /*
@@ -27,7 +29,8 @@
 @theme {
   --font-mono:
     var(--font-google-sans-code), ui-monospace, SFMono-Regular, Menlo, Consolas,
-    "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+    "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC",
+    var(--font-noto-sans-sc), monospace;
 }
 
 /* Light theme values */

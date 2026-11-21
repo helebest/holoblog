@@ -77,6 +77,16 @@ export default defineConfig({
       // Browsers only: OG images use their own CJK font (src/utils/ogImage.ts).
       formats: ["woff2"],
     },
+    {
+      name: "Noto Sans SC",
+      cssVariable: "--font-noto-sans-sc",
+      provider: fontProviders.google(),
+      subsets: ["chinese-simplified"],
+      weights: ["100 900"],
+      styles: ["normal"],
+      fallbacks: [],
+      formats: ["woff2"],
+    },
   ],
   env: {
     schema: {
