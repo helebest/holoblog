@@ -64,6 +64,8 @@
 | `hideToc`      | `boolean`         | 可选     | 设为 `true` 时隐藏文章目录                                                                                           |
 | `timezone`     | `string`          | 可选     | 单篇文章覆盖时区（IANA 名称，默认继承站点 `Asia/Shanghai`）                                                          |
 
+> 带 `转载` 标签时，`canonicalURL` 必填。请填写站外原文的完整 HTTP(S) 链接，并省略 `#` 片段。
+
 ### Frontmatter 示例
 
 ```markdown

@@ -22,9 +22,12 @@ function persist(): void {
 
 function reflect(): void {
   const root = document.firstElementChild;
+  const isDark = themeValue === DARK;
   root?.setAttribute("data-theme", themeValue);
-  root?.classList.toggle("dark", themeValue === DARK);
-  document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
+  root?.classList.toggle("dark", isDark);
+  document
+    .querySelector("#theme-btn")
+    ?.setAttribute("aria-pressed", String(isDark));
 
   // Fill <meta name="theme-color"> with the computed background colour so
   // Android's browser chrome matches the page background.

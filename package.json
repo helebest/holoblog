@@ -43,9 +43,11 @@
     "eslint": "^10.14.0",
     "eslint-plugin-astro": "^3.2.1",
     "pagefind": "^1.6.0",
+    "parse5": "7.3.0",
     "prettier": "3.9.10",
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sitemap": "9.0.1",
     "typescript": "^6.0.3"
   }
 }

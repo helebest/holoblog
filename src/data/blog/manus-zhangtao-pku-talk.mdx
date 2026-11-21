@@ -11,6 +11,9 @@ canonicalURL: https://x.com/whereisvivien/status/2123103532182282353
 hideEditPost: true
 ---
 
+import { Image } from "astro:assets";
+import talkPhoto from "../../assets/images/manus-zhangtao-pku-talk/x-2123103707294568448.jpg";
+
 > 本文经授权转载。
 >
 > 演讲者：张涛（Manus 联合创始人、CPO）；整理发布：Viviennn ★（@whereisvivien）。
@@ -19,7 +22,12 @@ hideEditPost: true
 
 ---
 
-![cover](../../assets/images/manus-zhangtao-pku-talk/x-2123103707294568448.jpg)
+<Image
+  src={talkPhoto}
+  alt="张涛在台上分享，背后的投影显示「全球化视野」"
+  loading="eager"
+  fetchpriority="high"
+/>
 
 ## 从聊天窗口到行动：为什么要重新设计 AI 产品
 

@@ -6,6 +6,8 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Datetime from "@/components/Datetime.astro";
 import Tag from "@/components/Tag.astro";
+import { useTranslations } from "@/i18n";
+import { hasToc } from "@/utils/buildTocTree";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyStr } from "@/utils/slugify";
@@ -63,6 +65,7 @@ type Props = {
 
 const { post, prevPost, nextPost } = Astro.props;
 const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
 
 const {
   title,
@@ -80,6 +83,7 @@ const {
 
 const { Content, headings } = await render(post);
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
+const hasPostToc = hasToc(tocHeadings);
 
 let ogImageUrl: string | undefined;
 
@@ -142,6 +146,8 @@ const ogImage = ogImageUrl
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
 
+    {hasPostToc && <BackToTopButton headings={tocHeadings} />}
+
     {
       cover && (
         <figure class="my-6">
@@ -166,6 +172,7 @@ const ogImage = ogImageUrl
       <PostToc headings={tocHeadings} />
       <article
         id="article"
+        data-section-link-label={t.a11y.sectionLink}
         class:list={[
           "w-full",
           "app-prose max-w-app",
@@ -178,7 +185,7 @@ const ogImage = ogImageUrl
 
     <hr class="my-8 border-dashed" />
 
-    <BackToTopButton headings={tocHeadings} />
+    {!hasPostToc && <BackToTopButton />}
 
     <div class="sm:my-8 sm:flex sm:items-start sm:justify-between sm:gap-8">
       <div class="mt-4 mb-8 flex items-start justify-between gap-4 sm:my-0">
@@ -238,15 +245,30 @@ const ogImage = ogImageUrl
   updateScrollProgress();
 
   function addHeadingLinks() {
-    const headings = Array.from(
-      document.querySelectorAll("#article :is(h2, h3, h4, h5, h6)")
-    );
+    const article = document.getElementById("article");
+    if (!article) return;
+
+    const label = article.dataset.sectionLinkLabel ?? "{{heading}}";
+    const headings = article.querySelectorAll(":is(h2, h3, h4, h5, h6)[id]");
     for (const heading of headings) {
+      if (!heading.id || heading.querySelector(".heading-link")) continue;
+      const title = heading.textContent?.trim() || heading.id;
+      // Keep the link's name out of the heading's accessible name.
+      if (
+        !heading.hasAttribute("aria-label") &&
+        !heading.hasAttribute("aria-labelledby")
+      ) {
+        heading.setAttribute("aria-label", title);
+      }
       heading.classList.add("group");
       const link = document.createElement("a");
       link.className =
-        "heading-link ms-2 no-underline opacity-40 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
-      link.href = "#" + heading.id;
+        "heading-link ms-2 no-underline opacity-40 focus:opacity-100 md:opacity-0 md:group-hover:opacity-100";
+      link.href = "#" + encodeURIComponent(heading.id);
+      link.setAttribute(
+        "aria-label",
+        label.replace("{{heading}}", () => title)
+      );
 
       const span = document.createElement("span");
       span.ariaHidden = "true";

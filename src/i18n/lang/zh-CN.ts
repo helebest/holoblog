@@ -56,11 +56,13 @@ export default {
     searchDesc: "搜索站内文章……",
   },
   a11y: {
+    sectionLink: "本节链接：{{heading}}",
     skipToContent: "跳转到正文",
     skipTableOfContents: "跳过目录",
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
     toggleTheme: "切换浅色/深色主题",
+    darkTheme: "深色主题",
     searchPlaceholder: "搜索文章……",
     noResults: "未找到相关结果",
     goToPreviousPage: "前往上一页",
