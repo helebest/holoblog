@@ -1,9 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import sitemap, { type SitemapOptions } from "@astrojs/sitemap";
+import { validateSitemap } from "./validateSitemap";
 
 export function canonicalSitemap(options: SitemapOptions) {
   let outDir: URL;
   let basePath: string;
+  let siteRoot: URL | undefined;
 
   const integration = sitemap({
     ...options,
@@ -37,7 +39,9 @@ export function canonicalSitemap(options: SitemapOptions) {
   const onConfigDone = integration.hooks["astro:config:done"];
   integration.hooks["astro:config:done"] = async args => {
     const { base, site } = args.config;
-    basePath = site ? new URL(base, site).pathname : base;
+    siteRoot = site ? new URL(base, site) : undefined;
+    basePath = siteRoot?.pathname ?? base;
+    if (siteRoot && !basePath.endsWith("/")) siteRoot.pathname += "/";
     await onConfigDone?.(args);
   };
 
@@ -45,6 +49,14 @@ export function canonicalSitemap(options: SitemapOptions) {
   integration.hooks["astro:build:done"] = async args => {
     outDir = args.dir;
     await onBuildDone?.(args);
+    if (siteRoot) {
+      await validateSitemap(
+        outDir,
+        siteRoot,
+        args.assets.get("/posts/[...slug]") ?? [],
+        options?.filenameBase
+      );
+    }
   };
 
   return integration;

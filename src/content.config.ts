@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
+import { isOriginalCanonical } from "./utils/repostCanonical";
 
 export const BLOG_PATH = "src/data/blog";
 
@@ -10,8 +11,8 @@ export const CONTENT_GLOB_PATTERN = ["**/*.{md,mdx}", "!**/_*", "!**/_*/**"];
 
 const posts = defineCollection({
   loader: glob({ pattern: CONTENT_GLOB_PATTERN, base: `./${BLOG_PATH}` }),
-  schema: ({ image }) =>
-    z.object({
+  schema: ({ image }) => {
+    const schema = z.object({
       author: z.string().default(config.site.author),
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
@@ -30,7 +31,19 @@ const posts = defineCollection({
         .string()
         .optional()
         .transform(tz => tz || undefined),
-    }),
+    });
+
+    return schema.refine(
+      ({ tags, canonicalURL }) =>
+        !tags.some(tag => tag.trim() === "转载") ||
+        isOriginalCanonical(canonicalURL, config.site.url),
+      {
+        path: ["canonicalURL"],
+        message:
+          "标记为「转载」的文章必须填写站外原文的完整 HTTP(S) URL，且网址不能含有片段（#）。",
+      }
+    );
+  },
 });
 
 const pages = defineCollection({
