@@ -6,7 +6,6 @@ import {
 } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
-import sitemap from "@astrojs/sitemap";
 import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import rehypeCallouts from "rehype-callouts";
 import {
@@ -15,6 +14,7 @@ import {
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
+import { canonicalSitemap } from "./src/utils/canonicalSitemap";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import {
   inlineTocDeprecation,
@@ -26,7 +26,7 @@ export default defineConfig({
   site: config.site.url,
   integrations: [
     mdx(),
-    sitemap({
+    canonicalSitemap({
       filter: page =>
         config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
     }),

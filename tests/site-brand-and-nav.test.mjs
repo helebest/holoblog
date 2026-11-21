@@ -98,6 +98,15 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     sitemapXml,
     /<loc>https:\/\/blog\.i-am-holo\.top\/posts\/<\/loc>/
   );
+  assert.match(
+    sitemapXml,
+    /<loc>https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/<\/loc>/
+  );
+  assert.doesNotMatch(sitemapXml, /\/posts\/manus-zhangtao-pku-talk\//);
+  assert.match(
+    readDist("posts/manus-zhangtao-pku-talk/index.html"),
+    /<link rel="canonical" href="https:\/\/x\.com\/whereisvivien\/status\/2123103532182282353"/
+  );
 
   // 3. Homepage metadata, relative internal navigation, socials, and English nav
   const indexHtml = readDist("index.html");
