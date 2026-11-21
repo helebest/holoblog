@@ -55,11 +55,13 @@ export default {
     searchDesc: "Search any article ...",
   },
   a11y: {
+    sectionLink: "Link to section: {{heading}}",
     skipToContent: "Skip to content",
     skipTableOfContents: "Skip table of contents",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     toggleTheme: "Toggle theme",
+    darkTheme: "Dark theme",
     searchPlaceholder: "Search posts...",
     noResults: "No results found",
     goToPreviousPage: "Go to previous page",

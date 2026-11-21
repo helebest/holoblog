@@ -15,7 +15,12 @@ const withToc = hasToc(headings);
 const items = withToc ? buildTocTree(headings) : [];
 ---
 
-<div id="post-fab" class="post-fab" data-pagefind-ignore>
+<div
+  id="post-fab"
+  class="post-fab"
+  data-directory={withToc || undefined}
+  data-pagefind-ignore
+>
   <button
     type="button"
     class="post-fab-btn"
@@ -29,6 +34,7 @@ const items = withToc ? buildTocTree(headings) : [];
         <>
           <IconListTree class="post-fab-icon-toc size-6" aria-hidden="true" />
           <IconX class="post-fab-icon-close size-6" aria-hidden="true" />
+          <span class="post-fab-label">{t.post.tableOfContents}</span>
         </>
       )
     }
@@ -215,6 +221,7 @@ const items = withToc ? buildTocTree(headings) : [];
   }
   .post-fab-icon-toc,
   .post-fab-icon-close,
+  .post-fab-label,
   [data-has-toc] .post-fab-icon-top {
     display: none;
   }
@@ -256,6 +263,60 @@ const items = withToc ? buildTocTree(headings) : [];
   @supports not selector(:popover-open) {
     .toc-popover {
       display: none;
+    }
+  }
+
+  @media (width < 40rem) {
+    html:has(.post-fab[data-directory]) {
+      scroll-padding-block-start: 3.5rem;
+    }
+
+    .post-fab[data-directory] {
+      position: sticky;
+      inset: auto;
+      inset-block-start: 0.25rem;
+      margin-block-start: 0.5rem;
+      padding-block: 0.25rem;
+      border-block-end: 1px solid var(--color-border);
+      background: var(--color-background);
+      visibility: visible;
+      opacity: 1;
+      translate: none;
+      transition: none;
+    }
+
+    .post-fab[data-directory] .post-fab-btn {
+      gap: 0.5rem;
+      width: auto;
+      height: 2.75rem;
+      padding-inline: 0.5rem 0.75rem;
+      border: 0;
+      border-radius: 0.25rem;
+      box-shadow: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .post-fab[data-directory] .post-fab-label {
+      display: inline;
+    }
+
+    .post-fab[data-directory] .post-fab-progress {
+      display: none;
+    }
+
+    .toc-popover {
+      inset-block-end: max(1rem, env(safe-area-inset-bottom));
+      inset-inline: 1rem;
+      width: auto;
+      max-width: 24rem;
+      margin-inline: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-fab {
+      transition: none;
     }
   }
 

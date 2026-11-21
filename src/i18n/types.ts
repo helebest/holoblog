@@ -55,11 +55,13 @@ export interface UIStrings {
   };
   a11y: {
     skipToContent: string;
+    sectionLink?: string;
     /** Optional until v8, so older locale files still type-check. */
     skipTableOfContents?: string;
     openMenu: string;
     closeMenu: string;
     toggleTheme: string;
+    darkTheme?: string;
     searchPlaceholder: string;
     noResults: string;
     goToPreviousPage: string;

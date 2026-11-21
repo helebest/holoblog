@@ -22,6 +22,11 @@ export function useTranslations(locale: string = "zh-CN"): ResolvedStrings {
   return {
     ...t,
     post: { tableOfContents: "目录", ...t.post },
-    a11y: { skipTableOfContents: "跳过目录", ...t.a11y },
+    a11y: {
+      skipTableOfContents: "跳过目录",
+      sectionLink: "本节链接：{{heading}}",
+      darkTheme: "深色主题",
+      ...t.a11y,
+    },
   };
 }

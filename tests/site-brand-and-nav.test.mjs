@@ -103,10 +103,16 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     /<loc>https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/<\/loc>/
   );
   assert.doesNotMatch(sitemapXml, /\/posts\/manus-zhangtao-pku-talk\//);
+  const manusHtml = readDist("posts/manus-zhangtao-pku-talk/index.html");
   assert.match(
-    readDist("posts/manus-zhangtao-pku-talk/index.html"),
+    manusHtml,
     /<link rel="canonical" href="https:\/\/x\.com\/whereisvivien\/status\/2123103532182282353"/
   );
+  const talkPhoto =
+    manusHtml.match(/<img\b[^>]*x-2123103707294568448[^>]*>/)?.[0] ?? "";
+  assert.match(talkPhoto, /alt="张涛在台上分享，背后的投影显示「全球化视野」"/);
+  assert.match(talkPhoto, /loading="eager"/);
+  assert.match(talkPhoto, /fetchpriority="high"/);
 
   // 3. Homepage metadata, relative internal navigation, socials, and English nav
   const indexHtml = readDist("index.html");
@@ -132,6 +138,10 @@ test("site domain, brand, socials, and navigation render as expected", () => {
   assert.match(headerHtml, /href="\/about\/"[^>]*>About<\/a>/);
   assert.match(headerHtml, /href="\/archives\/"[^>]*title="Archives"/);
   assert.match(headerHtml, /href="\/search\/"[^>]*title="Search"/);
+  assert.match(
+    headerHtml,
+    /<button\b[^>]*id="theme-btn"[^>]*aria-label="深色主题"[^>]*aria-pressed="false"/
+  );
   assert.match(headerHtml, /whitespace-nowrap/);
   assert.equal(
     headerHtml.includes("https://blog.i-am-holo.top"),
@@ -178,4 +188,15 @@ test("site domain, brand, socials, and navigation render as expected", () => {
   assert.match(postHtml, /https:\/\/x\.com\/intent\/post\?url=/);
   assert.match(postHtml, /https:\/\/t\.me\/share\/url\?url=/);
   assert.match(postHtml, /mailto:\?subject=分享这篇文章&amp;body=/);
+
+  assert.match(
+    postHtml,
+    /<button\b[^>]*\bpopovertarget="toc-popover"[^>]*>[\s\S]*?<article\b[^>]*\bid="article"/,
+    "The mobile TOC trigger must precede the article in the keyboard order"
+  );
+  assert.match(
+    postHtml,
+    /<article\b[^>]*\bdata-section-link-label="本节链接：\{\{heading\}\}"/,
+    "The article must supply a localized name template for section links"
+  );
 });
