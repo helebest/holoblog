@@ -12,13 +12,9 @@ ogImage: ../../assets/images/all-code-is-slop/01-cover-2121302077687406592.jpg
 hideEditPost: true
 ---
 
-> 本文经授权翻译转载。
+> 本文翻译转载。
 >
-> 原文作者：kaize（@0x_kaize）。文中的系统与实践，来自 Lauren Tan（@poteto）在 AI Engineer Code Summit 上的演讲《All Code Is Slop (Except Mine)》；以 `[RULE]` 标出的条目，是原文作者认为最重要的要点，其中也包含他本人的补充。
->
-> 原文发布时间：2026 年 11 月 14 日 17:46（北京时间）。[原文链接](https://x.com/0x_kaize/status/2121540306822701393) · [X Article](https://x.com/i/article/2121300273461338114)。
->
-> 交叉核对参考：[AI Will（@FinanceYF5）中文拆解](https://x.com/FinanceYF5/status/2121066937522536683)，[薛定谔的猫（@schrodin9er）全场中文纪要](https://x.com/schrodin9er/status/2120757329679581551)。译文以英文原文为准，没有照搬其他中文译本的表述。文中另补入了若干原文未收录的演讲幻灯，取自上述参考里的现场截图，并在相应段落标明。
+> 原视频：[观看原视频](https://www.youtube.com/watch?v=O_zcc6Xl12g)
 
 ---
 
@@ -382,7 +378,3 @@ RULE 4：用 Agent 写代码时，永远不要写注释。
 演讲结束页把标题改成了「all code is slop (except yours)」。
 
 ![补入的演讲结束页：all code is slop (except yours)](../../assets/images/all-code-is-slop/supp-except-yours-2121054983520993280.png)
-
-P.S. 我经常拆解这类关于 AI 与 Agent 的内容。
-
-想在信息流里看到下一篇，请关注我 [@0x_kaize](https://x.com/0x_kaize)。
