@@ -46,8 +46,6 @@ export type AiDegradeReason =
 export interface AntiAbuseTokenResult {
   /** One-time anti-abuse challenge token (e.g. Cloudflare Turnstile response). */
   token: string;
-  /** Optional HTTP header name for carrying the token (unused by default contract). */
-  headerName?: string;
   /** JSON body field name carrying the token (defaults to `cf-turnstile-response`). */
   bodyField?: string;
   /** Invoked after the AI request settles so the widget is reset and never reused. */

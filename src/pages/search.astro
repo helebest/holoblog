@@ -400,21 +400,28 @@ const searchLabels = {
 
     const labels: SearchLabels = JSON.parse(container.dataset.labels || "{}");
     const runtimeConfig = window.__HOLOBLOG_SEARCH_CONFIG__;
-    const aiEndpoint =
-      runtimeConfig?.aiEndpoint ?? container.dataset.aiEndpoint ?? "";
+    const buildEndpoint = container.dataset.aiEndpoint ?? "";
+    const buildSiteKey = container.dataset.turnstileSiteKey ?? "";
+    const hasBuildConfig =
+      isConfiguredValue(buildEndpoint) && isConfiguredValue(buildSiteKey);
+
+    // Production build-time endpoint & sitekey cannot be overridden by globals;
+    // runtime overrides are only used when build-time values are unset (tests/local).
+    const aiEndpoint = hasBuildConfig
+      ? buildEndpoint
+      : (runtimeConfig?.aiEndpoint ?? buildEndpoint);
     const parsedTimeout = Number.parseInt(
       container.dataset.aiTimeoutMs ?? "",
       10
     );
     const aiTimeoutMs =
-      runtimeConfig?.aiTimeoutMs ??
+      (hasBuildConfig ? undefined : runtimeConfig?.aiTimeoutMs) ??
       (Number.isFinite(parsedTimeout) && parsedTimeout > 0
         ? parsedTimeout
-        : 4500);
-    const turnstileSiteKey =
-      runtimeConfig?.turnstileSiteKey ??
-      container.dataset.turnstileSiteKey ??
-      "";
+        : 10000);
+    const turnstileSiteKey = hasBuildConfig
+      ? buildSiteKey
+      : (runtimeConfig?.turnstileSiteKey ?? buildSiteKey);
 
     if (activeTurnstile) {
       activeTurnstile.dispose();
@@ -433,8 +440,9 @@ const searchLabels = {
       : undefined;
     activeTurnstile = turnstileController ?? null;
 
-    const antiAbuseTokenProvider =
-      runtimeConfig?.getAntiAbuseToken ?? turnstileController?.getToken;
+    const antiAbuseTokenProvider = hasBuildConfig
+      ? turnstileController?.getToken
+      : (runtimeConfig?.getAntiAbuseToken ?? turnstileController?.getToken);
     const effectiveAiReady = Boolean(
       aiToggle && hasValidEndpoint && antiAbuseTokenProvider
     );
@@ -468,7 +476,7 @@ const searchLabels = {
         nextParams.delete("q");
       }
 
-      if (aiEnabled && aiToggle) {
+      if (aiEnabled && effectiveAiReady) {
         nextParams.set("ai", "1");
       } else {
         nextParams.delete("ai");
@@ -596,7 +604,7 @@ const searchLabels = {
       input.focus();
     });
 
-    if (aiToggle) {
+    if (aiToggle && effectiveAiReady) {
       aiToggle.addEventListener("click", () => {
         const nextEnabled = aiToggle.getAttribute("aria-pressed") !== "true";
         aiToggle.setAttribute("aria-pressed", String(nextEnabled));

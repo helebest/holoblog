@@ -13,7 +13,7 @@ import {
 } from "astro:env/client";
 
 const DEFAULT_OG_IMAGE = "default-og.png";
-const DEFAULT_AI_SEARCH_TIMEOUT_MS = 4500;
+const DEFAULT_AI_SEARCH_TIMEOUT_MS = 10000;
 
 const config: ResolvedBlogConfig = {
   site: {

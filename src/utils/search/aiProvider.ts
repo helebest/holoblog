@@ -22,7 +22,7 @@ export interface HttpAiSearchProviderOptions {
   requireAntiAbuseToken?: boolean;
 }
 
-const DEFAULT_TIMEOUT_MS = 4500;
+const DEFAULT_TIMEOUT_MS = 10000;
 const DEFAULT_LIMIT = 8;
 const DEFAULT_TOKEN_BODY_FIELD = "cf-turnstile-response";
 
@@ -255,9 +255,6 @@ export function createHttpAiSearchProvider(
           const bodyField = tokenResult.bodyField ?? DEFAULT_TOKEN_BODY_FIELD;
           if (bodyField) {
             requestBody[bodyField] = cleanToken;
-          }
-          if (tokenResult.headerName) {
-            headers[tokenResult.headerName] = cleanToken;
           }
         }
       }

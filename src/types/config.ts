@@ -43,7 +43,7 @@ interface AiSearchConfig {
    * search silently degrades to Pagefind-only recall.
    */
   endpoint?: string;
-  /** Request timeout in milliseconds before degrading to Pagefind-only. Defaults to 4500. */
+  /** Request timeout in milliseconds before degrading to Pagefind-only. Defaults to 10000. */
   timeoutMs?: number;
   /**
    * Optional public Cloudflare Turnstile site key for anti-abuse token checks.

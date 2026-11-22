@@ -30,6 +30,7 @@ export interface TurnstileProviderOptions {
   container: HTMLElement | null;
   action?: string;
   bodyField?: string;
+  scriptTimeoutMs?: number;
   timeoutMs?: number;
 }
 
@@ -42,7 +43,8 @@ const TURNSTILE_SCRIPT_URL =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const DEFAULT_ACTION = "blog-search";
 const DEFAULT_BODY_FIELD = "cf-turnstile-response";
-const DEFAULT_TOKEN_TIMEOUT_MS = 8000;
+const DEFAULT_SCRIPT_TIMEOUT_MS = 5000;
+const DEFAULT_TOKEN_TIMEOUT_MS = 15000;
 
 let scriptLoadPromise: Promise<TurnstileApi | null> | null = null;
 
@@ -120,6 +122,7 @@ export function createTurnstileTokenController(
   const container = options.container;
   const action = options.action ?? DEFAULT_ACTION;
   const bodyField = options.bodyField ?? DEFAULT_BODY_FIELD;
+  const scriptTimeoutMs = options.scriptTimeoutMs ?? DEFAULT_SCRIPT_TIMEOUT_MS;
   const timeoutMs = options.timeoutMs ?? DEFAULT_TOKEN_TIMEOUT_MS;
 
   let loadedApi: TurnstileApi | null = null;
@@ -142,10 +145,12 @@ export function createTurnstileTokenController(
     }
   }
 
-  function ensureWidget(api: TurnstileApi): string | null {
+  function ensureWidget(
+    api: TurnstileApi
+  ): { id: string; freshlyRendered: boolean } | null {
     loadedApi = api;
     if (widgetId !== null) {
-      return widgetId;
+      return { id: widgetId, freshlyRendered: false };
     }
 
     try {
@@ -161,7 +166,7 @@ export function createTurnstileTokenController(
         "expired-callback": () => settlePending(null),
         "timeout-callback": () => settlePending(null),
       });
-      return widgetId;
+      return { id: widgetId, freshlyRendered: true };
     } catch {
       widgetId = null;
       return null;
@@ -173,16 +178,20 @@ export function createTurnstileTokenController(
   }): Promise<AntiAbuseTokenResult | null> => {
     if (signal.aborted) return null;
 
-    const api = await loadTurnstileScript(timeoutMs);
+    const api = await loadTurnstileScript(scriptTimeoutMs);
     if (!api || signal.aborted) return null;
 
-    const id = ensureWidget(api);
-    if (id === null || signal.aborted) return null;
+    const rendered = ensureWidget(api);
+    if (!rendered || signal.aborted) return null;
 
-    // Cancel any previous unresolved challenge and reset before executing so
-    // every request gets a brand-new single-use token.
+    // Cancel any previous unresolved challenge; only reset an already-mounted
+    // widget before re-executing so freshly rendered widgets execute directly.
     settlePending(null);
-    resetWidget();
+    if (!rendered.freshlyRendered) {
+      resetWidget();
+    }
+
+    const { id } = rendered;
 
     const token = await new Promise<string | null>(resolve => {
       let settled = false;
