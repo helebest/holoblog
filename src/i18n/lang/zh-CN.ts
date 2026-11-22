@@ -73,4 +73,21 @@ export default {
     message: "抱歉，你访问的页面不存在。",
     goHome: "返回首页",
   },
+  search: {
+    label: "搜索本站",
+    clear: "清除",
+    loadMore: "加载更多结果",
+    searching: "正在搜索「{{query}}」……",
+    zeroResults: "未找到与「{{query}}」相关的结果",
+    resultCount: "找到 {{count}} 条与「{{query}}」相关的结果",
+    aiToggleLabel: "开启 AI 双路召回",
+    aiToggleTitle: "开启后同时使用全文检索与 AI 语义召回",
+    aiRecalling: "AI 语义召回中……",
+    aiSummaryTitle: "AI 摘要",
+    sourceBoth: "全文 + AI",
+    sourceAi: "AI 召回",
+    devHintTitle: "开发模式提示：",
+    devHintBody:
+      "请先执行一次构建以生成搜索索引，之后即可在开发环境下查看搜索结果。",
+  },
 } satisfies UIStrings;

@@ -72,4 +72,20 @@ export interface UIStrings {
     message: string;
     goHome: string;
   };
+  search?: {
+    label: string;
+    clear: string;
+    loadMore: string;
+    searching: string;
+    zeroResults: string;
+    resultCount: string;
+    aiToggleLabel: string;
+    aiToggleTitle: string;
+    aiRecalling: string;
+    aiSummaryTitle: string;
+    sourceBoth: string;
+    sourceAi: string;
+    devHintTitle: string;
+    devHintBody: string;
+  };
 }

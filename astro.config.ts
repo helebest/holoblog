@@ -95,6 +95,16 @@ export default defineConfig({
         context: "client",
         optional: true,
       }),
+      PUBLIC_AI_SEARCH_ENDPOINT: envField.string({
+        access: "public",
+        context: "client",
+        optional: true,
+      }),
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({
+        access: "public",
+        context: "client",
+        optional: true,
+      }),
     },
   },
   experimental: {
