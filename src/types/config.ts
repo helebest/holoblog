@@ -34,6 +34,24 @@ interface PostsConfig {
   scheduledPostMargin?: number;
 }
 
+interface AiSearchConfig {
+  /** Show the "+AI" dual-recall toggle inside the search bar. Defaults to true. */
+  enabled?: boolean;
+  /**
+   * Optional HTTP endpoint (POST JSON `{ query, limit }`) for AI semantic recall.
+   * Falls back to `PUBLIC_AI_SEARCH_ENDPOINT`. When empty or unreachable,
+   * search silently degrades to Pagefind-only recall.
+   */
+  endpoint?: string;
+  /** Request timeout in milliseconds before degrading to Pagefind-only. Defaults to 4500. */
+  timeoutMs?: number;
+  /**
+   * Optional public Cloudflare Turnstile site key for anti-abuse token checks.
+   * Falls back to `PUBLIC_TURNSTILE_SITE_KEY`. Never store secret keys here.
+   */
+  turnstileSiteKey?: string;
+}
+
 interface FeaturesConfig {
   /** Enable light/dark mode toggle. Defaults to true. */
   lightAndDarkMode?: boolean;
@@ -60,6 +78,8 @@ interface FeaturesConfig {
    * Set to false to disable search entirely.
    */
   search?: "pagefind" | false;
+  /** Optional AI dual-recall configuration layered on top of Pagefind. */
+  aiSearch?: AiSearchConfig;
   /**
    * Table of contents on posts with 2+ h2/h3 headings: beside the post from
    * 1280px, in the floating button below that. Defaults to true. Turn it off
@@ -124,10 +144,16 @@ type ResolvedSiteConfig = Required<
 > &
   Pick<SiteConfig, "profile" | "googleVerification">;
 
+type ResolvedAiSearchConfig = Required<AiSearchConfig>;
+
+type ResolvedFeaturesConfig = Omit<Required<FeaturesConfig>, "aiSearch"> & {
+  aiSearch: ResolvedAiSearchConfig;
+};
+
 export interface ResolvedBlogConfig {
   site: ResolvedSiteConfig;
   posts: Required<PostsConfig>;
-  features: Required<FeaturesConfig>;
+  features: ResolvedFeaturesConfig;
   socials: SocialLink[];
   shareLinks: ShareLink[];
 }

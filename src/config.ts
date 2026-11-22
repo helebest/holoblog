@@ -6,9 +6,14 @@
  */
 import userConfig from "@/site.config";
 import type { ResolvedBlogConfig } from "./types/config";
-import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
+import {
+  PUBLIC_AI_SEARCH_ENDPOINT,
+  PUBLIC_GOOGLE_SITE_VERIFICATION,
+  PUBLIC_TURNSTILE_SITE_KEY,
+} from "astro:env/client";
 
 const DEFAULT_OG_IMAGE = "default-og.png";
+const DEFAULT_AI_SEARCH_TIMEOUT_MS = 4500;
 
 const config: ResolvedBlogConfig = {
   site: {
@@ -32,6 +37,20 @@ const config: ResolvedBlogConfig = {
     showBackButton: userConfig.features?.showBackButton ?? true,
     editPost: userConfig.features?.editPost ?? { enabled: false },
     search: userConfig.features?.search ?? "pagefind",
+    aiSearch: {
+      enabled: userConfig.features?.aiSearch?.enabled ?? true,
+      endpoint:
+        userConfig.features?.aiSearch?.endpoint ||
+        PUBLIC_AI_SEARCH_ENDPOINT ||
+        "",
+      timeoutMs:
+        userConfig.features?.aiSearch?.timeoutMs ??
+        DEFAULT_AI_SEARCH_TIMEOUT_MS,
+      turnstileSiteKey:
+        userConfig.features?.aiSearch?.turnstileSiteKey ||
+        PUBLIC_TURNSTILE_SITE_KEY ||
+        "",
+    },
     toc: userConfig.features?.toc ?? true,
   },
   socials: userConfig.socials ?? [],

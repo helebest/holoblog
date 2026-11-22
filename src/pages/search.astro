@@ -1,12 +1,14 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import "@pagefind/default-ui/css/ui.css";
+import IconSearch from "@/assets/icons/IconSearch.svg";
+import IconX from "@/assets/icons/IconX.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import { getAssetPath } from "@/utils/withBase";
+import { isConfiguredValue } from "@/utils/search/aiProvider";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -23,8 +25,35 @@ const backUrl = config.features.showBackButton
   : getRelativeLocaleUrl(locale, "");
 
 const pagefindBundlePath = getAssetPath("pagefind/");
+const aiSearch = config.features.aiSearch;
+const aiSearchReady = Boolean(
+  aiSearch.enabled &&
+  isConfiguredValue(aiSearch.endpoint) &&
+  isConfiguredValue(aiSearch.turnstileSiteKey)
+);
+const canonicalSiteOrigin = new URL(config.site.url).origin;
 
 const t = useTranslations(locale);
+const searchLabels = {
+  label: t.search?.label ?? "搜索本站",
+  clear: t.search?.clear ?? "清除",
+  loadMore: t.search?.loadMore ?? "加载更多结果",
+  searching: t.search?.searching ?? "正在搜索「{{query}}」……",
+  zeroResults: t.search?.zeroResults ?? "未找到与「{{query}}」相关的结果",
+  resultCount:
+    t.search?.resultCount ?? "找到 {{count}} 条与「{{query}}」相关的结果",
+  aiToggleLabel: t.search?.aiToggleLabel ?? "开启 AI 双路召回",
+  aiToggleTitle:
+    t.search?.aiToggleTitle ?? "开启后同时使用全文检索与 AI 语义召回",
+  aiRecalling: t.search?.aiRecalling ?? "AI 语义召回中……",
+  aiSummaryTitle: t.search?.aiSummaryTitle ?? "AI 摘要",
+  sourceBoth: t.search?.sourceBoth ?? "全文 + AI",
+  sourceAi: t.search?.sourceAi ?? "AI 召回",
+  devHintTitle: t.search?.devHintTitle ?? "开发模式提示：",
+  devHintBody:
+    t.search?.devHintBody ??
+    "请先执行一次构建以生成搜索索引，之后即可在开发环境下查看搜索结果。",
+};
 ---
 
 <Layout title={`${t.pages.searchTitle} | ${config.site.title}`}>
@@ -36,10 +65,137 @@ const t = useTranslations(locale);
     <div
       id="pagefind-search"
       class="mt-6"
-      transition:persist
       data-backurl={backUrl}
       data-bundle-path={pagefindBundlePath}
+      data-site-origin={canonicalSiteOrigin}
+      data-ai-enabled={String(aiSearch.enabled)}
+      data-ai-endpoint={aiSearch.endpoint}
+      data-ai-timeout-ms={String(aiSearch.timeoutMs)}
+      data-turnstile-site-key={aiSearch.turnstileSiteKey}
+      data-labels={JSON.stringify(searchLabels)}
     >
+      <div
+        id="dual-search-dev-hint"
+        hidden
+        class="bg-muted/75 mb-4 space-y-2 rounded-md p-4 text-sm"
+      >
+        <p>
+          <strong>{searchLabels.devHintTitle}</strong>
+          {searchLabels.devHintBody}
+        </p>
+        <code class="block rounded bg-black px-2 py-1 text-white">
+          pnpm run build
+        </code>
+      </div>
+
+      <form
+        id="dual-search-form"
+        role="search"
+        class="border-border bg-background focus-within:border-accent flex items-center gap-1.5 rounded-md border px-3 py-1.5 transition-colors"
+      >
+        <IconSearch
+          class="text-muted-foreground size-5 shrink-0"
+          aria-hidden="true"
+        />
+
+        <input
+          id="dual-search-input"
+          type="search"
+          name="q"
+          placeholder={t.a11y.searchPlaceholder}
+          aria-label={searchLabels.label}
+          autocomplete="off"
+          spellcheck="false"
+          class="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent py-1.5 text-base focus:outline-none"
+        />
+
+        <div class="flex shrink-0 items-center gap-1.5">
+          <button
+            id="dual-search-clear"
+            type="button"
+            hidden
+            aria-label={searchLabels.clear}
+            title={searchLabels.clear}
+            class="text-muted-foreground hover:text-foreground inline-flex size-7 items-center justify-center rounded transition-colors"
+          >
+            <IconX class="size-4" aria-hidden="true" />
+          </button>
+
+          {
+            aiSearch.enabled && (
+              <button
+                id="dual-search-ai-toggle"
+                type="button"
+                hidden={!aiSearchReady}
+                aria-pressed="false"
+                aria-label={searchLabels.aiToggleLabel}
+                title={searchLabels.aiToggleTitle}
+                class="dual-ai-toggle border-border text-muted-foreground hover:border-foreground/35 hover:text-foreground inline-flex h-8 shrink-0 items-center justify-center rounded border px-2.5 font-mono text-xs font-medium whitespace-nowrap transition-colors select-none"
+              >
+                +AI
+              </button>
+            )
+          }
+        </div>
+      </form>
+
+      <div id="dual-search-turnstile-slot" class="mt-2 empty:hidden"></div>
+
+      <div
+        id="dual-search-status"
+        role="status"
+        aria-live="polite"
+        hidden
+        class="text-muted-foreground mt-4 flex flex-wrap items-center justify-between gap-2 text-sm"
+      >
+        <span id="dual-search-summary-count"></span>
+        <span
+          id="dual-search-ai-progress"
+          hidden
+          class="inline-flex items-center gap-1.5 text-xs"
+        >
+          <span
+            aria-hidden="true"
+            class="bg-accent inline-block size-1.5 animate-pulse rounded-full"
+          ></span>
+          {searchLabels.aiRecalling}
+        </span>
+      </div>
+
+      <section
+        id="dual-search-ai-summary"
+        hidden
+        aria-label={searchLabels.aiSummaryTitle}
+        class="border-accent/35 bg-accent/5 mt-4 rounded-md border px-4 py-3 text-sm leading-relaxed"
+      >
+        <div
+          class="text-accent mb-1 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wide"
+        >
+          <span>{searchLabels.aiSummaryTitle}</span>
+        </div>
+        <div
+          id="dual-search-ai-summary-text"
+          class="text-foreground/95 space-y-2"
+        >
+        </div>
+      </section>
+
+      <ol
+        id="dual-search-results"
+        class="divide-border mt-4 divide-y"
+        aria-label={searchLabels.label}
+      >
+      </ol>
+
+      <div id="dual-search-more-wrap" hidden class="mt-6">
+        <button
+          id="dual-search-more"
+          type="button"
+          class="border-border text-foreground hover:border-accent hover:text-accent w-full rounded-md border px-4 py-2 text-sm font-medium transition-colors"
+        >
+          {searchLabels.loadMore}
+        </button>
+      </div>
     </div>
   </Main>
 
@@ -47,149 +203,493 @@ const t = useTranslations(locale);
 </Layout>
 
 <script>
-  function initSearch() {
-    const pageFindSearch: HTMLElement | null =
-      document.querySelector("#pagefind-search");
+  import {
+    createHttpAiSearchProvider,
+    isConfiguredValue,
+  } from "@/utils/search/aiProvider";
+  import {
+    createDualRecallCoordinator,
+    type DualRecallCoordinator,
+  } from "@/utils/search/dualRecallCoordinator";
+  import { sanitizePagefindExcerpt } from "@/utils/search/mergeResults";
+  import { createPagefindProvider } from "@/utils/search/pagefindProvider";
+  import { renderSafeSummaryToFragment } from "@/utils/search/safeMarkdown";
+  import {
+    createTurnstileTokenController,
+    type TurnstileTokenController,
+  } from "@/utils/search/turnstileProvider";
+  import type { DualSearchState, MergedSearchItem } from "@/utils/search/types";
 
-    if (!pageFindSearch) return;
-
-    const bundlePath = pageFindSearch?.dataset?.bundlePath;
-    if (!bundlePath) return;
-
-    const params = new URLSearchParams(window.location.search);
-
-    const onIdle = window.requestIdleCallback || (cb => setTimeout(cb, 1));
-
-    onIdle(async () => {
-      // @ts-expect-error — Missing types for @pagefind/default-ui package.
-      const { PagefindUI } = await import("@pagefind/default-ui");
-
-      // Display warning in dev mode
-      if (import.meta.env.DEV) {
-        pageFindSearch.innerHTML = `
-            <div class="bg-muted/75 rounded p-4 space-y-4 mb-4">
-              <p><strong>开发模式提示：</strong>请先执行一次构建以生成搜索索引，之后即可在开发环境下查看搜索结果。</p>
-              <code class="block bg-black text-white px-2 py-1 rounded">pnpm run build</code>
-            </div>
-          `;
-      }
-
-      // Init pagefind ui
-      const search = new PagefindUI({
-        element: "#pagefind-search",
-        bundlePath,
-        showImages: false,
-        showSubResults: true,
-        translations: {
-          placeholder: "搜索文章……",
-          clear_search: "清除",
-          load_more: "加载更多结果",
-          search_label: "搜索本站",
-          filters_label: "筛选",
-          zero_results: "未找到与 [SEARCH_TERM] 相关的结果",
-          many_results: "找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果",
-          one_result: "找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果",
-          alt_search:
-            "未找到与 [SEARCH_TERM] 相关的结果，改为显示 [DIFFERENT_TERM] 的结果",
-          search_suggestion:
-            "未找到与 [SEARCH_TERM] 相关的结果，可以尝试搜索：",
-          searching: "正在搜索 [SEARCH_TERM]……",
-        },
-        processTerm: function (term: string) {
-          params.set("q", term); // Update the `q` parameter in the URL
-          history.replaceState(history.state, "", "?" + params.toString()); // Push the new URL without reloading
-
-          const backUrl =
-            pageFindSearch?.dataset?.backurl ?? window.location.pathname;
-          sessionStorage.setItem("backUrl", `${backUrl}?${params.toString()}`);
-
-          return term;
-        },
-      });
-
-      // If search param exists (eg: search?q=astro), trigger search
-      const query = params.get("q");
-      if (query) {
-        search.triggerSearch(query);
-      }
-
-      // Reset search param if search input is cleared
-      const searchInput = document.querySelector(".pagefind-ui__search-input");
-      const clearButton = document.querySelector(".pagefind-ui__search-clear");
-      searchInput?.addEventListener("input", resetSearchParam);
-      clearButton?.addEventListener("click", resetSearchParam);
-
-      function resetSearchParam(e: Event) {
-        if ((e.target as HTMLInputElement)?.value.trim() === "") {
-          history.replaceState(history.state, "", window.location.pathname);
-        }
-      }
-    });
+  interface SearchLabels {
+    label: string;
+    clear: string;
+    loadMore: string;
+    searching: string;
+    zeroResults: string;
+    resultCount: string;
+    aiToggleLabel: string;
+    aiToggleTitle: string;
+    aiRecalling: string;
+    aiSummaryTitle: string;
+    sourceBoth: string;
+    sourceAi: string;
   }
 
-  document.addEventListener("astro:after-swap", () => {
-    const pagefindSearch = document.querySelector("#pagefind-search");
+  let activeCoordinator: DualRecallCoordinator | null = null;
+  let activeTurnstile: TurnstileTokenController | null = null;
 
-    // if pagefind search form already exists, don't initialize search component
-    if (pagefindSearch && pagefindSearch.querySelector("form")) return;
+  function formatTemplate(
+    template: string,
+    vars: Record<string, string | number>
+  ): string {
+    return Object.entries(vars).reduce(
+      (acc, [key, value]) => acc.replaceAll(`{{${key}}}`, String(value)),
+      template
+    );
+  }
 
-    initSearch();
+  function createSourceBadge(
+    text: string,
+    variant: "both" | "ai"
+  ): HTMLElement {
+    const badge = document.createElement("span");
+    badge.textContent = text;
+    badge.className =
+      variant === "both"
+        ? "dual-source-badge dual-source-badge--both"
+        : "dual-source-badge dual-source-badge--ai";
+    return badge;
+  }
+
+  function renderResultItem(
+    item: MergedSearchItem,
+    aiEnabled: boolean,
+    labels: SearchLabels
+  ): HTMLLIElement {
+    const li = document.createElement("li");
+    li.className = "py-5 first:pt-2 last:pb-0";
+    li.dataset.recallSource = item.sources;
+
+    const header = document.createElement("div");
+    header.className = "flex flex-wrap items-baseline gap-2";
+
+    const titleLink = document.createElement("a");
+    titleLink.href = item.url;
+    titleLink.textContent = item.title;
+    titleLink.className = "dual-result-link text-lg font-medium";
+    header.append(titleLink);
+
+    if (aiEnabled && (item.sources === "both" || item.sources === "ai")) {
+      const badgeLabel =
+        item.sources === "both" ? labels.sourceBoth : labels.sourceAi;
+      header.append(createSourceBadge(badgeLabel, item.sources));
+    }
+
+    li.append(header);
+
+    if (item.pagefind?.excerptHtml) {
+      const excerpt = document.createElement("p");
+      excerpt.className =
+        "dual-result-excerpt text-foreground/85 mt-1.5 text-sm leading-relaxed";
+      excerpt.innerHTML = sanitizePagefindExcerpt(item.pagefind.excerptHtml);
+      li.append(excerpt);
+    }
+
+    if (item.ai?.snippet) {
+      const aiSnippet = document.createElement("p");
+      aiSnippet.className = item.pagefind
+        ? "border-accent/40 text-muted-foreground mt-2 border-s-2 ps-2.5 text-xs leading-relaxed"
+        : "text-foreground/85 mt-1.5 text-sm leading-relaxed";
+      aiSnippet.textContent = item.ai.snippet;
+      li.append(aiSnippet);
+    }
+
+    if (item.pagefind && item.pagefind.subResults.length > 0) {
+      const subList = document.createElement("ul");
+      subList.className =
+        "border-border mt-3 space-y-2 border-s-2 ps-3.5 text-sm";
+
+      for (const sub of item.pagefind.subResults) {
+        const subItem = document.createElement("li");
+
+        const subLink = document.createElement("a");
+        subLink.href = sub.url;
+        subLink.textContent = sub.title;
+        subLink.className = "dual-result-link font-medium";
+        subItem.append(subLink);
+
+        if (sub.excerptHtml) {
+          const subExcerpt = document.createElement("p");
+          subExcerpt.className =
+            "dual-result-excerpt text-muted-foreground mt-0.5 text-xs leading-relaxed";
+          subExcerpt.innerHTML = sanitizePagefindExcerpt(sub.excerptHtml);
+          subItem.append(subExcerpt);
+        }
+
+        subList.append(subItem);
+      }
+
+      li.append(subList);
+    }
+
+    return li;
+  }
+
+  function initSearch() {
+    const container = document.querySelector<HTMLElement>("#pagefind-search");
+    if (!container || container.dataset.initialized === "true") return;
+
+    const bundlePath = container.dataset.bundlePath;
+    if (!bundlePath) return;
+
+    const form = container.querySelector<HTMLFormElement>("#dual-search-form");
+    const input =
+      container.querySelector<HTMLInputElement>("#dual-search-input");
+    const clearBtn =
+      container.querySelector<HTMLButtonElement>("#dual-search-clear");
+    const aiToggle = container.querySelector<HTMLButtonElement>(
+      "#dual-search-ai-toggle"
+    );
+    const turnstileSlot = container.querySelector<HTMLElement>(
+      "#dual-search-turnstile-slot"
+    );
+    const statusBar = container.querySelector<HTMLElement>(
+      "#dual-search-status"
+    );
+    const countEl = container.querySelector<HTMLElement>(
+      "#dual-search-summary-count"
+    );
+    const aiProgressEl = container.querySelector<HTMLElement>(
+      "#dual-search-ai-progress"
+    );
+    const aiSummarySection = container.querySelector<HTMLElement>(
+      "#dual-search-ai-summary"
+    );
+    const aiSummaryText = container.querySelector<HTMLElement>(
+      "#dual-search-ai-summary-text"
+    );
+    const resultsList = container.querySelector<HTMLOListElement>(
+      "#dual-search-results"
+    );
+    const moreWrap = container.querySelector<HTMLElement>(
+      "#dual-search-more-wrap"
+    );
+    const moreBtn =
+      container.querySelector<HTMLButtonElement>("#dual-search-more");
+    const devHint = container.querySelector<HTMLElement>(
+      "#dual-search-dev-hint"
+    );
+
+    if (
+      !form ||
+      !input ||
+      !clearBtn ||
+      !statusBar ||
+      !countEl ||
+      !aiProgressEl ||
+      !aiSummarySection ||
+      !aiSummaryText ||
+      !resultsList ||
+      !moreWrap ||
+      !moreBtn
+    ) {
+      return;
+    }
+
+    container.dataset.initialized = "true";
+
+    const labels: SearchLabels = JSON.parse(container.dataset.labels || "{}");
+    const runtimeConfig = window.__HOLOBLOG_SEARCH_CONFIG__;
+    const aiEndpoint =
+      runtimeConfig?.aiEndpoint ?? container.dataset.aiEndpoint ?? "";
+    const parsedTimeout = Number.parseInt(
+      container.dataset.aiTimeoutMs ?? "",
+      10
+    );
+    const aiTimeoutMs =
+      runtimeConfig?.aiTimeoutMs ??
+      (Number.isFinite(parsedTimeout) && parsedTimeout > 0
+        ? parsedTimeout
+        : 4500);
+    const turnstileSiteKey =
+      runtimeConfig?.turnstileSiteKey ??
+      container.dataset.turnstileSiteKey ??
+      "";
+
+    if (activeTurnstile) {
+      activeTurnstile.dispose();
+      activeTurnstile = null;
+    }
+
+    const hasValidEndpoint = isConfiguredValue(aiEndpoint);
+    const hasValidSiteKey = isConfiguredValue(turnstileSiteKey);
+    const turnstileController = hasValidSiteKey
+      ? createTurnstileTokenController({
+          siteKey: turnstileSiteKey,
+          container: turnstileSlot,
+          action: "blog-search",
+          bodyField: "cf-turnstile-response",
+        })
+      : undefined;
+    activeTurnstile = turnstileController ?? null;
+
+    const antiAbuseTokenProvider =
+      runtimeConfig?.getAntiAbuseToken ?? turnstileController?.getToken;
+    const effectiveAiReady = Boolean(
+      aiToggle && hasValidEndpoint && antiAbuseTokenProvider
+    );
+
+    if (aiToggle) {
+      aiToggle.hidden = !effectiveAiReady;
+      if (!effectiveAiReady) {
+        aiToggle.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    const pagefindProvider = createPagefindProvider(bundlePath);
+    const aiProvider = createHttpAiSearchProvider({
+      endpoint: effectiveAiReady ? aiEndpoint : "",
+      timeoutMs: aiTimeoutMs,
+      getAntiAbuseToken: effectiveAiReady ? antiAbuseTokenProvider : undefined,
+      requireAntiAbuseToken: true,
+    });
+
+    if (activeCoordinator) {
+      activeCoordinator.dispose();
+    }
+
+    function syncUrlAndBackLink(query: string, aiEnabled: boolean) {
+      const nextParams = new URLSearchParams(window.location.search);
+      const trimmed = query.trim();
+
+      if (trimmed) {
+        nextParams.set("q", trimmed);
+      } else {
+        nextParams.delete("q");
+      }
+
+      if (aiEnabled && aiToggle) {
+        nextParams.set("ai", "1");
+      } else {
+        nextParams.delete("ai");
+      }
+
+      const qs = nextParams.toString();
+      const nextUrl = qs
+        ? `${window.location.pathname}?${qs}`
+        : window.location.pathname;
+      history.replaceState(history.state, "", nextUrl);
+
+      if (trimmed) {
+        const backUrl = container?.dataset.backurl ?? window.location.pathname;
+        sessionStorage.setItem("backUrl", qs ? `${backUrl}?${qs}` : backUrl);
+      }
+    }
+
+    function render(state: DualSearchState) {
+      clearBtn!.hidden = input!.value.length === 0;
+
+      if (aiToggle) {
+        aiToggle.setAttribute("aria-pressed", String(state.aiEnabled));
+      }
+
+      if (!state.query) {
+        statusBar!.hidden = true;
+        aiProgressEl!.hidden = true;
+        aiSummarySection!.hidden = true;
+        aiSummaryText!.replaceChildren();
+        resultsList!.replaceChildren();
+        moreWrap!.hidden = true;
+        if (devHint) devHint.hidden = true;
+        return;
+      }
+
+      statusBar!.hidden = false;
+
+      if (devHint && import.meta.env.DEV) {
+        devHint.hidden = state.pagefindStatus !== "degraded";
+      }
+
+      const totalCount = state.pagefindTotalCount + state.aiAdditionalCount;
+      const waitingInitialResults =
+        (state.pagefindStatus === "loading" && state.items.length === 0) ||
+        (totalCount === 0 && state.aiStatus === "loading");
+
+      if (waitingInitialResults) {
+        countEl!.textContent = formatTemplate(labels.searching, {
+          query: state.query,
+        });
+      } else if (totalCount === 0) {
+        countEl!.textContent = formatTemplate(labels.zeroResults, {
+          query: state.query,
+        });
+      } else {
+        countEl!.textContent = formatTemplate(labels.resultCount, {
+          count: totalCount,
+          query: state.query,
+        });
+      }
+
+      aiProgressEl!.hidden = !(
+        state.aiEnabled &&
+        state.aiStatus === "loading" &&
+        !waitingInitialResults
+      );
+
+      if (state.aiEnabled && state.aiSummary) {
+        const renderedSummary = renderSafeSummaryToFragment(state.aiSummary);
+        if (renderedSummary.childNodes.length > 0) {
+          aiSummarySection!.hidden = false;
+          aiSummaryText!.replaceChildren(renderedSummary);
+        } else {
+          aiSummarySection!.hidden = true;
+          aiSummaryText!.replaceChildren();
+        }
+      } else {
+        aiSummarySection!.hidden = true;
+        aiSummaryText!.replaceChildren();
+      }
+
+      const fragment = document.createDocumentFragment();
+      for (const item of state.items) {
+        fragment.append(renderResultItem(item, state.aiEnabled, labels));
+      }
+      resultsList!.replaceChildren(fragment);
+
+      moreWrap!.hidden = !state.hasMorePagefind;
+    }
+
+    const knownOrigins = [
+      window.location.origin,
+      container.dataset.siteOrigin ?? "",
+    ].filter(Boolean);
+
+    const coordinator = createDualRecallCoordinator({
+      pagefind: pagefindProvider,
+      ai: aiProvider,
+      siteOrigin: knownOrigins,
+      onStateChange: render,
+    });
+    activeCoordinator = coordinator;
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const query = input.value;
+      const aiEnabled = coordinator.getState().aiEnabled;
+      syncUrlAndBackLink(query, aiEnabled);
+      coordinator.search(query, { immediate: true, triggerAi: aiEnabled });
+    });
+
+    input.addEventListener("input", () => {
+      const query = input.value;
+      clearBtn.hidden = query.length === 0;
+      syncUrlAndBackLink(query, coordinator.getState().aiEnabled);
+      // Keystrokes only run local Pagefind; never fire Worker requests per key.
+      coordinator.search(query, { triggerAi: false });
+    });
+
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      clearBtn.hidden = true;
+      syncUrlAndBackLink("", coordinator.getState().aiEnabled);
+      coordinator.search("", { immediate: true });
+      input.focus();
+    });
+
+    if (aiToggle) {
+      aiToggle.addEventListener("click", () => {
+        const nextEnabled = aiToggle.getAttribute("aria-pressed") !== "true";
+        aiToggle.setAttribute("aria-pressed", String(nextEnabled));
+        syncUrlAndBackLink(input.value, nextEnabled);
+        coordinator.setAiEnabled(nextEnabled);
+      });
+    }
+
+    moreBtn.addEventListener("click", () => {
+      void coordinator.loadMorePagefind();
+    });
+
+    // Hydrate initial query from URL (?q=...) into local Pagefind only.
+    // Never auto-fire Worker requests on page load to prevent link-based abuse.
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("q") ?? "";
+    if (initialQuery) {
+      input.value = initialQuery;
+      clearBtn.hidden = false;
+      syncUrlAndBackLink(initialQuery, false);
+      coordinator.search(initialQuery, { immediate: true, triggerAi: false });
+    }
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    if (activeCoordinator) {
+      activeCoordinator.dispose();
+      activeCoordinator = null;
+    }
+    if (activeTurnstile) {
+      activeTurnstile.dispose();
+      activeTurnstile = null;
+    }
   });
+
+  document.addEventListener("astro:after-swap", initSearch);
   initSearch();
 </script>
 
 <style is:global>
   #pagefind-search {
-    --pagefind-ui-font: var(--font-app);
-    --pagefind-ui-text: var(--foreground);
-    --pagefind-ui-background: var(--background);
-    --pagefind-ui-border: var(--border);
-    --pagefind-ui-primary: var(--accent);
-    --pagefind-ui-tag: var(--background);
-    --pagefind-ui-border-radius: 0.375rem;
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-image-border-radius: 8px;
-    --pagefind-ui-image-box-ratio: 3 / 2;
-
-    form::before {
-      background-color: var(--foreground);
+    input[type="search"]::-webkit-search-cancel-button,
+    input[type="search"]::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
     }
 
-    input {
-      font-weight: 400;
-      border: 1px solid var(--border);
-    }
-
-    input:focus-visible {
-      outline: 1px solid var(--accent);
-    }
-
-    input::placeholder {
-      color: var(--muted-foreground);
-      opacity: 1;
-    }
-
-    .pagefind-ui__result-title a {
+    .dual-ai-toggle[aria-pressed="true"] {
+      border-color: var(--accent);
+      background-color: color-mix(in srgb, var(--accent) 14%, transparent);
       color: var(--accent);
-      outline-offset: 1px;
-      outline-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .dual-result-link {
+      color: var(--accent);
+      text-decoration-line: underline;
       text-decoration-style: dashed;
       text-underline-offset: 4px;
     }
 
-    .pagefind-ui__result-title a:focus-visible,
-    .pagefind-ui__search-clear:focus-visible {
-      text-decoration-line: none;
-      outline-width: 2px;
-      outline-style: dashed;
+    .dual-result-link:hover {
+      text-decoration-style: solid;
     }
 
-    .pagefind-ui__result:last-of-type {
-      border-bottom: 0;
+    .dual-result-excerpt mark {
+      background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--foreground);
+      border-radius: 0.1875rem;
+      padding: 0 0.1875rem;
     }
 
-    .pagefind-ui__result-nested .pagefind-ui__result-link:before {
-      font-family: system-ui;
+    .dual-source-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 9999px;
+      padding: 0.0625rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .dual-source-badge--both {
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+
+    .dual-source-badge--ai {
+      border: 1px solid var(--border);
+      background-color: color-mix(in srgb, var(--muted) 60%, transparent);
+      color: var(--foreground);
     }
   }
 </style>

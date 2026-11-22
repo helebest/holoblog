@@ -24,6 +24,13 @@ export default defineSiteConfig({
       enabled: false,
     },
     search: "pagefind",
+    aiSearch: {
+      // 占位配置：待 Cloudflare Pages 填入 PUBLIC_AI_SEARCH_ENDPOINT 与
+      // PUBLIC_TURNSTILE_SITE_KEY 后自动启用 +AI 双路搜索；任一缺失时不启用。
+      enabled: true,
+      endpoint: "",
+      turnstileSiteKey: "",
+    },
     toc: true,
   },
   socials: [
