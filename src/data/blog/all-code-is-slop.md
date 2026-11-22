@@ -18,7 +18,7 @@ hideEditPost: true
 >
 > 原文发布时间：2026 年 11 月 14 日 17:46（北京时间）。[原文链接](https://x.com/0x_kaize/status/2121540306822701393) · [X Article](https://x.com/i/article/2121300273461338114)。
 >
-> 交叉核对参考：[AI Will（@FinanceYF5）中文拆解](https://x.com/FinanceYF5/status/2121066937522536683)，[薛定谔的猫（@schrodin9er）全场中文纪要](https://x.com/schrodin9er/status/2120757329679581551)。译文以英文原文为准，没有照搬其他中文译本的表述。文末「译注」补充了交叉核对中与原文口径不同的几处。
+> 交叉核对参考：[AI Will（@FinanceYF5）中文拆解](https://x.com/FinanceYF5/status/2121066937522536683)，[薛定谔的猫（@schrodin9er）全场中文纪要](https://x.com/schrodin9er/status/2120757329679581551)。译文以英文原文为准，没有照搬其他中文译本的表述。文中另补入了若干原文未收录的演讲幻灯，取自上述参考里的现场截图，并在相应段落标明。
 
 ---
 
@@ -140,6 +140,10 @@ Lauren 把代码库比作一座花园：
 2024 年那会儿，她大概一天审三个 PR；现在这个数字已接近三百。
 
 花园以这样的速度生长，你今天放任的一棵杂草，到下个月就会四处蔓延。正因为如此，把代码库保持干净比以往任何时候都更重要，好让 Agent 始终有优秀的样例可以追随。
+
+补入的演讲幻灯「each copy makes the next copy more likely」，把一次变通如何被反复复制、连成一片，画成了杂草在地下蔓延。
+
+![补入的演讲幻灯：each copy makes the next copy more likely，从 one workaround 复制成 the pattern](../../assets/images/all-code-is-slop/supp-copy-pattern-2121057988039380992.jpg)
 
 **RULE 2：你仍然应该时不时读一读代码。**
 
@@ -317,11 +321,35 @@ pstack 里也有 `/create-formal-verification-skill` 命令。
 
 上个月，他们向生产环境推送了约 11,000 个 PR，现在大约每天发布一个新的稳定版。
 
+补入的演讲幻灯「grok bot team merged 11k PRs in oct」给出了团队月度合并数：6 月 809 个，7 月 1,784 个，8 月 4,203 个，9 月 5,648 个，10 月 10,926 个，这五个月合计 23,370 个。
+
+![补入的演讲幻灯：grok bot team merged 11k PRs in oct，6 月至 10 月柱状图，合计 23,370 个](../../assets/images/all-code-is-slop/supp-team-prs-2121056324553162753.jpg)
+
+同一组补入的幻灯里，桌面端月度发版为：8 月自发布起 7 次（间隔中位数 44 小时），9 月 19 次（25 小时），10 月 15 次（28 小时），合计 41 次。
+
+![补入的演讲幻灯：desktop app releases a month，并标出各月发版间隔中位数](../../assets/images/all-code-is-slop/supp-releases-2121056241115942912.jpg)
+
 仅 10 月，就有 227 人至少提交过一个 PR。
 
-只有大约 0.5% 的 PR 被拒；应用也确实随着时间变快了：启动、文本输入，以及打开和切换会话，都比项目刚上线时更快。
+补入的幻灯「everyone is more productive」显示，提交过 PR 的人数从 6 月 15 人增至 10 月 227 人；10 月其中 1 人提交 1,000 个以上，22 人提交 100–999 个，其余分布在 10–99、2–9 与只提交 1 个。图上还标了「launch, aug 11」。
+
+![补入的演讲幻灯：everyone is more productive，按每月人数与人均 PR 数量分层](../../assets/images/all-code-is-slop/supp-contributors-2121056181057658880.jpg)
+
+幻灯「revert rate」标明的口径是被回滚的提交占比：6 月 0.98%，10 月 0.47%。
+
+![补入的演讲幻灯：revert rate，纵轴为 % of commits reverted](../../assets/images/all-code-is-slop/supp-revert-rate-2121056038849847296.jpg)
+
+应用也确实随着时间变快了：启动、文本输入，以及打开和切换会话，都比项目刚上线时更快。
+
+补入的性能对照幻灯「velocity without compromise」也写出了变快的部分，例如冷启动从 5 月的 2,304 毫秒降到 1,395 毫秒，短聊天打字延迟中位数从 3.8 毫秒降到 2.8 毫秒；但并非所有指标都在变好，空闲内存从 488 MiB 升到 545 MiB，空闲 CPU 从 0.40% 升到 0.80%，启动时加载的 JS+CSS 从 2.0 MB 升到 7.7 MB，调整窗口大小也变慢了。
+
+![补入的演讲幻灯：velocity without compromise，5 月与现在的性能对照，含变快与变慢的指标](../../assets/images/all-code-is-slop/supp-performance-2121055944813457409.jpg)
 
 每次团队发布新版本，Grok Bot 都会自动跑起那个 Cursor 项目——它会像真人一样使用应用，找出缺陷，为每一个缺陷开出修复，并自行提交这些修复。
+
+补入的幻灯「grok bot as your outer loop」把外循环画了出来：X 上的反馈、Linear 工单、Slack 消息、定时任务、Datadog/Sentry 告警等，先进入全队共用的 Team Bot，再进入「Agent 写好代码、Agent 自己验证」的内循环。
+
+![补入的演讲幻灯：grok bot as your outer loop，外循环触发源进入共享 Team Bot，再进入内循环](../../assets/images/all-code-is-slop/supp-outer-loop-2121055684242427905.jpg)
 
 之所以能这样，只是因为代码库现在已经足够好，大多数 PR 默认就是高质量的。
 
@@ -343,22 +371,18 @@ RULE 4：用 Agent 写代码时，永远不要写注释。
 
 如果你的 Agent 循环产出的是「垃圾」，把它自动化也解决不了任何问题：只会带来更多「垃圾」，外加资源浪费。
 
+补入的幻灯「don't automate a bad loop」把这一点写在了页脚：先改进你的循环，再去自动化。
+
+![补入的演讲幻灯：don't automate a bad loop，页脚写着 improve your loop before automating](../../assets/images/all-code-is-slop/supp-dont-automate-2121055776500260864.jpg)
+
 在动手建造自己的「软件工厂」之前，先把地基打牢：把每一次调整变成检查，而不是一条规则；禁止那些太容易被滥用的写法；让文件夹结构自己传达上下文；去掉注释，并让你的 Agent 证明自己的工作是有效的。
 
 她花了六个月才走到这一步；她保证，你所需的时间会短得多。
 
+演讲结束页把标题改成了「all code is slop (except yours)」。
+
+![补入的演讲结束页：all code is slop (except yours)](../../assets/images/all-code-is-slop/supp-except-yours-2121054983520993280.png)
+
 P.S. 我经常拆解这类关于 AI 与 Agent 的内容。
 
 想在信息流里看到下一篇，请关注我 [@0x_kaize](https://x.com/0x_kaize)。
-
----
-
-## 译注
-
-以下对照来自交叉核对的两篇中文参考，不是对演讲原幻灯的独立核验。kaize 原文配图中未见回滚率、发版间隔与性能对照表；正文数字仍按英文原文译出，未作改写。
-
-1. 关于「约 0.5% 的 PR 被拒」。[薛定谔的猫（@schrodin9er）的纪要](https://x.com/schrodin9er/status/2120757329679581551)写明：回滚图中 10 月为 0.47%，口径是「被回滚的提交占比」，「不是 PR 回滚率，更不是缺陷率」。[AI Will（@FinanceYF5）的拆解](https://x.com/FinanceYF5/status/2121066937522536683)同样写作「回滚率（被回滚的提交占比）」，列出 10 月为 0.47%，并称其「稳定在约 0.5%」。两篇参考的口径都与原文「PR 被拒」不同。
-
-2. 关于「大约每天发布一个新的稳定版」。@schrodin9er 写道：10 月桌面端发布 13 次，同月发布间隔中位数为 28 小时，「中位数不能被解读成整月每天都发布」。@FinanceYF5 则写：中位间隔缩到 25–28 小时，并记她口头说现在大约每天出一个稳定版；该篇另列 10 月 15 个桌面版，与前一篇的 13 次不一致，此处不作裁决。
-
-3. 关于「启动、文本输入，以及打开和切换会话都比项目刚上线时更快」。两篇参考都指出，演讲里还有一张性能对照表，并非只有变快的指标。@schrodin9er 写冷启动由 2,304 降到 1,395 毫秒、短聊天打字延迟中位数由 3.8 降到 2.8 毫秒，同时空闲内存由 488 增到 545 MiB，「空闲 CPU、启动资源体积和窗口缩放等也有退步」，因此「不能把这张表概括成『性能全面改善』」。@FinanceYF5 也写有变差项，例如空闲内存 +12%、空闲 CPU 从 0.40% 到 0.80%、启动时加载的 JS+CSS 从 2.0 MB 涨到 7.7 MB。原文只写了变快的部分，译文未补入这些数字。
