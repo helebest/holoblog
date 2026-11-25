@@ -2,12 +2,13 @@
 title: 所有代码都是 slop，除了我的：如何用 Agent 写代码？
 pubDatetime: 2026-11-22T15:40:00+08:00
 author: kaize（@0x_kaize）
+sourceType: translation
+translationOf: https://x.com/0x_kaize/status/2121540306822701393
 tags:
   - AI 智能体
   - 工程实践
-  - 转载
+  - 译文
 description: 经授权翻译转载 kaize（@0x_kaize）原文，拆解 Lauren Tan 在 AI Engineer Code Summit 的演讲《All Code Is Slop (Except Mine)》，以及她如何用一套系统让 Agent 写出可被信任的代码。
-canonicalURL: https://x.com/0x_kaize/status/2121540306822701393
 ogImage: ../../assets/images/all-code-is-slop/01-cover-2121302077687406592.jpg
 hideEditPost: true
 ---
