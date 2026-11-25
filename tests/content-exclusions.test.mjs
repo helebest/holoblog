@@ -217,11 +217,26 @@ test("underscore-prefixed directories and files are excluded from build outputs"
     const helloWorldDetail = fs.readFileSync(helloWorldDetailPath, "utf8");
     assert.match(helloWorldDetail, /你好世界/);
 
-    for (const listRelPath of [
-      "index.html",
-      "posts/index.html",
-      "archives/index.html",
-    ]) {
+    // The home page shows only the newest `perIndex` posts and /posts/ is
+    // paginated, so the oldest post is guaranteed only in the archive and on
+    // some page of the paginated post list.
+    const postListPages = fs
+      .readdirSync(path.join(distDir, "posts"), { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && /^\d+$/.test(entry.name))
+      .map(entry => `posts/${entry.name}/index.html`)
+      .concat("posts/index.html")
+      .filter(relPath => fs.existsSync(path.join(distDir, relPath)));
+    const listingPage = postListPages.find(relPath =>
+      /\/posts\/hello-world/.test(
+        fs.readFileSync(path.join(distDir, relPath), "utf8")
+      )
+    );
+    assert.ok(
+      listingPage,
+      `Expected /posts/hello-world link on a post list page (${postListPages.join(", ")})`
+    );
+
+    for (const listRelPath of [listingPage, "archives/index.html"]) {
       const html = fs.readFileSync(path.join(distDir, listRelPath), "utf8");
       assert.match(
         html,
