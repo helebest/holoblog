@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import sitemap, { type SitemapOptions } from "@astrojs/sitemap";
 import { validateSitemap } from "./validateSitemap";
+import { validateSocialUrls } from "./validateSocialUrls";
 
 export function canonicalSitemap(options: SitemapOptions) {
   let outDir: URL;
@@ -56,6 +57,10 @@ export function canonicalSitemap(options: SitemapOptions) {
         args.assets.get("/posts/[...slug]") ?? [],
         options?.filenameBase
       );
+      const htmlPages = [...args.assets.values()]
+        .flat()
+        .filter(file => file.pathname.endsWith("/index.html"));
+      validateSocialUrls(outDir, siteRoot, htmlPages);
     }
   };
 
