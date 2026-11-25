@@ -2,10 +2,23 @@ import { readFileSync } from "node:fs";
 import { Readable } from "node:stream";
 import { defaultTreeAdapter, parse } from "parse5";
 import { parseSitemap, parseSitemapIndex } from "sitemap";
+import {
+  isExternalSourceUrl,
+  isPostSourceType,
+  POST_SOURCE_META_NAME,
+  type PostSourceType,
+} from "./postSource.ts";
 
 const { isElementNode } = defaultTreeAdapter;
 
-function readCanonical(file: URL, page: URL): string {
+function getAttr(
+  attrs: ReadonlyArray<{ name: string; value: string }>,
+  name: string
+): string | undefined {
+  return attrs.find(attr => attr.name.toLowerCase() === name)?.value;
+}
+
+function readHeadNodes(file: URL) {
   const document = parse(readFileSync(file, "utf8"));
   const html = document.childNodes
     .filter(isElementNode)
@@ -13,22 +26,27 @@ function readCanonical(file: URL, page: URL): string {
   const head = html?.childNodes
     .filter(isElementNode)
     .find(node => node.tagName === "head");
-  const links =
-    head?.childNodes.filter(isElementNode).filter(
-      node =>
-        node.tagName === "link" &&
-        node.attrs
-          .find(attr => attr.name === "rel")
-          ?.value.toLowerCase()
-          .split(/\s+/)
-          .includes("canonical")
-    ) ?? [];
+  return head?.childNodes.filter(isElementNode) ?? [];
+}
+
+function readCanonicalFromHead(
+  headNodes: ReturnType<typeof readHeadNodes>,
+  page: URL
+): string {
+  const links = headNodes.filter(
+    node =>
+      node.tagName === "link" &&
+      getAttr(node.attrs, "rel")
+        ?.toLowerCase()
+        .split(/\s+/)
+        .includes("canonical")
+  );
 
   if (links.length !== 1) {
     throw new Error(`expected one canonical in <head>, found ${links.length}`);
   }
 
-  const href = links[0].attrs.find(attr => attr.name === "href")?.value.trim();
+  const href = getAttr(links[0].attrs, "href")?.trim();
   const canonical = href ? URL.parse(href, page) : null;
   if (
     !canonical ||
@@ -38,6 +56,35 @@ function readCanonical(file: URL, page: URL): string {
     throw new Error(`invalid canonical URL ${JSON.stringify(href ?? "")}`);
   }
   return canonical.href;
+}
+
+function readCanonical(file: URL, page: URL): string {
+  return readCanonicalFromHead(readHeadNodes(file), page);
+}
+
+function readPostSourceTypeFromHead(
+  headNodes: ReturnType<typeof readHeadNodes>
+): PostSourceType {
+  const metas = headNodes.filter(
+    node =>
+      node.tagName === "meta" &&
+      getAttr(node.attrs, "name")?.trim().toLowerCase() ===
+        POST_SOURCE_META_NAME
+  );
+
+  if (metas.length !== 1) {
+    throw new Error(
+      `expected one ${POST_SOURCE_META_NAME} meta tag in <head>, found ${metas.length}`
+    );
+  }
+
+  const value = getAttr(metas[0].attrs, "content")?.trim() ?? "";
+  if (!isPostSourceType(value)) {
+    throw new Error(
+      `invalid ${POST_SOURCE_META_NAME} ${JSON.stringify(value)}`
+    );
+  }
+  return value;
 }
 
 function readSiteLocation(value: string, siteRoot: URL): URL {
@@ -105,13 +152,35 @@ export async function validateSitemap(
       .slice(outDir.href.length)
       .replace(/index\.html$/, "");
     const page = new URL(`./${relative}`, siteRoot);
-    if (listed.has(page.href)) continue;
+    const isListed = listed.has(page.href);
 
     try {
-      if (readCanonical(file, page) === page.href) {
-        issues.push(
-          `${page.href}: published post points to itself and is missing from Sitemap`
-        );
+      const headNodes = readHeadNodes(file);
+      const sourceType = readPostSourceTypeFromHead(headNodes);
+      const canonical = readCanonicalFromHead(headNodes, page);
+
+      if (sourceType === "original" || sourceType === "translation") {
+        if (canonical !== page.href) {
+          issues.push(
+            `${page.href}: ${sourceType} post must emit self-referencing canonical, got ${canonical}`
+          );
+        }
+        if (!isListed) {
+          issues.push(
+            `${page.href}: ${sourceType} post is missing from Sitemap`
+          );
+        }
+      } else {
+        if (!isExternalSourceUrl(canonical, siteRoot.href)) {
+          issues.push(
+            `${page.href}: reprint post must emit an external canonical URL, got ${canonical}`
+          );
+        }
+        if (isListed) {
+          issues.push(
+            `${page.href}: reprint post must not be listed in Sitemap`
+          );
+        }
       }
     } catch (error) {
       issues.push(

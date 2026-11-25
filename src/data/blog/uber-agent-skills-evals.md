@@ -2,12 +2,13 @@
 title: Uber 如何评估每月 100 万次的 Agent skill 调用
 pubDatetime: 2026-11-25T16:24:00+08:00
 author: Uber Engineering（@UberEng）
+sourceType: translation
+translationOf: https://x.com/UberEng/status/2125008806249930999
 tags:
   - AI 智能体
   - 工程实践
-  - 转载
+  - 译文
 description: 翻译转载 Uber Engineering（@UberEng）原文：Uber 的共享 skill 市场一年内从 1 个增长到 5,000 多个，单月调用超过 100 万次。文章讲他们如何分发、发现和衡量 skill，如何用评估、消融实验和成本杠杆管住质量与效率，以及如何让 Agent 自己提交 papercut 来驱动持续改进。
-canonicalURL: https://x.com/UberEng/status/2125008806249930999
 ogImage: ../../assets/images/uber-agent-skills-evals/01-cover-2124992402649952256.jpg
 hideEditPost: true
 ---

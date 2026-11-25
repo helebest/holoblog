@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
-import { isOriginalCanonical } from "./utils/repostCanonical";
+import { POST_SOURCE_TYPES, validatePostSource } from "./utils/postSource";
 
 export const BLOG_PATH = "src/data/blog";
 
@@ -13,7 +13,7 @@ const posts = defineCollection({
   loader: glob({ pattern: CONTENT_GLOB_PATTERN, base: `./${BLOG_PATH}` }),
   schema: ({ image }) => {
     const schema = z.object({
-      author: z.string().default(config.site.author),
+      author: z.string().optional(),
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       title: z.string().min(1),
@@ -23,6 +23,8 @@ const posts = defineCollection({
       cover: image().or(z.string()).optional(),
       ogImage: image().or(z.string()).optional(),
       description: z.string().min(1),
+      sourceType: z.enum(POST_SOURCE_TYPES).default("original"),
+      translationOf: z.string().optional(),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
       hideToc: z.boolean().optional(),
@@ -33,16 +35,22 @@ const posts = defineCollection({
         .transform(tz => tz || undefined),
     });
 
-    return schema.refine(
-      ({ tags, canonicalURL }) =>
-        !tags.some(tag => tag.trim() === "转载") ||
-        isOriginalCanonical(canonicalURL, config.site.url),
-      {
-        path: ["canonicalURL"],
-        message:
-          "标记为「转载」的文章必须填写站外原文的完整 HTTP(S) URL，且网址不能含有片段（#）。",
-      }
-    );
+    return schema
+      .superRefine((data, ctx) => {
+        for (const issue of validatePostSource(data, config.site.url)) {
+          ctx.addIssue({
+            code: "custom",
+            path: issue.path,
+            message: issue.message,
+          });
+        }
+      })
+      .transform(data => ({
+        ...data,
+        author: data.author?.trim() || config.site.author,
+        canonicalURL: data.canonicalURL?.trim(),
+        translationOf: data.translationOf?.trim(),
+      }));
   },
 });
 

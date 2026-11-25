@@ -2,12 +2,13 @@
 title: 在 Uber 的规模上高效运行软件工厂
 pubDatetime: 2026-11-25T16:47:00+08:00
 author: Uber Engineering（@UberEng）
+sourceType: translation
+translationOf: https://x.com/UberEng/status/2093444169037762840
 tags:
   - AI 智能体
   - 工程实践
-  - 转载
+  - 译文
 description: 翻译转载 Uber Engineering（@UberEng）原文：2026 年 2 月到 8 月，Uber 的 Agent 周活跃用户增长 7 倍、请求增长 9.4 倍，AI 总支出却自 4 月起趋稳。文章拆解软件工厂的四个层级和成本公式，介绍他们如何衡量每一项，以及模型选择、默认设置、提示词缓存、CLI 化 MCP、code-mode、上下文图谱和成本可见性等优化杠杆。
-canonicalURL: https://x.com/UberEng/status/2093444169037762840
 ogImage: ../../assets/images/uber-software-factory-efficiency/01-cover-2093412130758504448.jpg
 hideEditPost: true
 ---

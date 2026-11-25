@@ -2,12 +2,13 @@
 title: 验证工程：驾驭 30 个 Fable 5.2 Agent 的 40 万美元技能（完整教程）
 pubDatetime: 2026-11-25T10:41:00+08:00
 author: Arcos（@0xarcos）
+sourceType: translation
+translationOf: https://x.com/0xarcos/status/2123038548580245659
 tags:
   - AI 智能体
   - 工程实践
-  - 转载
+  - 译文
 description: 翻译转载 Arcos（@0xarcos）原文：Agent 说「完成」只是一种说法，不是事实。照着 Claude Code 团队的做法，逐个文件搭出一层验证：一个 skill、两个 hook、一份检查清单、一份证据文件，让你不再逐行读 diff。
-canonicalURL: https://x.com/0xarcos/status/2123038548580245659
 ogImage: ../../assets/images/verification-engineering/01-cover-2122706433531604992.png
 hideEditPost: true
 ---

@@ -1,11 +1,14 @@
 ---
 import Layout from "./Layout.astro";
 import config from "@/config";
+import { POST_SOURCE_META_NAME, type PostSourceType } from "@/utils/postSource";
 
 type Props = {
   title?: string;
   description?: string;
   ogImage?: string;
+  sourceType?: PostSourceType;
+  translationOf?: string;
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
@@ -13,8 +16,22 @@ type Props = {
 
 const { site } = config;
 
-const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
-  Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  sourceType = "original",
+  translationOf,
+  canonicalURL,
+  pubDatetime,
+  modDatetime,
+} = Astro.props;
+
+// Only verbatim reprints override <link rel="canonical">; originals and
+// translations always leave it undefined so Layout emits the self-referencing
+// current-page URL.
+const effectiveCanonicalURL =
+  sourceType === "reprint" ? canonicalURL : undefined;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -23,6 +40,14 @@ const structuredData = {
   image: ogImage,
   ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
+  ...(sourceType === "translation" &&
+    translationOf && {
+      inLanguage: site.lang,
+      translationOfWork: {
+        "@type": "CreativeWork",
+        url: translationOf,
+      },
+    }),
   author: [
     {
       "@type": "Person",
@@ -40,8 +65,15 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
 );
 ---
 
-<Layout {title} {description} {ogImage} {canonicalURL} ogType="article">
+<Layout
+  {title}
+  {description}
+  {ogImage}
+  canonicalURL={effectiveCanonicalURL}
+  ogType="article"
+>
   <Fragment slot="head">
+    <meta name={POST_SOURCE_META_NAME} content={sourceType} />
     {
       pubDatetime && (
         <meta

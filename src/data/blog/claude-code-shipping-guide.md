@@ -2,12 +2,13 @@
 title: 用 Claude Code 交付代码的实用指南
 pubDatetime: 2026-11-25T15:40:00+08:00
 author: Addy Osmani（@addyosmani）
+sourceType: translation
+translationOf: https://x.com/addyosmani/status/2125492213903978917
 tags:
   - AI 智能体
   - 工程实践
-  - 转载
+  - 译文
 description: 翻译转载 Addy Osmani（@addyosmani）原文：开了 PR 之后的琐事，交给 Agent。Claude Code 团队的实践：先用 /code-review 自审，再用 /ship 和 /steward 盯着 PR 走到合并，把反复出现的意见写成规则文件，最后用 Claude Ship 在团队范围内以观察模式安全落地。
-canonicalURL: https://x.com/addyosmani/status/2125492213903978917
 ogImage: ../../assets/images/claude-code-shipping-guide/01-cover-2125462635407982592.jpg
 hideEditPost: true
 ---
