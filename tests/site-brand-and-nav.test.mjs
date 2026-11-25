@@ -103,11 +103,11 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     /<loc>https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/<\/loc>/
   );
   assert.doesNotMatch(sitemapXml, /\/posts\/manus-zhangtao-pku-talk\//);
-  assert.doesNotMatch(
-    sitemapXml,
-    /\/posts\/uber-software-factory-efficiency\//
-  );
   const manusHtml = readDist("posts/manus-zhangtao-pku-talk/index.html");
+  assert.match(
+    manusHtml,
+    /<meta name="holoblog:source-type" content="reprint"/
+  );
   assert.match(
     manusHtml,
     /<link rel="canonical" href="https:\/\/x\.com\/whereisvivien\/status\/2123103532182282353"/
@@ -120,21 +120,46 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     manusHtml,
     /<meta (?:property|name)="twitter:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/manus-zhangtao-pku-talk\/"/
   );
-  const uberHtml = readDist(
-    "posts/uber-software-factory-efficiency/index.html"
-  );
-  assert.match(
-    uberHtml,
-    /<link rel="canonical" href="https:\/\/x\.com\/UberEng\/status\/2093444169037762840"/
-  );
-  assert.match(
-    uberHtml,
-    /<meta property="og:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/uber-software-factory-efficiency\/"/
-  );
-  assert.match(
-    uberHtml,
-    /<meta (?:property|name)="twitter:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/uber-software-factory-efficiency\/"/
-  );
+
+  const translatedSlugs = [
+    "all-code-is-slop",
+    "claude-code-shipping-guide",
+    "uber-agent-skills-evals",
+    "uber-software-factory-efficiency",
+    "verification-engineering",
+  ];
+  for (const slug of translatedSlugs) {
+    const postUrl = `https://blog.i-am-holo.top/posts/${slug}/`;
+    const escapedUrl = postUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(
+      sitemapXml,
+      new RegExp(`<loc>${escapedUrl}</loc>`),
+      `Expected translated post ${slug} in sitemap-0.xml`
+    );
+    const html = readDist(`posts/${slug}/index.html`);
+    assert.match(
+      html,
+      /<meta name="holoblog:source-type" content="translation"/,
+      `Expected source-type=translation on ${slug}`
+    );
+    assert.match(
+      html,
+      new RegExp(`<link rel="canonical" href="${escapedUrl}"`),
+      `Expected self-referencing canonical on ${slug}`
+    );
+    assert.match(
+      html,
+      new RegExp(`<meta property="og:url" content="${escapedUrl}"`),
+      `Expected local og:url on ${slug}`
+    );
+    assert.match(
+      html,
+      new RegExp(
+        `<meta (?:property|name)="twitter:url" content="${escapedUrl}"`
+      ),
+      `Expected local twitter:url on ${slug}`
+    );
+  }
   const talkPhoto =
     manusHtml.match(/<img\b[^>]*x-2123103707294568448[^>]*>/)?.[0] ?? "";
   assert.match(talkPhoto, /alt="张涛在台上分享，背后的投影显示「全球化视野」"/);

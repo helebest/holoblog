@@ -9,6 +9,8 @@ import { validateSocialUrls } from "../src/utils/validateSocialUrls.ts";
 const SITE = new URL("https://blog.i-am-holo.top/");
 const SITE_WITH_BASE = new URL("https://blog.i-am-holo.top/blog/");
 const EXTERNAL_X_URL = "https://x.com/UberEng/status/2093444169037762840";
+const EXTERNAL_UBER_URL =
+  "https://www.uber.com/us/en/blog/efficient-software-factory/";
 
 function fixture(t, siteRoot = SITE) {
   const dir = mkdtempSync(`${tmpdir()}${sep}holoblog-social-url-`);
@@ -155,6 +157,48 @@ test("fails when og:url or twitter:url is relative, missing trailing slash, miss
       assert.match(
         error.message,
         /posts\/broken\/: expected one twitter:url meta tag in <head>, found 2/
+      );
+      return true;
+    }
+  );
+});
+
+test("F14: enforces local og:url and twitter:url for non-X external sources as well", t => {
+  const site = fixture(t);
+  const pageUrl =
+    "https://blog.i-am-holo.top/posts/uber-software-factory-efficiency/";
+  const validNonX = site.writePage(
+    "posts/uber-software-factory-efficiency/",
+    metaHead({
+      canonical: EXTERNAL_UBER_URL,
+      ogUrl: pageUrl,
+      twitterUrl: pageUrl,
+    })
+  );
+  site.validate(validNonX);
+
+  const invalidNonX = site.writePage(
+    "posts/uber-software-factory-efficiency/",
+    metaHead({
+      canonical: pageUrl,
+      ogUrl: EXTERNAL_UBER_URL,
+      twitterUrl: EXTERNAL_UBER_URL,
+    })
+  );
+  assert.throws(
+    () => site.validate(invalidNonX),
+    error => {
+      assert.match(
+        error.message,
+        new RegExp(
+          `${pageUrl}: og:url points to ${EXTERNAL_UBER_URL}, expected ${pageUrl}`
+        )
+      );
+      assert.match(
+        error.message,
+        new RegExp(
+          `${pageUrl}: twitter:url points to ${EXTERNAL_UBER_URL}, expected ${pageUrl}`
+        )
       );
       return true;
     }

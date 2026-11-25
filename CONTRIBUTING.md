@@ -48,23 +48,25 @@
 
 ### 字段列表
 
-| 字段           | 类型              | 是否必填 | 说明                                                                                                                 |
-| -------------- | ----------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
-| `title`        | `string`          | **必填** | 文章标题（不能为空字符串）                                                                                           |
-| `pubDatetime`  | `Date`            | **必填** | 发布日期时间，推荐使用带东八区偏移的 ISO 8601 格式（如 `2026-11-19T13:00:00+08:00`），站点默认时区为 `Asia/Shanghai` |
-| `tags`         | `string[]`        | **必填** | 文章标签列表，至少包含 1 个非空标签                                                                                  |
-| `description`  | `string`          | **必填** | 文章摘要，用于列表卡片、SEO 描述与 RSS 订阅（不能为空字符串）                                                        |
-| `cover`        | `image \| string` | 可选     | 文章封面图（支持 `src/assets/images/` 相对路径或 `public/` 根路径），同时在未单独设置 `ogImage` 时作为社交分享图     |
-| `ogImage`      | `image \| string` | 可选     | 自定义社交媒体分享卡片图片                                                                                           |
-| `modDatetime`  | `Date`            | 可选     | 最后更新日期时间                                                                                                     |
-| `author`       | `string`          | 可选     | 文章作者，默认使用 `site.config.ts` 中的 `site.author`                                                               |
-| `draft`        | `boolean`         | 可选     | 设为 `true` 时仅在开发模式可见，生产构建不发布                                                                       |
-| `featured`     | `boolean`         | 可选     | 设为 `true` 时在首页「精选文章」区块置顶展示                                                                         |
-| `canonicalURL` | `string`          | 可选     | 原文规范链接（用于转载或跨平台同步）                                                                                 |
-| `hideToc`      | `boolean`         | 可选     | 设为 `true` 时隐藏文章目录                                                                                           |
-| `timezone`     | `string`          | 可选     | 单篇文章覆盖时区（IANA 名称，默认继承站点 `Asia/Shanghai`）                                                          |
+| 字段            | 类型                                       | 是否必填 | 说明                                                                                                                                                                        |
+| --------------- | ------------------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`         | `string`                                   | **必填** | 文章标题（不能为空字符串）                                                                                                                                                  |
+| `pubDatetime`   | `Date`                                     | **必填** | 发布日期时间，推荐使用带东八区偏移的 ISO 8601 格式（如 `2026-11-19T13:00:00+08:00`），站点默认时区为 `Asia/Shanghai`                                                        |
+| `tags`          | `string[]`                                 | **必填** | 文章标签列表，至少包含 1 个非空标签                                                                                                                                         |
+| `description`   | `string`                                   | **必填** | 文章摘要，用于列表卡片、SEO 描述与 RSS 订阅（不能为空字符串）                                                                                                               |
+| `cover`         | `image \| string`                          | 可选     | 文章封面图（支持 `src/assets/images/` 相对路径或 `public/` 根路径），同时在未单独设置 `ogImage` 时作为社交分享图                                                            |
+| `ogImage`       | `image \| string`                          | 可选     | 自定义社交媒体分享卡片图片                                                                                                                                                  |
+| `modDatetime`   | `Date`                                     | 可选     | 最后更新日期时间                                                                                                                                                            |
+| `author`        | `string`                                   | 条件必填 | 原创文章可选（默认使用 `site.config.ts` 中的 `site.author`）；`translation` 与 `reprint` **必须显式填写原作者**                                                             |
+| `sourceType`    | `"original" \| "translation" \| "reprint"` | 可选     | 内容来源类型，默认 `original`：`original`（本站原创）、`translation`（跨语种译文，自指 canonical 并进 sitemap）、`reprint`（同语种逐字转载，站外 canonical 且不进 sitemap） |
+| `translationOf` | `string`                                   | 条件必填 | 仅 `sourceType: translation` 时**必填**，填站外原文的完整 HTTP(S) URL（不含 `#`），仅作出处元数据，不写入 canonical；其余类型禁止填写                                       |
+| `draft`         | `boolean`                                  | 可选     | 设为 `true` 时仅在开发模式可见，生产构建不发布                                                                                                                              |
+| `featured`      | `boolean`                                  | 可选     | 设为 `true` 时在首页「精选文章」区块置顶展示                                                                                                                                |
+| `canonicalURL`  | `string`                                   | 条件必填 | 仅 `sourceType: reprint` 时**必填**，填站外权威原文的完整 HTTP(S) URL（不含 `#`）；`original` 与 `translation` 禁止填写（自动生成本站自指链接）                             |
+| `hideToc`       | `boolean`                                  | 可选     | 设为 `true` 时隐藏文章目录                                                                                                                                                  |
+| `timezone`      | `string`                                   | 可选     | 单篇文章覆盖时区（IANA 名称，默认继承站点 `Asia/Shanghai`）                                                                                                                 |
 
-> 带 `转载` 标签时，`canonicalURL` 必填。请填写站外原文的完整 HTTP(S) 链接，并省略 `#` 片段。
+> 完整内容来源与 Canonical / Sitemap 规范、三种类型 YAML 模板及报错排查指南见 [`docs/content-source-and-canonical.md`](./docs/content-source-and-canonical.md)。标签 `转载` / `译文` 仅作防呆校验，不驱动 SEO：写译文请填 `sourceType: translation` + `translationOf`（不要填 `canonicalURL`、不要打 `转载`），写同语种逐字转载才填 `sourceType: reprint` + `canonicalURL`。
 
 ### Frontmatter 示例
 
