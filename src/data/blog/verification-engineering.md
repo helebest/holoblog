@@ -392,6 +392,7 @@ Set up the verification layer from the article above in this repo.
 
 ### 第 1 步：CLAUDE.md，「完成」的定义
 
+<!-- prettier-ignore -->
 ```markdown
 # Done means proven
 
@@ -411,6 +412,7 @@ Set up the verification layer from the article above in this repo.
 
 skill 放在 .claude/skills 下。Claude 会读它的描述，在任务匹配时把它调进来。让它离它要检查的代码近一点；如果你的仓库里有不止一个应用，就多写几个。
 
+<!-- prettier-ignore -->
 ```markdown
 ---
 name: verify
@@ -452,6 +454,7 @@ Claude Code 团队维护着一份有 39 项的可靠性检查清单。每一项�
 
 先从五项开始，每出一次事故就加一项。
 
+<!-- prettier-ignore -->
 ```json
 {
   "checks": [
@@ -584,6 +587,7 @@ sys.exit(2)
 
 下面这段写进 .claude/settings.json，把两个 hook 都打开：
 
+<!-- prettier-ignore -->
 ```json
 {
   "hooks": {
@@ -599,6 +603,7 @@ sys.exit(2)
 
 模式则写在 .verify/gate.json 里：
 
+<!-- prettier-ignore -->
 ```json
 {"mode": "observe"}
 ```
