@@ -103,10 +103,37 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     /<loc>https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/<\/loc>/
   );
   assert.doesNotMatch(sitemapXml, /\/posts\/manus-zhangtao-pku-talk\//);
+  assert.doesNotMatch(
+    sitemapXml,
+    /\/posts\/uber-software-factory-efficiency\//
+  );
   const manusHtml = readDist("posts/manus-zhangtao-pku-talk/index.html");
   assert.match(
     manusHtml,
     /<link rel="canonical" href="https:\/\/x\.com\/whereisvivien\/status\/2123103532182282353"/
+  );
+  assert.match(
+    manusHtml,
+    /<meta property="og:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/manus-zhangtao-pku-talk\/"/
+  );
+  assert.match(
+    manusHtml,
+    /<meta (?:property|name)="twitter:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/manus-zhangtao-pku-talk\/"/
+  );
+  const uberHtml = readDist(
+    "posts/uber-software-factory-efficiency/index.html"
+  );
+  assert.match(
+    uberHtml,
+    /<link rel="canonical" href="https:\/\/x\.com\/UberEng\/status\/2093444169037762840"/
+  );
+  assert.match(
+    uberHtml,
+    /<meta property="og:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/uber-software-factory-efficiency\/"/
+  );
+  assert.match(
+    uberHtml,
+    /<meta (?:property|name)="twitter:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/uber-software-factory-efficiency\/"/
   );
   const talkPhoto =
     manusHtml.match(/<img\b[^>]*x-2123103707294568448[^>]*>/)?.[0] ?? "";
@@ -123,6 +150,14 @@ test("site domain, brand, socials, and navigation render as expected", () => {
   assert.match(
     indexHtml,
     /<link rel="canonical" href="https:\/\/blog\.i-am-holo\.top\/"/
+  );
+  assert.match(
+    indexHtml,
+    /<meta property="og:url" content="https:\/\/blog\.i-am-holo\.top\/"/
+  );
+  assert.match(
+    indexHtml,
+    /<meta (?:property|name)="twitter:url" content="https:\/\/blog\.i-am-holo\.top\/"/
   );
   assert.match(
     indexHtml,
@@ -173,6 +208,18 @@ test("site domain, brand, socials, and navigation render as expected", () => {
 
   // 5. Post detail page JSON-LD author/profile & shareLinks preserved
   const postHtml = readDist("posts/hello-world/index.html");
+  assert.match(
+    postHtml,
+    /<link rel="canonical" href="https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/"/
+  );
+  assert.match(
+    postHtml,
+    /<meta property="og:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/"/
+  );
+  assert.match(
+    postHtml,
+    /<meta (?:property|name)="twitter:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/"/
+  );
   const ldJsonRaw = postHtml.match(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
   )?.[1];

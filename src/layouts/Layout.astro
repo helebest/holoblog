@@ -18,11 +18,13 @@ type Props = {
 
 const { site } = config;
 
+const pageURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+
 const {
   title = site.title,
   description = site.description,
   ogImage = resolveDefaultOgImagePath(config),
-  canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
+  canonicalURL = pageURL,
   ogType = "website",
 } = Astro.props;
 
@@ -64,12 +66,12 @@ const rssHref = getAssetPath("rss.xml");
     <meta property="og:site_name" content={site.title} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:url" content={pageURL} />
     <meta property="og:image" content={socialImageURL} />
 
     <!-- Twitter / X -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:url" content={pageURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={socialImageURL} />
