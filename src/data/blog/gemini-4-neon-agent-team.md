@@ -15,7 +15,7 @@ hideEditPost: true
 
 > 本文翻译转载。
 >
-> 原文：[Gemini 4 Neon: Build an AI Agent team with the best Google model in 8 Steps ( Full-course )](https://x.com/0xMovez/status/2125577359269019791)，作者 Movez（[@0xMovez](https://x.com/0xMovez)），发布于 2026 年 11 月 25 日 21:08（北京时间）；同文亦见 [X Article](https://x.com/i/article/2125560293870669824)。文中代码与配置示例保留原文，并在其后附中文大意。文中嵌入的原帖已翻译，并附指向原帖的链接。
+> 原文：[Gemini 4 Neon: Build an AI Agent team with the best Google model in 8 Steps ( Full-course )](https://x.com/0xMovez/status/2125577359269019791)，作者 Movez（[@0xMovez](https://x.com/0xMovez)），发布于 2026 年 11 月 25 日 21:08（北京时间）；同文亦见 [X Article](https://x.com/i/article/2125560293870669824)。
 
 ---
 
