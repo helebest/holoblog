@@ -223,7 +223,7 @@ function. Do not change any logic.
 对于编译后的产物（旧的内部工具、你自己的固件、公司丢失了源码的 .exe），可以通过 MCP 把 Claude 接入反汇编器。主流选择有：
 
 - **REA（Reverse Engineer Anything）**，如果你想用一套配置搞定所有场景。这是一个基于 MIT 协议的 MCP 服务器与 CLI 工具，GitHub 上已有约 13 万星。它能把 Claude Code、Codex、Cursor 等接入 Ghidra、Hopper、IDA 和 JADX，还支持 HAR 文件、WASM 和固件：https://github.com/morluto/rea
-- **GhidraMCP**，用于 Ghidra（免费、开源）。原版是 LaurieWired 的 https://github.com/LaurieWired/GhidraMCP，如果你想要完整的 Ghidra 能力面，bethington 的 fork 暴露了 209 个工具：https://github.com/bethington/ghidra-mcp
+- **GhidraMCP**，用于 Ghidra（免费、开源）。原版是 LaurieWired 的 [https://github.com/LaurieWired/GhidraMCP](https://github.com/LaurieWired/GhidraMCP)，如果你想要完整的 Ghidra 能力面，bethington 的 fork 暴露了 209 个工具：https://github.com/bethington/ghidra-mcp
 - **ida-pro-mcp**，如果你有 IDA Pro
 - **Binary Ninja** 和 **radare2** 也都有 MCP 服务器
 - **cerberus-re**，如果你的目标是自己的 Apple 应用。它把 Ghidra、LLDB 和 Frida 整合进一个工作台，并附带一个 Claude Code skill：https://github.com/OwenPawl/cerberus-re-skill
