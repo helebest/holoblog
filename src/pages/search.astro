@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconX from "@/assets/icons/IconX.svg";
@@ -7,6 +8,10 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
+import Tag from "@/components/Tag.astro";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getUniqueTags } from "@/utils/getUniqueTags";
 import { getAssetPath } from "@/utils/withBase";
 import { isConfiguredValue } from "@/utils/search/aiProvider";
 import { useTranslations } from "@/i18n";
@@ -32,6 +37,12 @@ const aiSearchReady = Boolean(
   isConfiguredValue(aiSearch.turnstileSiteKey)
 );
 const canonicalSiteOrigin = new URL(config.site.url).origin;
+
+const posts = await getCollection("posts", ({ data }) => !data.draft);
+const latestPosts = getSortedPosts(posts).slice(0, 5);
+const popularTags = getUniqueTags(posts)
+  .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+  .slice(0, 8);
 
 const t = useTranslations(locale);
 const searchLabels = {
@@ -64,7 +75,7 @@ const searchLabels = {
   <Main pageTitle={t.pages.searchTitle}>
     <div
       id="pagefind-search"
-      class="mt-6"
+      class="mt-4"
       data-backurl={backUrl}
       data-bundle-path={pagefindBundlePath}
       data-site-origin={canonicalSiteOrigin}
@@ -83,7 +94,9 @@ const searchLabels = {
           <strong>{searchLabels.devHintTitle}</strong>
           {searchLabels.devHintBody}
         </p>
-        <code class="block rounded bg-black px-2 py-1 text-white">
+        <code
+          class="bg-code-background text-foreground border-border block rounded border px-2 py-1"
+        >
           pnpm run build
         </code>
       </div>
@@ -91,7 +104,7 @@ const searchLabels = {
       <form
         id="dual-search-form"
         role="search"
-        class="border-border bg-background focus-within:border-accent flex items-center gap-1.5 rounded-md border px-3 py-1.5 transition-colors"
+        class="border-input-border bg-background focus-within:border-accent focus-within:ring-accent focus-within:ring-offset-background flex items-center gap-1.5 rounded-md border px-3 py-1.5 transition-colors focus-within:ring-2 focus-within:ring-offset-2"
       >
         <IconSearch
           class="text-muted-foreground size-5 shrink-0"
@@ -116,7 +129,7 @@ const searchLabels = {
             hidden
             aria-label={searchLabels.clear}
             title={searchLabels.clear}
-            class="text-muted-foreground hover:text-foreground inline-flex size-7 items-center justify-center rounded transition-colors"
+            class="text-muted-foreground hover:text-foreground inline-flex size-11 items-center justify-center rounded transition-colors sm:size-9"
           >
             <IconX class="size-4" aria-hidden="true" />
           </button>
@@ -130,7 +143,7 @@ const searchLabels = {
                 aria-pressed="false"
                 aria-label={searchLabels.aiToggleLabel}
                 title={searchLabels.aiToggleTitle}
-                class="dual-ai-toggle border-border text-muted-foreground hover:border-foreground/35 hover:text-foreground inline-flex h-8 shrink-0 items-center justify-center rounded border px-2.5 font-mono text-xs font-medium whitespace-nowrap transition-colors select-none"
+                class="dual-ai-toggle border-input-border text-muted-foreground hover:border-foreground/50 hover:text-foreground inline-flex min-h-11 shrink-0 items-center justify-center rounded border px-3 font-mono text-xs font-medium whitespace-nowrap transition-colors select-none sm:min-h-9"
               >
                 +AI
               </button>
@@ -156,7 +169,7 @@ const searchLabels = {
         >
           <span
             aria-hidden="true"
-            class="bg-accent inline-block size-1.5 animate-pulse rounded-full"
+            class="bg-accent inline-block size-1.5 animate-pulse rounded-full motion-reduce:animate-none"
           ></span>
           {searchLabels.aiRecalling}
         </span>
@@ -191,10 +204,47 @@ const searchLabels = {
         <button
           id="dual-search-more"
           type="button"
-          class="border-border text-foreground hover:border-accent hover:text-accent w-full rounded-md border px-4 py-2 text-sm font-medium transition-colors"
+          class="border-input-border text-foreground hover:border-accent hover:text-accent w-full rounded-md border px-4 py-2.5 text-sm font-medium transition-colors"
         >
           {searchLabels.loadMore}
         </button>
+      </div>
+
+      <div
+        id="dual-search-suggestions"
+        class="border-border mt-8 grid gap-8 border-t pt-6 sm:grid-cols-2"
+      >
+        {
+          popularTags.length > 0 && (
+            <section>
+              <h2 class="text-base font-semibold">热门标签</h2>
+              <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                {popularTags.map(({ tag, tagName, count }) => (
+                  <Tag {tag} {tagName} {count} size="sm" />
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          latestPosts.length > 0 && (
+            <section>
+              <h2 class="text-base font-semibold">{t.home.recentPosts}</h2>
+              <ul class="mt-3 space-y-1">
+                {latestPosts.map(post => (
+                  <li>
+                    <a
+                      href={getPostUrl(post.id, post.filePath, locale)}
+                      class="text-foreground hover:text-accent inline-flex min-h-11 items-center py-1 text-sm leading-snug text-pretty transition-colors sm:min-h-8"
+                    >
+                      {post.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
       </div>
     </div>
   </Main>
@@ -276,7 +326,8 @@ const searchLabels = {
     const titleLink = document.createElement("a");
     titleLink.href = item.url;
     titleLink.textContent = item.title;
-    titleLink.className = "dual-result-link text-lg font-medium";
+    titleLink.className =
+      "dual-result-link text-lg leading-snug font-semibold sm:text-xl";
     header.append(titleLink);
 
     if (aiEnabled && (item.sources === "both" || item.sources === "ai")) {
@@ -290,7 +341,7 @@ const searchLabels = {
     if (item.pagefind?.excerptHtml) {
       const excerpt = document.createElement("p");
       excerpt.className =
-        "dual-result-excerpt text-foreground/85 mt-1.5 text-sm leading-relaxed";
+        "dual-result-excerpt text-foreground/85 mt-1.5 text-sm leading-relaxed text-pretty";
       excerpt.innerHTML = sanitizePagefindExcerpt(item.pagefind.excerptHtml);
       li.append(excerpt);
     }
@@ -298,8 +349,8 @@ const searchLabels = {
     if (item.ai?.snippet) {
       const aiSnippet = document.createElement("p");
       aiSnippet.className = item.pagefind
-        ? "border-accent/40 text-muted-foreground mt-2 border-s-2 ps-2.5 text-xs leading-relaxed"
-        : "text-foreground/85 mt-1.5 text-sm leading-relaxed";
+        ? "border-accent/40 text-muted-foreground mt-2 border-s-2 ps-2.5 text-xs leading-relaxed text-pretty"
+        : "text-foreground/85 mt-1.5 text-sm leading-relaxed text-pretty";
       aiSnippet.textContent = item.ai.snippet;
       li.append(aiSnippet);
     }
@@ -315,13 +366,13 @@ const searchLabels = {
         const subLink = document.createElement("a");
         subLink.href = sub.url;
         subLink.textContent = sub.title;
-        subLink.className = "dual-result-link font-medium";
+        subLink.className = "dual-result-sublink inline-block py-1 font-medium";
         subItem.append(subLink);
 
         if (sub.excerptHtml) {
           const subExcerpt = document.createElement("p");
           subExcerpt.className =
-            "dual-result-excerpt text-muted-foreground mt-0.5 text-xs leading-relaxed";
+            "dual-result-excerpt text-muted-foreground mt-0.5 text-xs leading-relaxed text-pretty";
           subExcerpt.innerHTML = sanitizePagefindExcerpt(sub.excerptHtml);
           subItem.append(subExcerpt);
         }
@@ -376,6 +427,9 @@ const searchLabels = {
     );
     const moreBtn =
       container.querySelector<HTMLButtonElement>("#dual-search-more");
+    const suggestions = container.querySelector<HTMLElement>(
+      "#dual-search-suggestions"
+    );
     const devHint = container.querySelector<HTMLElement>(
       "#dual-search-dev-hint"
     );
@@ -508,6 +562,7 @@ const searchLabels = {
         aiSummaryText!.replaceChildren();
         resultsList!.replaceChildren();
         moreWrap!.hidden = true;
+        if (suggestions) suggestions.hidden = false;
         if (devHint) devHint.hidden = true;
         return;
       }
@@ -536,6 +591,10 @@ const searchLabels = {
           count: totalCount,
           query: state.query,
         });
+      }
+
+      if (suggestions) {
+        suggestions.hidden = waitingInitialResults || totalCount > 0;
       }
 
       aiProgressEl!.hidden = !(
@@ -652,6 +711,13 @@ const searchLabels = {
       appearance: none;
     }
 
+    @media (forced-colors: active) {
+      #dual-search-form:focus-within {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+    }
+
     .dual-ai-toggle[aria-pressed="true"] {
       border-color: var(--accent);
       background-color: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -660,14 +726,29 @@ const searchLabels = {
     }
 
     .dual-result-link {
-      color: var(--accent);
-      text-decoration-line: underline;
-      text-decoration-style: dashed;
+      color: var(--foreground);
+      text-decoration-line: none;
       text-underline-offset: 4px;
+      transition: color 150ms ease;
     }
 
-    .dual-result-link:hover {
-      text-decoration-style: solid;
+    .dual-result-link:hover,
+    .dual-result-link:focus-visible {
+      color: var(--accent);
+      text-decoration-line: underline;
+    }
+
+    .dual-result-sublink {
+      color: color-mix(in srgb, var(--foreground) 88%, transparent);
+      text-decoration-line: none;
+      text-underline-offset: 4px;
+      transition: color 150ms ease;
+    }
+
+    .dual-result-sublink:hover,
+    .dual-result-sublink:focus-visible {
+      color: var(--accent);
+      text-decoration-line: underline;
     }
 
     .dual-result-excerpt mark {

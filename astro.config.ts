@@ -15,6 +15,7 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { canonicalSitemap } from "./src/utils/canonicalSitemap";
+import { rehypeLeadImage } from "./src/utils/rehypeLeadImage";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import {
   inlineTocDeprecation,
@@ -39,20 +40,26 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  image: {
+    layout: "constrained",
+    responsiveStyles: true,
+    breakpoints: [480, 768, 1200],
+  },
   markdown: {
-    // Deprecated: the theme no longer uses remark-toc or remark-collapse. They
-    // stay in package.json so a customised config importing them still builds,
-    // and are removed in v8.
     processor: unified({
       rehypePlugins: [
         rehypeHeadingIds,
         rehypeInlineToc,
         rehypeCallouts,
         rehypeTableWrapper,
+        rehypeLeadImage,
       ],
     }),
     shikiConfig: {
-      themes: { light: "min-light", dark: "night-owl" },
+      themes: {
+        light: "github-light-high-contrast",
+        dark: "github-dark-default",
+      },
       defaultColor: false,
       wrap: false,
       transformers: [
@@ -72,8 +79,8 @@ export default defineConfig({
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
-      styles: ["normal", "italic"],
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
       // Browsers only: OG images use their own CJK font (src/utils/ogImage.ts).
       formats: ["woff2"],
     },

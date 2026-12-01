@@ -88,6 +88,7 @@ const rssHref = getAssetPath("rss.xml");
       Server-rendered default (light background). The inline theme script below
       corrects it before first paint, and theme.ts keeps it in sync afterwards.
     -->
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fdfdfd" />
 
     <!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) -->
@@ -108,14 +109,30 @@ const rssHref = getAssetPath("rss.xml");
     -->
     <script is:inline>
       (function () {
-        const stored = localStorage.getItem("theme");
+        let stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch {
+          stored = null;
+        }
         const prefersDark = window.matchMedia(
           "(prefers-color-scheme: dark)"
         ).matches;
-        const theme = stored ?? (prefersDark ? "dark" : "light");
+        const theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : prefersDark
+              ? "dark"
+              : "light";
         const root = document.firstElementChild;
         root?.setAttribute("data-theme", theme);
         root?.classList.toggle("dark", theme === "dark");
+        document
+          .querySelector("meta[name='color-scheme']")
+          ?.setAttribute(
+            "content",
+            stored === "light" || stored === "dark" ? stored : "light dark"
+          );
         document
           .querySelector("meta[name='theme-color']")
           ?.setAttribute("content", theme === "dark" ? "#212737" : "#fdfdfd");
@@ -129,7 +146,7 @@ const rssHref = getAssetPath("rss.xml");
     <CustomHead {title} {description} />
   </head>
   <body
-    class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
+    class="bg-background font-app text-foreground selection:bg-accent selection:text-accent-foreground flex min-h-svh flex-col"
   >
     <slot />
     <script>

@@ -16,11 +16,6 @@ export const transformerFileName = ({
   hideDot = false,
 } = {}) => ({
   pre(node) {
-    // Add CSS custom property to the node
-    const fileNameOffset = style === "v1" ? "0.75rem" : "-0.75rem";
-    node.properties.style =
-      (node.properties.style || "") + `--file-name-offset: ${fileNameOffset};`;
-
     const raw = this.options.meta?.__raw?.split(" ");
 
     if (!raw) return;
@@ -37,6 +32,11 @@ export const transformerFileName = ({
 
     if (!file) return;
 
+    // Only inject CSS custom property when a file= label is present.
+    const fileNameOffset = style === "v1" ? "0.75rem" : "-0.75rem";
+    node.properties.style =
+      (node.properties.style || "") + `--file-name-offset: ${fileNameOffset};`;
+
     // Add additional margin and top padding to code block
     this.addClassToHast(
       node,
@@ -52,7 +52,7 @@ export const transformerFileName = ({
           "absolute py-1 text-foreground text-xs font-medium leading-4",
           hideDot
             ? "px-2"
-            : "pl-4 pr-2 before:inline-block before:size-1 before:bg-green-500 before:rounded-full before:absolute before:top-[45%] before:left-2",
+            : "pl-4 pr-2 before:inline-block before:size-1 before:bg-code-dot before:rounded-full before:absolute before:top-[45%] before:left-2",
           style === "v1"
             ? "left-0 -top-6 rounded-t-md border border-b-0 bg-muted/50"
             : "left-2 top-(--file-name-offset) border rounded-md bg-background",

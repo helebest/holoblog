@@ -34,39 +34,34 @@ const homePath = getRelativeLocaleUrl(locale, "");
     class="app-layout my-1"
   >
     <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        你好，欢迎光临
-      </h1>{" "}
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS 订阅"
-        title="RSS 订阅"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS 订阅</span>
-      </a>
+      <div class="my-4 flex items-center gap-2 sm:my-8">
+        <h1 class="text-4xl font-bold sm:text-5xl">你好，欢迎光临</h1>
+        <a
+          target="_blank"
+          href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+          class="inline-flex size-11 shrink-0 items-center justify-center rounded-md"
+          aria-label="RSS 订阅"
+          title="RSS 订阅"
+        >
+          <IconRss
+            width={22}
+            height={22}
+            aria-hidden="true"
+            class="stroke-accent stroke-3 rtl:-rotate-90"
+          />
+          <span class="sr-only">RSS 订阅</span>
+        </a>
+      </div>
 
-      <p>
-        这里是{" "}
-        {
-          config.site.title
-        }，用于记录技术笔记、阅读心得与日常思考。支持浅色与深色主题切换、全文搜索、标签分类与时间归档。
+      <p class="text-pretty">
+        我在这里写 AI 智能体和软件工程方面的笔记，也把一些值得读的长文译成中文。
       </p>
-      <p class="mt-2">
-        欢迎浏览最新文章，或前往{" "}
+      <p class="mt-2 text-pretty">
+        最新文章在下面，想了解这个站点可以看{" "}
         <LinkButton
           class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href={getRelativeLocaleUrl(locale, "about")}
-        >
-          关于页面
-        </LinkButton>{" "}
-        了解更多信息。
+          href={getRelativeLocaleUrl(locale, "about")}>About</LinkButton
+        >{"。"}
       </p>
       {
         socials.length > 0 && (

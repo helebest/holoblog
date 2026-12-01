@@ -62,6 +62,8 @@ export default {
     closeMenu: "Close menu",
     toggleTheme: "Toggle theme",
     darkTheme: "Dark theme",
+    switchToLightTheme: "Switch to light theme",
+    switchToDarkTheme: "Switch to dark theme",
     searchPlaceholder: "Search posts...",
     noResults: "No results found",
     goToPreviousPage: "Go to previous page",

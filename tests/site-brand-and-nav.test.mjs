@@ -79,8 +79,9 @@ test("site domain, brand, socials, and navigation render as expected", () => {
   assert.match(rssXml, /<link>https:\/\/blog\.i-am-holo\.top\/<\/link>/);
   assert.match(
     rssXml,
-    /<link>https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/<\/link>/
+    /<link>https:\/\/blog\.i-am-holo\.top\/posts\/llm-knowledge-base\/<\/link>/
   );
+  assert.doesNotMatch(rssXml, /\/posts\/hello-world\//);
 
   const robotsTxt = readDist("robots.txt");
   assert.match(
@@ -100,7 +101,13 @@ test("site domain, brand, socials, and navigation render as expected", () => {
   );
   assert.match(
     sitemapXml,
-    /<loc>https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/<\/loc>/
+    /<loc>https:\/\/blog\.i-am-holo\.top\/posts\/llm-knowledge-base\/<\/loc>/
+  );
+  assert.doesNotMatch(sitemapXml, /\/posts\/hello-world\//);
+  assert.equal(
+    fs.existsSync(path.join(DIST, "posts/hello-world/index.html")),
+    false,
+    "Draft post hello-world must not be published"
   );
   assert.doesNotMatch(sitemapXml, /\/posts\/manus-zhangtao-pku-talk\//);
   const manusHtml = readDist("posts/manus-zhangtao-pku-talk/index.html");
@@ -200,7 +207,7 @@ test("site domain, brand, socials, and navigation render as expected", () => {
   assert.match(headerHtml, /href="\/search\/"[^>]*title="Search"/);
   assert.match(
     headerHtml,
-    /<button\b[^>]*id="theme-btn"[^>]*aria-label="深色主题"[^>]*aria-pressed="false"/
+    /<button\b[^>]*id="theme-btn"[^>]*aria-label="Switch to dark theme"/
   );
   assert.match(headerHtml, /whitespace-nowrap/);
   assert.equal(
@@ -208,6 +215,13 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     false,
     "Header navigation links must stay relative for preview deployments"
   );
+
+  // Approved Home copy
+  assert.match(
+    indexHtml,
+    /我在这里写 AI 智能体和软件工程方面的笔记，也把一些值得读的长文译成中文。/
+  );
+  assert.match(indexHtml, /最新文章在下面，想了解这个站点可以看/);
 
   // Social links: real accounts only
   for (const socialUrl of [
@@ -221,29 +235,58 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     );
   }
 
-  // 4. About page content updated cleanly
+  // 4. About page content updated cleanly & visible English H1s on index pages
   const aboutHtml = readDist("about/index.html");
   assert.match(aboutHtml, /Holo[’']s Blog/);
-  assert.match(aboutHtml, /<strong>Holo<\/strong>/);
+  assert.match(
+    aboutHtml,
+    /我是 Holo。这是我的个人中文博客，关注 AI 智能体和软件工程。/
+  );
+  assert.match(aboutHtml, /aria-current="page"/);
   assert.equal(
     aboutHtml.includes("请在"),
     false,
     "About page must not contain placeholder setup instructions"
   );
 
+  for (const [relPath, heading] of [
+    ["posts/index.html", "Posts"],
+    ["tags/index.html", "Tags"],
+    ["archives/index.html", "Archives"],
+    ["search/index.html", "Search"],
+    ["about/index.html", "About"],
+  ]) {
+    const pageHtml = readDist(relPath);
+    const h1Tag = pageHtml.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? "";
+    assert.ok(h1Tag.length > 0, `Expected <h1> in dist/${relPath}`);
+    assert.equal(
+      h1Tag.includes("sr-only"),
+      false,
+      `Expected visible <h1> in dist/${relPath}`
+    );
+    assert.ok(
+      h1Tag.includes(heading),
+      `Expected English <h1> "${heading}" in dist/${relPath}`
+    );
+  }
+
+  // Tag breadcrumb uses display name instead of lowercased slug
+  const aiTagHtml = readDist("tags/ai-智能体/index.html");
+  assert.match(aiTagHtml, /aria-current="page"[^>]*>\s*AI 智能体\s*<\/span>/);
+
   // 5. Post detail page JSON-LD author/profile & shareLinks preserved
-  const postHtml = readDist("posts/hello-world/index.html");
+  const postHtml = readDist("posts/llm-knowledge-base/index.html");
   assert.match(
     postHtml,
-    /<link rel="canonical" href="https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/"/
+    /<link rel="canonical" href="https:\/\/blog\.i-am-holo\.top\/posts\/llm-knowledge-base\/"/
   );
   assert.match(
     postHtml,
-    /<meta property="og:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/"/
+    /<meta property="og:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/llm-knowledge-base\/"/
   );
   assert.match(
     postHtml,
-    /<meta (?:property|name)="twitter:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/hello-world\/"/
+    /<meta (?:property|name)="twitter:url" content="https:\/\/blog\.i-am-holo\.top\/posts\/llm-knowledge-base\/"/
   );
   const ldJsonRaw = postHtml.match(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/

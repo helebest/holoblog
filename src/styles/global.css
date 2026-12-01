@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "./theme.css";
 @import "./typography.css";
-@import "rehype-callouts/theme/obsidian";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -12,6 +11,7 @@
      * slanting the glyphs. Latin text still uses real italics when available.
      */
     font-synthesis-style: none;
+    scrollbar-gutter: stable;
   }
   * {
     @apply border-border outline-accent/75;

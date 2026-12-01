@@ -1,35 +1,109 @@
 ---
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import IconSearch from "@/assets/icons/IconSearch.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import LinkButton from "@/components/LinkButton.astro";
-import { getRelativeLocaleUrl } from "astro:i18n";
+import Tag from "@/components/Tag.astro";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getUniqueTags } from "@/utils/getUniqueTags";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+
+const posts = await getCollection("posts", ({ data }) => !data.draft);
+const latestPosts = getSortedPosts(posts).slice(0, 5);
+const popularTags = getUniqueTags(posts)
+  .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+  .slice(0, 8);
+const searchAction = getRelativeLocaleUrl(locale, "search");
 ---
 
 <Layout title={`${t.notFound.title} | ${config.site.title}`}>
   <Header />
 
-  <main
-    id="main-content"
-    class="app-layout my-1 flex flex-1 items-center justify-center"
-  >
-    <div class="mb-14 flex flex-col items-center justify-center">
-      <h1 class="text-accent font-mono text-9xl font-bold">404</h1>
-      <span aria-hidden="true" class="text-muted-foreground mt-2 text-2xl">
-        ¯\_(ツ)_/¯
-      </span>
-      <p class="mt-4 text-2xl sm:text-3xl">{t.notFound.message}</p>
-      <LinkButton
-        href={getRelativeLocaleUrl(locale, "")}
-        class="my-6 text-lg underline decoration-dashed underline-offset-8"
+  <main id="main-content" class="app-layout my-1 flex-1 py-10 sm:py-14">
+    <div class="mx-auto max-w-xl text-center">
+      <h1 class="text-accent font-mono text-7xl font-bold sm:text-8xl">404</h1>
+      <p class="mt-4 text-xl font-medium sm:text-2xl">{t.notFound.message}</p>
+
+      <form
+        action={searchAction}
+        method="get"
+        role="search"
+        class="border-input-border bg-background focus-within:border-accent focus-within:ring-accent focus-within:ring-offset-background mt-6 flex items-center gap-2 rounded-md border px-3 py-1.5 text-start transition-colors focus-within:ring-2 focus-within:ring-offset-2"
       >
-        {t.notFound.goHome}
-      </LinkButton>
+        <IconSearch
+          class="text-muted-foreground size-5 shrink-0"
+          aria-hidden="true"
+        />
+        <label for="not-found-search" class="sr-only">
+          {t.search?.label ?? "搜索本站"}
+        </label>
+        <input
+          id="not-found-search"
+          type="search"
+          name="q"
+          placeholder={t.a11y.searchPlaceholder}
+          autocomplete="off"
+          class="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent py-1.5 text-base focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="border-input-border text-foreground hover:border-accent hover:text-accent inline-flex min-h-11 shrink-0 items-center justify-center rounded border px-3 text-sm font-medium transition-colors sm:min-h-9"
+        >
+          {t.nav.search}
+        </button>
+      </form>
+
+      <div class="mt-4">
+        <LinkButton
+          href={getRelativeLocaleUrl(locale, "")}
+          class="inline-flex min-h-11 items-center text-base underline decoration-dashed underline-offset-8"
+        >
+          {t.notFound.goHome}
+        </LinkButton>
+      </div>
+    </div>
+
+    <div class="border-border mt-10 grid gap-8 border-t pt-8 sm:grid-cols-2">
+      {
+        popularTags.length > 0 && (
+          <section>
+            <h2 class="text-lg font-semibold">热门标签</h2>
+            <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              {popularTags.map(({ tag, tagName, count }) => (
+                <Tag {tag} {tagName} {count} size="sm" />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        latestPosts.length > 0 && (
+          <section>
+            <h2 class="text-lg font-semibold">{t.home.recentPosts}</h2>
+            <ul class="mt-3 space-y-1">
+              {latestPosts.map(post => (
+                <li>
+                  <a
+                    href={getPostUrl(post.id, post.filePath, locale)}
+                    class="text-foreground hover:text-accent inline-flex min-h-11 items-center py-1 text-sm leading-snug text-pretty transition-colors sm:min-h-8"
+                  >
+                    {post.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
     </div>
   </main>
 

@@ -178,8 +178,8 @@ test("underscore-prefixed directories and files are excluded from build outputs"
     const dataStore = fs.readFileSync(dataStorePath, "utf8");
     assert.match(
       dataStore,
-      /hello-world/,
-      "Expected normal post 'hello-world' in content data store"
+      /llm-knowledge-base/,
+      "Expected normal post 'llm-knowledge-base' in content data store"
     );
     assert.match(
       dataStore,
@@ -205,20 +205,29 @@ test("underscore-prefixed directories and files are excluded from build outputs"
     }
 
     // 2. Verify normal post is published across detail page, lists, RSS, and search
-    const helloWorldDetailPath = path.join(
+    const publishedSlug = "llm-knowledge-base";
+    const publishedTitle = "让 AI 替我维护知识库：从 Karpathy 的 LLM Wiki 说起";
+    const normalDetailPath = path.join(
       distDir,
-      "posts/hello-world/index.html"
+      `posts/${publishedSlug}/index.html`
     );
     assert.equal(
-      fs.existsSync(helloWorldDetailPath),
+      fs.existsSync(normalDetailPath),
       true,
-      "Expected normal post detail page /posts/hello-world/index.html"
+      `Expected normal post detail page /posts/${publishedSlug}/index.html`
     );
-    const helloWorldDetail = fs.readFileSync(helloWorldDetailPath, "utf8");
-    assert.match(helloWorldDetail, /你好世界/);
+    const normalDetail = fs.readFileSync(normalDetailPath, "utf8");
+    assert.match(normalDetail, /让 AI 替我维护知识库/);
+
+    // Draft hello-world must stay excluded from build outputs
+    assert.equal(
+      fs.existsSync(path.join(distDir, "posts/hello-world/index.html")),
+      false,
+      "Draft post hello-world must not be generated in dist/"
+    );
 
     // The home page shows only the newest `perIndex` posts and /posts/ is
-    // paginated, so the oldest post is guaranteed only in the archive and on
+    // paginated, so an older post is guaranteed only in the archive and on
     // some page of the paginated post list.
     const postListPages = fs
       .readdirSync(path.join(distDir, "posts"), { withFileTypes: true })
@@ -227,35 +236,39 @@ test("underscore-prefixed directories and files are excluded from build outputs"
       .concat("posts/index.html")
       .filter(relPath => fs.existsSync(path.join(distDir, relPath)));
     const listingPage = postListPages.find(relPath =>
-      /\/posts\/hello-world/.test(
+      new RegExp(`/posts/${publishedSlug}`).test(
         fs.readFileSync(path.join(distDir, relPath), "utf8")
       )
     );
     assert.ok(
       listingPage,
-      `Expected /posts/hello-world link on a post list page (${postListPages.join(", ")})`
+      `Expected /posts/${publishedSlug} link on a post list page (${postListPages.join(", ")})`
     );
 
     for (const listRelPath of [listingPage, "archives/index.html"]) {
       const html = fs.readFileSync(path.join(distDir, listRelPath), "utf8");
       assert.match(
         html,
-        /你好世界/,
-        `Expected '你好世界' in dist/${listRelPath}`
+        /让 AI 替我维护知识库/,
+        `Expected published post title in dist/${listRelPath}`
       );
       assert.match(
         html,
-        /\/posts\/hello-world/,
-        `Expected /posts/hello-world link in dist/${listRelPath}`
+        new RegExp(`/posts/${publishedSlug}`),
+        `Expected /posts/${publishedSlug} link in dist/${listRelPath}`
       );
     }
 
     const rssXml = fs.readFileSync(path.join(distDir, "rss.xml"), "utf8");
-    assert.match(rssXml, /你好世界/, "Expected '你好世界' in dist/rss.xml");
     assert.match(
       rssXml,
-      /\/posts\/hello-world/,
-      "Expected /posts/hello-world in dist/rss.xml"
+      /让 AI 替我维护知识库/,
+      "Expected published post title in dist/rss.xml"
+    );
+    assert.match(
+      rssXml,
+      new RegExp(`/posts/${publishedSlug}`),
+      `Expected /posts/${publishedSlug} in dist/rss.xml`
     );
 
     // 3. Verify no fixture detail route, HTML output, RSS, or sitemap contains private fixtures
@@ -312,17 +325,17 @@ test("underscore-prefixed directories and files are excluded from build outputs"
       "Expected Pagefind .pf_fragment files in dist/pagefind/fragment/"
     );
 
-    let foundHelloWorldInSearch = false;
+    let foundPublishedPostInSearch = false;
     for (const fragmentFile of fragmentFiles) {
       const decoded = zlib
         .gunzipSync(fs.readFileSync(fragmentFile))
         .toString("utf8");
       const fragment = JSON.parse(decoded.replace(/^pagefind_dcd/, ""));
       if (
-        fragment.url === "/posts/hello-world/" &&
-        fragment.meta?.title === "你好世界"
+        fragment.url === `/posts/${publishedSlug}/` &&
+        fragment.meta?.title === publishedTitle
       ) {
-        foundHelloWorldInSearch = true;
+        foundPublishedPostInSearch = true;
       }
 
       const serialized = JSON.stringify(fragment).toLowerCase();
@@ -345,9 +358,9 @@ test("underscore-prefixed directories and files are excluded from build outputs"
       }
     }
     assert.equal(
-      foundHelloWorldInSearch,
+      foundPublishedPostInSearch,
       true,
-      "Expected normal post '你好世界' (/posts/hello-world/) in Pagefind search fragments"
+      `Expected normal post '${publishedTitle}' (/posts/${publishedSlug}/) in Pagefind search fragments`
     );
 
     const indexDir = path.join(distDir, "pagefind/index");
