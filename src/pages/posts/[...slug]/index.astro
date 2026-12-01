@@ -438,8 +438,12 @@ const ogImage = ogImageUrl
         "max-h-[90dvh] max-w-[90dvw] touch-none cursor-default object-contain select-none transition-transform duration-100 ease-out motion-reduce:transition-none data-[zoom=drag]:cursor-grabbing data-[zoom=drag]:transition-none data-[zoom=in]:cursor-grab";
 
       overlay.append(closeButton, image);
+      let allowBackdropClick = true;
       overlay.addEventListener("click", e => {
-        if (e.target === overlay && currentScale <= 1) closeLightbox();
+        const shouldClose =
+          allowBackdropClick && e.target === overlay && currentScale <= 1;
+        allowBackdropClick = true;
+        if (shouldClose) closeLightbox();
       });
 
       let currentScale = 1;
@@ -453,7 +457,10 @@ const ogImage = ogImageUrl
       let panStartTranslateY = 0;
       let lastTapTime = 0;
 
-      const activePointers = new Map<number, { x: number; y: number }>();
+      const activePointers = new Map<
+        number,
+        { x: number; y: number; captureTarget: Element }
+      >();
 
       function applyTransform() {
         image.style.transform = `scale(${currentScale}) translate(${translateX}px, ${translateY}px)`;
@@ -493,30 +500,56 @@ const ogImage = ogImageUrl
 
       function onWindowBlur() {
         if (activePointers.size === 0) return;
+        for (const [pointerId, pointer] of activePointers) {
+          try {
+            if (pointer.captureTarget.hasPointerCapture(pointerId)) {
+              pointer.captureTarget.releasePointerCapture(pointerId);
+            }
+          } catch {
+            // Ignore release failures.
+          }
+        }
         activePointers.clear();
+        allowBackdropClick = false;
         finishPointerInteraction();
       }
 
       overlay.addEventListener("pointerdown", e => {
+        if (!overlay) return;
         if ((e.target as Element | null)?.closest("button")) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
 
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        // Capture on the original target so click is not retargeted to `overlay`
+        // when the interaction begins on the image.
+        const captureTarget =
+          e.target instanceof Element && overlay.contains(e.target)
+            ? e.target
+            : overlay;
+
+        activePointers.set(e.pointerId, {
+          x: e.clientX,
+          y: e.clientY,
+          captureTarget,
+        });
         try {
-          overlay?.setPointerCapture(e.pointerId);
+          captureTarget.setPointerCapture(e.pointerId);
         } catch {
           // Ignore capture failures on synthetic events.
         }
 
         if (activePointers.size === 2) {
+          allowBackdropClick = false;
           const pts = Array.from(activePointers.values());
           image.setAttribute("data-zoom", "drag");
           initialDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
           initialScale = currentScale;
         } else if (activePointers.size === 1) {
-          if (e.pointerType !== "mouse") {
+          allowBackdropClick = e.target === overlay && currentScale <= 1;
+
+          if (e.pointerType !== "mouse" && e.target !== overlay) {
             const now = Date.now();
             if (now - lastTapTime < 300) {
+              allowBackdropClick = false;
               if (currentScale > 1) {
                 resetTransform();
               } else {
@@ -548,10 +581,13 @@ const ogImage = ogImageUrl
       });
 
       overlay.addEventListener("pointermove", e => {
-        if (!activePointers.has(e.pointerId) || !overlay) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const entry = activePointers.get(e.pointerId);
+        if (!entry || !overlay) return;
+        entry.x = e.clientX;
+        entry.y = e.clientY;
 
         if (activePointers.size === 2 && initialDist > 0) {
+          allowBackdropClick = false;
           const pts = Array.from(activePointers.values());
           const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
           const oldScale = currentScale;
@@ -571,6 +607,7 @@ const ogImage = ogImageUrl
           clampTranslate();
           applyTransform();
         } else if (activePointers.size === 1 && currentScale > 1) {
+          allowBackdropClick = false;
           image.setAttribute("data-zoom", "drag");
           translateX =
             panStartTranslateX + (e.clientX - panStartX) / currentScale;
@@ -582,11 +619,15 @@ const ogImage = ogImageUrl
       });
 
       const onPointerEnd = (e: PointerEvent) => {
-        if (!activePointers.has(e.pointerId)) return;
+        const entry = activePointers.get(e.pointerId);
+        if (!entry) return;
         activePointers.delete(e.pointerId);
+        if (e.type === "pointercancel") {
+          allowBackdropClick = false;
+        }
         try {
-          if (overlay?.hasPointerCapture(e.pointerId)) {
-            overlay.releasePointerCapture(e.pointerId);
+          if (entry.captureTarget.hasPointerCapture(e.pointerId)) {
+            entry.captureTarget.releasePointerCapture(e.pointerId);
           }
         } catch {
           // Ignore release failures.
