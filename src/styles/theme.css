@@ -7,7 +7,14 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-input-border: var(--input-border);
   --color-code-background: var(--code-background);
+  --color-diff-add-bg: var(--diff-add-bg);
+  --color-diff-add-fg: var(--diff-add-fg);
+  --color-diff-remove-bg: var(--diff-remove-bg);
+  --color-diff-remove-fg: var(--diff-remove-fg);
+  --color-code-highlight-bg: var(--code-highlight-bg);
+  --color-code-dot: var(--code-dot);
   /*
    * Body text uses a proportional system stack: each OS pairs its Latin UI
    * font with its native CJK font (SF + PingFang, Segoe + YaHei, ...), so
@@ -34,6 +41,10 @@
 }
 
 /* Light theme values */
+:root {
+  color-scheme: light dark;
+}
+
 :root,
 [data-theme="light"] {
   --background: #fdfdfd;
@@ -43,17 +54,36 @@
   --muted: #e6e6e6;
   --muted-foreground: #6b7280;
   --border: #ece9e9;
+  --input-border: #868c96;
   --code-background: #f6f7f9;
+  --diff-add-bg: rgb(22 163 74 / 0.14);
+  --diff-add-fg: #15803d;
+  --diff-remove-bg: rgb(220 38 38 / 0.14);
+  --diff-remove-fg: #b91c1c;
+  --code-highlight-bg: rgb(100 116 139 / 0.16);
+  --code-dot: #16a34a;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
 }
 
 /* Dark theme values */
 [data-theme="dark"] {
+  color-scheme: dark;
   --background: #212737;
   --foreground: #eaedf3;
   --accent: #ff6b01;
-  --accent-foreground: #ffffff;
+  --accent-foreground: #141821;
   --muted: #343f60;
   --muted-foreground: #afb9ca;
   --border: #3b4359;
+  --input-border: #707b94;
   --code-background: #1a2030;
+  --diff-add-bg: rgb(74 222 128 / 0.16);
+  --diff-add-fg: #4ade80;
+  --diff-remove-bg: rgb(248 113 113 / 0.16);
+  --diff-remove-fg: #f87171;
+  --code-highlight-bg: rgb(148 163 184 / 0.18);
+  --code-dot: #4ade80;
 }

@@ -4,6 +4,12 @@ import { stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
+type Props = {
+  currentLabel?: string;
+};
+
+const { currentLabel } = Astro.props;
+
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 
@@ -44,18 +50,19 @@ if (breadcrumbList[0] === "posts") {
 }
 
 // if breadcrumb is Home > Tags > [tag] > [page] <etc>
-// replace [tag] > [page] with localized [tag] (page number)
-if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
+// replace [tag] > [page] with display tagName (page number)
+if (breadcrumbList[0] === "tags" && breadcrumbList[1]) {
+  const displayTag = currentLabel ?? decodeSegment(breadcrumbList[1]);
   const pageNum = Number(breadcrumbList[2]);
-  breadcrumbList.splice(
-    1,
-    3,
-    `${decodeSegment(breadcrumbList[1])}${pageSuffix(pageNum)}`
-  );
+  if (breadcrumbList[2] && !isNaN(pageNum)) {
+    breadcrumbList.splice(1, 3, `${displayTag}${pageSuffix(pageNum)}`);
+  } else {
+    breadcrumbList.splice(1, 1, displayTag);
+  }
 }
 ---
 
-<nav class="app-layout mt-10 mb-2 sm:mt-14" aria-label="面包屑导航">
+<nav class="app-layout mt-10 mb-2 sm:mt-14" aria-label="Breadcrumb">
   <ul
     class="flex flex-wrap items-center gap-x-1 font-light [&>li:not(:last-child)>a]:hover:opacity-100"
   >
@@ -70,10 +77,12 @@ if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
         index + 1 === breadcrumbList.length ? (
           <li>
             <span
-              class:list={["capitalize opacity-75", { lowercase: index > 0 }]}
+              class:list={[
+                "opacity-75",
+                { capitalize: !currentLabel && index === 0 },
+              ]}
               aria-current="page"
             >
-              {/* make the last part lowercase in Home > Tags > some-tag */}
               {navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}
             </span>
           </li>

@@ -25,7 +25,9 @@ export function useTranslations(locale: string = "zh-CN"): ResolvedStrings {
     a11y: {
       skipTableOfContents: "跳过目录",
       sectionLink: "本节链接：{{heading}}",
-      darkTheme: "深色主题",
+      darkTheme: "Dark theme",
+      switchToLightTheme: "Switch to light theme",
+      switchToDarkTheme: "Switch to dark theme",
       ...t.a11y,
     },
   };

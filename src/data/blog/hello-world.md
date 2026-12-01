@@ -1,6 +1,7 @@
 ---
 title: 你好世界
 pubDatetime: 2026-11-19T13:00:00+08:00
+draft: true
 tags:
   - 随笔
   - 测试
