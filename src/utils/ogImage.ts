@@ -23,7 +23,7 @@ const COLORS = {
   foreground: "#282728",
   muted: "#6b7280",
   border: "#ece9e9",
-  accent: "#006cac",
+  accent: "#324fc6",
   accentForeground: "#ffffff",
 };
 

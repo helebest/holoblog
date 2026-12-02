@@ -4,6 +4,8 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -49,8 +51,10 @@
 [data-theme="light"] {
   --background: #fdfdfd;
   --foreground: #282728;
-  --accent: #006cac;
+  --accent: #324fc6;
   --accent-foreground: #ffffff;
+  --selection: #c9cdeb;
+  --selection-foreground: var(--foreground);
   --muted: #e6e6e6;
   --muted-foreground: #6b7280;
   --border: #ece9e9;
@@ -75,6 +79,8 @@
   --foreground: #eaedf3;
   --accent: #ff6b01;
   --accent-foreground: #141821;
+  --selection: var(--accent);
+  --selection-foreground: var(--accent-foreground);
   --muted: #343f60;
   --muted-foreground: #afb9ca;
   --border: #3b4359;
