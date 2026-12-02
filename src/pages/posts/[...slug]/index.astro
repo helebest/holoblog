@@ -243,10 +243,11 @@ const ogImage = ogImageUrl
     progressContainer.id = "reading-progress";
     progressContainer.setAttribute("aria-hidden", "true");
     progressContainer.className =
-      "progress-container fixed top-0 left-0 z-10 h-1 w-full bg-background";
+      "progress-container fixed top-0 left-0 z-10 h-0.5 w-full bg-background";
 
     const progressBar = document.createElement("div");
-    progressBar.className = "progress-bar h-1 w-0 bg-accent";
+    progressBar.className =
+      "progress-bar h-0.5 w-0 bg-[#324fc6] dark:bg-accent";
     progressBar.id = "myBar";
 
     progressContainer.appendChild(progressBar);
