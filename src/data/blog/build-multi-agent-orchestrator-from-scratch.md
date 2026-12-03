@@ -92,28 +92,28 @@ Agent 之间从不直接对话，编排器始终是中间人。这个中间层�
 
 RPC 模型用起来就像异步函数调用。
 
-协调者 Agent 调用一个委派工具，派生一个子工人，拿到一个线程句柄，然后继续处理其他工作，同时异步等待工人完成并返回输出。
+协调者 Agent 调用一个委派工具，派生一个子 Worker，拿到一个线程句柄，然后继续处理其他工作，同时异步等待 Worker 完成并返回输出。
 
 好处是简单。编排器几乎不需要管理中间的运行时状态。
 
-一旦协作不再简单，裂缝就出现了。比如，一个后端工人写代码写到一半，不知道规范里某个 API 字段是什么。纯 RPC 模型围绕请求/响应的返回值构建，子 Agent 只能停下来，把问题作为部分结果抛回给协调者。即使编排器支持之后复用同一个线程句柄恢复执行，每一次来回仍然得经过协调者，走一次全新的往返。
+一旦协作不再简单，裂缝就出现了。比如，一个后端 Worker 写代码写到一半，不知道规范里某个 API 字段是什么。纯 RPC 模型围绕请求/响应的返回值构建，子 Agent 只能停下来，把问题作为部分结果抛回给协调者。即使编排器支持之后复用同一个线程句柄恢复执行，每一次来回仍然得经过协调者，走一次全新的往返。
 
 ![示意图，标题「RPC Execution Tree (T3 Code Style)」（RPC 执行树，T3 Code 风格）。顶部橙色方框「Coordinator」，注明「Forced to relay everything」（被迫转发一切）。左下半透明方框「Worker A (Run #1)」带问号，注明「Exits & dies」（退出并终止）；步骤 1「Blocked on “?” -> returns & dies」（卡在问题上，返回后终止）指向协调者。步骤 2「Spawns NEW Worker A with info」（带着信息派生新的 Worker A）指向「Worker A (Run #2)」（New instance，新实例）。它与「Worker B」之间是一条画了叉的虚线，标注「No direct link」（没有直接连接）。底部文字：「Every question forces a new RPC call -> Main thread context bloats」（每个问题都会强制发起一次新的 RPC 调用，主线程上下文膨胀）。](../../assets/images/build-multi-agent-orchestrator-from-scratch/04-rpc-execution-tree.jpg)
 
 这就带来两个眼前的瓶颈：
 
 - 协调者变成了消息中继，要管理零碎的恢复周期或重新委派，导致主线程的上下文不断膨胀。
-- 工人 Agent 之间无法对话。如果工人 A 需要从工人 B 那里获取一个字段名，这个问题必须经由协调者传递。整个团队的上限被卡在这个单一瓶颈上。
+- Worker 之间无法对话。如果 Worker A 需要从 Worker B 那里获取一个字段名，这个问题必须经由协调者传递。整个团队的上限被卡在这个单一瓶颈上。
 
 ### 2. Orca 风格：持久邮箱队列
 
 邮箱模型借鉴了 Actor 模型：每个活跃的 Agent 都是真实、持久存在的实体，有自己的收件箱地址。
 
-还是以刚才被卡住的工人为例。它不用拆掉重来，而是向对应的队友发一条消息，然后原地挂起。编排工具拦截这条消息，检查接收方的状态。如果接收方正在运行工具，消息就在队列里等待，直到那一轮结束。回复到达后，编排工具会在被挂起的工人停下的地方把它唤醒。
+还是以刚才被卡住的 Worker 为例。它不用拆掉重来，而是向对应的队友发一条消息，然后原地挂起。编排工具拦截这条消息，检查接收方的状态。如果接收方正在运行工具，消息就在队列里等待，直到那一轮结束。回复到达后，编排工具会在被挂起的 Worker 停下的地方把它唤醒。
 
-这就摆脱了临时的、调用即销毁的执行方式。你获得了真正的双向异步消息，以及工人之间无需打扰协调者的直接点对点通信。代价是工程上的负担：编排工具现在要负责路由、排队、挂起和唤醒的生命周期管理。
+这就摆脱了临时的、调用即销毁的执行方式。你获得了真正的双向异步消息，以及 Worker 之间无需打扰协调者的直接点对点通信。代价是工程上的负担：编排工具现在要负责路由、排队、挂起和唤醒的生命周期管理。
 
-![示意图，标题「Persistent Mailbox Queue (Orca Style)」（持久邮箱队列，Orca 风格）。顶部虚线灰色方框「Coordinator (unbothered)」（协调者，未被打扰）。中间橙色方框「Orchestrator」，里面是「Mailbox Queue」（邮箱队列），下方标着「Routes · Queues · Suspends · Wakes」（路由、排队、挂起、唤醒）。左侧「Worker A (Persistent)」（持久工人 A），注明「Suspends in place -> Wakes & continues」（原地挂起，然后唤醒并继续）；右侧「Worker B (Persistent)」，注明「Reads queue when idle」（空闲时读取队列）。四个步骤：「1. Send ‘?’ & suspend」（发送问题并挂起）、「2. Queue & deliver when idle」（排队，空闲时投递）、「3. Send reply」（发送回复）、「4. Wake A in place」（原地唤醒 A）。底部文字：「No restart needed — Orchestrator handles routing, queuing & wake-up」（无需重启，由编排器处理路由、排队和唤醒）。](../../assets/images/build-multi-agent-orchestrator-from-scratch/05-mailbox-queue.jpg)
+![示意图，标题「Persistent Mailbox Queue (Orca Style)」（持久邮箱队列，Orca 风格）。顶部虚线灰色方框「Coordinator (unbothered)」（协调者，未被打扰）。中间橙色方框「Orchestrator」，里面是「Mailbox Queue」（邮箱队列），下方标着「Routes · Queues · Suspends · Wakes」（路由、排队、挂起、唤醒）。左侧「Worker A (Persistent)」（持久 Worker A），注明「Suspends in place -> Wakes & continues」（原地挂起，然后唤醒并继续）；右侧「Worker B (Persistent)」，注明「Reads queue when idle」（空闲时读取队列）。四个步骤：「1. Send ‘?’ & suspend」（发送问题并挂起）、「2. Queue & deliver when idle」（排队，空闲时投递）、「3. Send reply」（发送回复）、「4. Wake A in place」（原地唤醒 A）。底部文字：「No restart needed — Orchestrator handles routing, queuing & wake-up」（无需重启，由编排器处理路由、排队和唤醒）。](../../assets/images/build-multi-agent-orchestrator-from-scratch/05-mailbox-queue.jpg)
 
 有意思的是，第三方编排器也好，前沿的原生运行框架也罢，在多轮协作中都在向邮箱模式靠拢。主要区别在于邮箱放在哪里：
 
@@ -131,11 +131,11 @@ RPC 模型用起来就像异步函数调用。
 
 T3 Code 用事务性发件箱（Transactional Outbox）模式解决这个问题。状态更新和待分发的命令在同一个数据库事务内提交，由后台循环扫描并执行，即使断线或崩溃，也能让每个已连接的客户端严格保持同步。
 
-![对比图，标题「State Fault Tolerance: Outbox vs. Task / Dispatch」（状态容错：发件箱与 Task / Dispatch）。左侧「T3 Code: Transactional Outbox」（事务性发件箱），说明「Prevents zombie tasks on crash」（防止崩溃时出现僵尸任务）：黄色虚线框「Single DB Transaction」（单个数据库事务）里有「Task = running」和「Outbox: spawn cmd」（发件箱：启动命令），经「Background Loop」（后台循环）进入「Spawn Agent Process」（启动 Agent 进程），标注「Crash-safe & synced」（崩溃安全且保持同步）。右侧「Orca: Task vs. Dispatch」，说明「Blocks stale workers from overwriting」（阻止过期的工人覆盖结果）：「Task #1 (Active: Dispatch #2)」（任务 1，当前有效：Dispatch 2）。「Worker A (Dispatch #1)」的回报被打叉，标注「Stale -> Dropped」（过期，丢弃）；「Worker B (Dispatch #2)」的回报标注「Accepted」（已接受）。](../../assets/images/build-multi-agent-orchestrator-from-scratch/06-fault-tolerance.jpg)
+![对比图，标题「State Fault Tolerance: Outbox vs. Task / Dispatch」（状态容错：发件箱与 Task / Dispatch）。左侧「T3 Code: Transactional Outbox」（事务性发件箱），说明「Prevents zombie tasks on crash」（防止崩溃时出现僵尸任务）：黄色虚线框「Single DB Transaction」（单个数据库事务）里有「Task = running」和「Outbox: spawn cmd」（发件箱：启动命令），经「Background Loop」（后台循环）进入「Spawn Agent Process」（启动 Agent 进程），标注「Crash-safe & synced」（崩溃安全且保持同步）。右侧「Orca: Task vs. Dispatch」，说明「Blocks stale workers from overwriting」（阻止过期的 Worker 覆盖结果）：「Task #1 (Active: Dispatch #2)」（任务 1，当前有效：Dispatch 2）。「Worker A (Dispatch #1)」的回报被打叉，标注「Stale -> Dropped」（过期，丢弃）；「Worker B (Dispatch #2)」的回报标注「Accepted」（已接受）。](../../assets/images/build-multi-agent-orchestrator-from-scratch/06-fault-tolerance.jpg)
 
-分发之后，Orca 关注的是并行的多终端 worktree 调度，用来隔离过期的工人。假设一个任务交给了工人 A，工人 A 卡死了，协调者让它超时，并把任务重新分配给工人 B。几分钟后，工人 A 从假死中醒来，覆盖了工人 B 刚产出的结果。
+分发之后，Orca 关注的是并行的多终端 worktree 调度，用来隔离过期的 Worker。假设一个任务交给了 Worker A，Worker A 卡死了，协调者让它超时，并把任务重新分配给 Worker B。几分钟后，Worker A 从假死中醒来，覆盖了 Worker B 刚产出的结果。
 
-为堵上这个漏洞，Orca 把逻辑上的任务（Task）与每一次具体的分发尝试（Dispatch）拆开。每次重新分配都会生成一个新的 Dispatch ID。当过期的工人带着失效的 ID 回报时，编排器直接将其丢弃。
+为堵上这个漏洞，Orca 把逻辑上的任务（Task）与每一次具体的分发尝试（Dispatch）拆开。每次重新分配都会生成一个新的 Dispatch ID。当过期的 Worker 带着失效的 ID 回报时，编排器直接将其丢弃。
 
 这两种模式并不是非此即彼的替代方案，生产级的编排器往往两者都需要。发件箱的重试本身就可能产生重复分发，所以用 Dispatch ID 做围栏（fencing）是顺理成章的第二道防线。
 
@@ -169,7 +169,7 @@ T3 Code 通过把一次对话拆成两层来解决这个问题：
 
 - **能力注入：** MCP 强在严格的工具合规，CLI + Skill 强在管道灵活性和低上下文开销。
 - **通信：** RPC 执行树胜在简单，持久邮箱队列胜在真正的异步点对点协作。
-- **状态与容错：** 用事务性发件箱扛住崩溃，用 Task/Dispatch 分离把过期的工人挡在门外。
+- **状态与容错：** 用事务性发件箱扛住崩溃，用 Task/Dispatch 分离把过期的 Worker 挡在门外。
 - **上下文交接：** 双层线程追踪加增量同步，保留每个运行框架的缓存和工具记忆。
 
 下一篇文章里，我们会探讨编排工具的其他方面：
