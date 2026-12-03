@@ -52,9 +52,9 @@ test("code-block copy button restores compact hover-reveal styling while keeping
     "hover:text-foreground",
     "focus-visible:opacity-100",
     "data-[copy-state]:opacity-100",
-    "md:opacity-0",
-    "md:group-hover:opacity-100",
-    "md:group-focus-within:opacity-100",
+    "md:[@media(hover:hover)]:opacity-0",
+    "md:[@media(hover:hover)]:group-hover:opacity-100",
+    "md:[@media(hover:hover)]:group-focus-within:opacity-100",
   ]) {
     assert.ok(
       classList.includes(token),
@@ -62,7 +62,7 @@ test("code-block copy button restores compact hover-reveal styling while keeping
     );
   }
 
-  // Must not regress to the oversized #23 pill or hide unconditionally on mobile
+  // Must not regress to the oversized #23 pill or hide unconditionally on non-hover viewports
   const tokens = classList.trim().split(/\s+/);
   for (const forbidden of [
     "min-h-11",
@@ -73,6 +73,7 @@ test("code-block copy button restores compact hover-reveal styling while keeping
     "text-foreground",
     "border-input-border",
     "opacity-0",
+    "md:opacity-0",
   ]) {
     assert.equal(
       tokens.includes(forbidden),
