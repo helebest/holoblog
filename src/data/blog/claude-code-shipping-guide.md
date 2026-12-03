@@ -90,7 +90,12 @@ Code Review 现已全面可用，另外两个功能仍处于 beta 阶段。/ship
 /code-review ultra           # run a deeper review in the cloud
 ```
 
-（注释大意：以 high 力度审查 PR 1234；把发现的问题直接修到你的工作区；把发现的问题发布到 PR 上；在云端做一次更深入的审查。）
+```caption
+以 high 力度审查 PR 1234；
+把发现的问题直接修到你的工作区；
+把发现的问题发布到 PR 上；
+在云端做一次更深入的审查。
+```
 
 力度范围从 low 到 max：low 只返回最有把握的问题，力度越高，覆盖的范围越广（也会包含一些它没那么确定的发现）。该命令会记住你上次使用的力度，因此当风险等级变化时，记得重新指定。
 
@@ -132,7 +137,12 @@ Code Review 现已全面可用，另外两个功能仍处于 beta 阶段。/ship
 /ship stop            # end the watch
 ```
 
-（注释大意：以 high 力度运行；处理 #41 号 PR；同时读取 my-lint-bot 的评论；结束盯守。）
+```caption
+以 high 力度运行；
+处理 #41 号 PR；
+同时读取 my-lint-bot 的评论；
+结束盯守。
+```
 
 默认情况下，该命令会读取你本人、拥有写权限的成员以及 Claude GitHub App 的评论。你可以用 +name 的格式额外指定机器人。如果该机器人发表了评论，其内容会被当作一条需要对照代码核实的断言。
 
@@ -234,7 +244,12 @@ Style and naming are Nit at most.
 - Behavior claims need a file and line.
 ```
 
-（大意：审查说明。这里的 Important 指什么：错误的结果、泄露的数据，或任何会阻碍回滚的问题；风格和命名最多算 Nit。必查项：数据库查询限定在调用者的租户范围内；新的 API 路由要有集成测试。保持安静：Nit 最多报五条；跳过生成文件和锁文件；对行为的断言要给出文件和行号。）
+```caption
+审查说明。
+这里的 Important 指什么：错误的结果、泄露的数据，或任何会阻碍回滚的问题；风格和命名最多算 Nit。
+必查项：数据库查询限定在调用者的租户范围内；新的 API 路由要有集成测试。
+保持安静：Nit 最多报五条；跳过生成文件和锁文件；对行为的断言要给出文件和行号。
+```
 
 Code Review 不会读取被审查 PR 中的 REVIEW.md 文件。此外，只有当默认分支受保护时，它才会遵守部分指令，例如排除路径和限制 Nit 数量。
 
@@ -252,7 +267,10 @@ description: Run the web app and exercise a change end to end. Use before commit
 ---
 ```
 
-（大意：名称 verify；描述：运行 Web 应用，端到端地走一遍改动，提交之前使用。）
+```caption
+名称 verify；
+描述：运行 Web 应用，端到端地走一遍改动，提交之前使用。
+```
 
 1. 用 npm run dev:stack 启动整套服务。
 2. 等待 3000 端口上的 /healthz 返回 200。
@@ -278,7 +296,11 @@ disable-model-invocation: true
 ---
 ```
 
-（大意：名称 steward；描述：本仓库照看 PR 的内部规矩；不允许用户调用；禁止模型自行调用。）
+```caption
+名称 steward；
+描述：本仓库照看 PR 的内部规矩；
+不允许用户调用；禁止模型自行调用。
+```
 
 - 用 npm install 重新生成锁文件，不要手改。
 - `e2e-nightly` 时好时坏。先重跑一次，再去找原因。
@@ -333,7 +355,11 @@ nested: inherit
 verdict: { claude: comments, seats: 2 }
 ```
 
-（大意：观察模式。规则一：任何改动都需要两个人；适用于所有路径；Claude 只评论，需要 2 个席位；Code Review 作为参考。规则二：修改审查规则需要两个人；适用于 .claude、REVIEW.md、CLAUDE.md、CODEOWNERS 和 .github；规则延伸到子目录；Claude 只评论，需要 2 个席位。）
+```caption
+观察模式。
+规则一：任何改动都需要两个人；适用于所有路径；Claude 只评论，需要 2 个席位；Code Review 作为参考。
+规则二：修改审查规则需要两个人；适用于 .claude、REVIEW.md、CLAUDE.md、CODEOWNERS 和 .github；规则延伸到子目录；Claude 只评论，需要 2 个席位。
+```
 
 seats 是必须批准的人数，PR 作者本人可以占其中一个席位。
 
@@ -352,7 +378,9 @@ seats 是必须批准的人数，PR 作者本人可以占其中一个席位。
 
 ```
 
-（大意：覆盖条件：如果 Claude 的代码审查通过，裁决改为 Claude 批准，只需 1 个席位。）
+```caption
+覆盖条件：如果 Claude 的代码审查通过，裁决改为 Claude 批准，只需 1 个席位。
+```
 
 由于 override 同样提及了 Code Review，这些 PR 依然会触发自动审查。当审查通过时，override 会替换该规则原本的裁决，改为 1 个席位加上 Claude 的批准。PR 作者自己就能填补这 1 个席位，因此检查现在可以报告「Claude 本会批准」。但需要注意的是，PR 中的文字可能会左右 Claude 的审查结果；一旦发生这种情况，这个 override 就会降低该 PR 所需的批准门槛。
 
@@ -393,7 +421,10 @@ seats 是必须批准的人数，PR 作者本人可以占其中一个席位。
 
 ```
 
-（大意：认证、计费和 CI 的改动需要一个非作者的人；规则延伸到子目录；Claude 只评论；需要 1 个来自人类、且不是 PR 作者的席位。）
+```caption
+认证、计费和 CI 的改动需要一个非作者的人；规则延伸到子目录；
+Claude 只评论；需要 1 个来自人类、且不是 PR 作者的席位。
+```
 
 2. 删除 mode: observe 并合并。现在，凡是规则允许的地方，Claude 都会执行批准。
 3. 大约五分钟后，在处于打开状态的 PR 上评论 @claude approvals rerun，以清理过期的检查结果。重新运行可能会再次产生分类器费用。

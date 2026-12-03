@@ -144,6 +144,21 @@
     pre {
       @apply focus-visible:outline-accent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-dashed;
     }
+
+    :is(pre, .code-block-wrapper):has(+ p.prompt-caption),
+    .code-block-wrapper:has(+ p.prompt-caption) > pre {
+      margin-block-end: 0;
+    }
+
+    p.prompt-caption {
+      @apply text-muted-foreground mt-2 mb-6 text-sm leading-6 wrap-break-word;
+      font-style: italic;
+      white-space: pre-wrap;
+      text-align: start;
+      text-align-last: start;
+      text-justify: auto;
+      text-wrap: wrap;
+    }
   }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
