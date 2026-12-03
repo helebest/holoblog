@@ -32,6 +32,9 @@
 
     p,
     li {
+      text-align: justify;
+      text-justify: inter-ideograph;
+      text-align-last: start;
       text-wrap: pretty;
     }
 
@@ -128,6 +131,10 @@
 
     details.toc-inline {
       @apply text-foreground inline-block cursor-pointer select-none [&_p]:hidden [&_ul]:my-0!;
+
+      li {
+        text-align: start;
+      }
     }
 
     summary {
