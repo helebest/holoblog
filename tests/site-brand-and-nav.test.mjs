@@ -235,6 +235,19 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     );
   }
 
+  // Footer text renders English "All rights reserved" with middots and RSS link
+  const footerHtml = indexHtml.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+  assert.ok(footerHtml.length > 0, "Expected <footer> in dist/index.html");
+  assert.match(
+    footerHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "),
+    /(?:©|&#169;|&copy;) \d{4} Holo · All rights reserved · RSS/
+  );
+  assert.equal(
+    footerHtml.includes("保留所有权利"),
+    false,
+    "Footer must not contain legacy Chinese rights text"
+  );
+
   // 4. About page content updated cleanly & visible English H1s on index pages
   const aboutHtml = readDist("about/index.html");
   assert.match(aboutHtml, /Holo[’']s Blog/);
