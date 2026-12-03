@@ -22,6 +22,7 @@ import {
   rehypeLeadImage,
 } from "./src/utils/rehypeLeadImage";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
+import { remarkPromptCaption } from "./src/utils/remarkPromptCaption";
 import {
   inlineTocDeprecation,
   rehypeInlineToc,
@@ -57,6 +58,7 @@ export default defineConfig({
   },
   markdown: {
     processor: unified({
+      remarkPlugins: [remarkPromptCaption],
       rehypePlugins: [
         rehypeHeadingIds,
         rehypeInlineToc,

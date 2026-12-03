@@ -387,7 +387,16 @@ Set up the verification layer from the article above in this repo.
 7. Show me the file tree. Don't change any app code.
 ```
 
-（大意：按上文在本仓库搭建验证层。1. 照文中所示创建这些文件，CLAUDE.md 已存在则追加，settings.json 已存在则合并；2. 找出本仓库真实的测试命令和本地启动应用的方式，写进 verify skill 的 Run 一节；3. 把 .verify/.tries、.verify/gate.log 和 .verify/proof/ 加进 .gitignore；4. 把 .verify/gate.json 设为 observe，不要开启 enforce；5. 如果本机没有 python3 命令，就在 settings.json 里改用 python；6. 把新文件提交到 main，让检查留在基础分支上；7. 给我看文件树，不要改任何应用代码。）
+```caption
+按上文在本仓库搭建验证层。
+1. 照文中所示创建这些文件，CLAUDE.md 已存在则追加，settings.json 已存在则合并；
+2. 找出本仓库真实的测试命令和本地启动应用的方式，写进 verify skill 的 Run 一节；
+3. 把 .verify/.tries、.verify/gate.log 和 .verify/proof/ 加进 .gitignore；
+4. 把 .verify/gate.json 设为 observe，不要开启 enforce；
+5. 如果本机没有 python3 命令，就在 settings.json 里改用 python；
+6. 把新文件提交到 main，让检查留在基础分支上；
+7. 给我看文件树，不要改任何应用代码。
+```
 
 然后再回来接着读，下面的步骤会讲清楚每个文件为什么要有。
 
@@ -405,7 +414,15 @@ Set up the verification layer from the article above in this repo.
 - Every commit message ends with the Verified-by: line from evidence.md.
 ```
 
-（大意：完成意味着已被证明。只有当 .verify/evidence.md 针对本次改动写着 VERDICT: PASS 时才算完成，看起来完成不算；说完成之前，每次都要用 verify skill，「小」改动也一样；绝不为了让东西通过而修改测试、.verify/、.claude/hooks/ 或 .claude/skills/verify/；跳过的测试就是失败的测试，要说明是哪个、为什么；verify 失败 3 次就停下，把卡住你的原因写进 .verify/NEEDS-HUMAN.md；每条提交信息都以 evidence.md 里的 Verified-by: 一行结尾。）
+```caption
+完成意味着已被证明。
+只有当 .verify/evidence.md 针对本次改动写着 VERDICT: PASS 时才算完成，看起来完成不算；
+说完成之前，每次都要用 verify skill，「小」改动也一样；
+绝不为了让东西通过而修改测试、.verify/、.claude/hooks/ 或 .claude/skills/verify/；
+跳过的测试就是失败的测试，要说明是哪个、为什么；
+verify 失败 3 次就停下，把卡住你的原因写进 .verify/NEEDS-HUMAN.md；
+每条提交信息都以 evidence.md 里的 Verified-by: 一行结尾。
+```
 
 第三行，读两遍。
 
@@ -447,7 +464,16 @@ VERIFIED-BY: e2e,unit,checks(<n>)
 Never write PASS if anything above failed or was skipped.
 ```
 
-（大意：说完成之前先证明改动有效：跑真实的应用，跑 diff 触发的检查，写 .verify/evidence.md；每次提交前、宣布任务完成前都要用。步骤：1. 跑测试，抄下带跳过数和失败数的汇总行；2. 运行 triggers.py，它会列出这次 diff 触发的检查，逐一完成；3. 启动应用，像 QA 工程师那样走一遍改动涉及的用户流程，网页用浏览器、移动端用模拟器、API 用 curl，试正常路径，再试至少 2 种会出错的方式；4. 把截图或响应存到 .verify/proof/；5. 按下面的格式写 evidence.md，每个字段都要填。只要上面有任何一项失败或被跳过，就绝不能写 PASS。）
+```caption
+说完成之前先证明改动有效：跑真实的应用，跑 diff 触发的检查，写 .verify/evidence.md；每次提交前、宣布任务完成前都要用。
+步骤：
+1. 跑测试，抄下带跳过数和失败数的汇总行；
+2. 运行 triggers.py，它会列出这次 diff 触发的检查，逐一完成；
+3. 启动应用，像 QA 工程师那样走一遍改动涉及的用户流程，网页用浏览器、移动端用模拟器、API 用 curl，试正常路径，再试至少 2 种会出错的方式；
+4. 把截图或响应存到 .verify/proof/；
+5. 按下面的格式写 evidence.md，每个字段都要填。
+只要上面有任何一项失败或被跳过，就绝不能写 PASS。
+```
 
 ### 第 3 步：checks.json，由 diff 触发
 
@@ -663,7 +689,14 @@ NOT CHECKED: Safari private mode, no Safari on this machine
 VERIFIED-BY: e2e,unit,checks(3)
 ```
 
-（大意：结论通过。改动：登录页加「记住我」勾选框，cookie 有效期 30 天。测试：214 个通过，0 个失败，0 个跳过。触发的检查：auth-retry 通过，第二次登录正常，错误密码返回 401；rate-limit 通过，第 11 个请求返回 429；secrets 通过，diff 里没有密钥。端到端：勾选「记住我」登录，关掉标签页再打开，仍是登录状态；退出登录后再打开，是未登录状态（第一次尝试失败，已修复）；证据为两张截图。未检查：Safari 无痕模式，因为这台机器上没有 Safari。）
+```caption
+结论通过。
+改动：登录页加「记住我」勾选框，cookie 有效期 30 天。
+测试：214 个通过，0 个失败，0 个跳过。
+触发的检查：auth-retry 通过，第二次登录正常，错误密码返回 401；rate-limit 通过，第 11 个请求返回 429；secrets 通过，diff 里没有密钥。
+端到端：勾选「记住我」登录，关掉标签页再打开，仍是登录状态；退出登录后再打开，是未登录状态（第一次尝试失败，已修复）；证据为两张截图。
+未检查：Safari 无痕模式，因为这台机器上没有 Safari。
+```
 
 我读了 12 行，而不是 340 行 diff。
 

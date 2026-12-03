@@ -322,7 +322,7 @@ const ogImage = ogImageUrl
       heading.appendChild(link);
     }
 
-    // 3. Always-visible copy buttons placed cleanly inside wrapper (outside <pre>)
+    // 3. Compact copy buttons placed cleanly inside wrapper (outside <pre>)
     const copyButtonLabel = "复制";
     let announcer = document.getElementById("copy-status-announcer");
     if (!announcer) {
@@ -335,13 +335,20 @@ const ogImage = ogImageUrl
       article.appendChild(announcer);
     }
 
+    let lastAnnouncement = "";
+    let announceFrame = 0;
     const announce = (message: string) => {
       if (!announcer) return;
+      const nextMessage =
+        message === lastAnnouncement ? `${message}\u00A0` : message;
+      lastAnnouncement = nextMessage;
       announcer.textContent = "";
-      requestAnimationFrame(() => {
-        if (announcer) announcer.textContent = message;
+      cancelAnimationFrame(announceFrame);
+      announceFrame = requestAnimationFrame(() => {
+        if (announcer) announcer.textContent = nextMessage;
       });
     };
+    cleanups.push(() => cancelAnimationFrame(announceFrame));
 
     const codeBlocks = Array.from(article.querySelectorAll("pre"));
     for (const codeBlock of codeBlocks) {
@@ -350,20 +357,30 @@ const ogImage = ogImageUrl
       const wrapper = document.createElement("div");
       wrapper.className = "code-block-wrapper group relative";
 
+      const fileNameOffset = getComputedStyle(codeBlock)
+        .getPropertyValue("--file-name-offset")
+        .trim();
+      const hasFileNameOffset = fileNameOffset !== "";
+      if (hasFileNameOffset) {
+        wrapper.style.setProperty("--file-name-offset", fileNameOffset);
+      }
+      const topClass = hasFileNameOffset ? "top-(--file-name-offset)" : "top-2";
+
       const copyButton = document.createElement("button");
       copyButton.type = "button";
-      copyButton.className =
-        "copy-code absolute end-2 top-2 z-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-input-border bg-background px-3 py-2 text-xs leading-4 font-medium text-foreground transition-colors hover:border-accent hover:text-accent motion-reduce:transition-none";
+      copyButton.setAttribute("aria-label", copyButtonLabel);
+      copyButton.className = `copy-code absolute end-2 ${topClass} z-1 rounded-md border border-border bg-background/80 px-2 py-1 text-xs leading-4 text-muted-foreground backdrop-blur-sm transition-opacity hover:text-foreground focus-visible:opacity-100 motion-reduce:transition-none data-[copy-state]:opacity-100 md:[@media(hover:hover)]:opacity-0 md:[@media(hover:hover)]:group-hover:opacity-100 md:[@media(hover:hover)]:group-focus-within:opacity-100`;
       copyButton.textContent = copyButtonLabel;
 
       codeBlock.setAttribute("tabindex", "0");
-      codeBlock.classList.add("pe-16");
+      codeBlock.classList.add("pe-14");
 
       codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
       wrapper.appendChild(codeBlock);
       wrapper.appendChild(copyButton);
 
       let resetTimer: number | undefined;
+      cleanups.push(() => window.clearTimeout(resetTimer));
       copyButton.addEventListener("click", async () => {
         const code = codeBlock.querySelector("code");
         const text = code?.innerText ?? "";
@@ -374,14 +391,17 @@ const ogImage = ogImageUrl
             throw new Error("Clipboard API unavailable");
           }
           await navigator.clipboard.writeText(text);
+          copyButton.dataset.copyState = "copied";
           copyButton.textContent = "已复制";
           announce("代码已复制到剪贴板");
         } catch {
+          copyButton.dataset.copyState = "failed";
           copyButton.textContent = "复制失败";
           announce("复制失败，请手动选择复制");
         }
 
         resetTimer = window.setTimeout(() => {
+          delete copyButton.dataset.copyState;
           copyButton.textContent = copyButtonLabel;
         }, 2000);
       });

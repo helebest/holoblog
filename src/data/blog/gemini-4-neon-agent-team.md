@@ -112,7 +112,10 @@ agy --version
 agy
 ```
 
-（大意：在 macOS / Linux 上用安装脚本把 agy 装到 ~/.local/bin/agy；Windows 用 PowerShell 脚本。然后检查版本并启动。）
+```caption
+在 macOS / Linux 上用安装脚本把 agy 装到 ~/.local/bin/agy；Windows 用 PowerShell 脚本。
+然后检查版本并启动。
+```
 
 在应用里：**New Project → Add Folder → Create**，然后选择 **Local** 或 **New worktree** 作为模式。首次启动时，它会提供
 
@@ -129,7 +132,9 @@ agy
 { "modelProvider": "gemini" }
 ```
 
-（大意：在配置里把模型提供方设为 gemini。）
+```caption
+在配置里把模型提供方设为 gemini。
+```
 
 <!-- prettier-ignore -->
 ```bash
@@ -137,7 +142,9 @@ export GEMINI_API_KEY="your-key"
 agy   # header should now say "Gemini API key"
 ```
 
-（大意：导出 GEMINI_API_KEY，再运行 agy，标题栏应显示「Gemini API key」。）
+```caption
+导出 GEMINI_API_KEY，再运行 agy，标题栏应显示「Gemini API key」。
+```
 
 > **Richie（[@richiemcilroy](https://x.com/richiemcilroy)）· 2026 年 11 月 24 日 08:21**
 >
@@ -232,7 +239,10 @@ your-repo/
     └── mcp_config.json
 ```
 
-（大意：仓库结构：根目录放 AGENTS.md 和可选的 GEMINI.md；.agents/ 下分放自定义子 Agent、规则、skill、hooks 和 MCP 配置。）
+```caption
+仓库结构：根目录放 AGENTS.md 和可选的 GEMINI.md；
+.agents/ 下分放自定义子 Agent、规则、skill、hooks 和 MCP 配置。
+```
 
 Antigravity 只扫描一层。如果某个子 Agent 需要把辅助文件放在旁边，它也可以放在 `.agents/agents/<name>/agent.md`。
 
@@ -271,7 +281,10 @@ swarm 发出的简报有三个部分：一个工人拥有什么，它不能碰�
 - invent numbers: if you did not measure it, say "not measured"
 ```
 
-（大意：AGENTS.md 示例：项目简介、Agent 可自行运行的命令、目录所有权、完成标准，以及禁止推送、部署、改 .env、越权改文件和编造数字。）
+```caption
+AGENTS.md 示例：项目简介、Agent 可自行运行的命令、目录所有权、完成标准，
+以及禁止推送、部署、改 .env、越权改文件和编造数字。
+```
 
 > **自定义子 Agent**
 
@@ -297,7 +310,11 @@ For each report you receive:
 Only post "[accepted]" when all three hold. Otherwise post "[rejected]" with a numbered list of fixes.
 ```
 
-（大意：verifier 子 Agent：只审查、不修改；核对路径和行号，重跑声称通过的命令，对没有依据的数字提出异议；三项都成立才发 [accepted]，否则发 [rejected] 并列修复项。）
+```caption
+verifier 子 Agent：只审查、不修改；
+核对路径和行号，重跑声称通过的命令，对没有依据的数字提出异议；
+三项都成立才发 [accepted]，否则发 [rejected] 并列修复项。
+```
 
 其他值得了解的字段：`mainAgent` 和 `subagent`（它可以在哪里被使用）、`mcpServers`，以及 `commandExecutionPolicy`，取值是 off、auto、eager 或 sandbox（默认）。在信任工人之前，让他们保持在 sandbox 上。
 
@@ -337,7 +354,10 @@ Have a verifier cross-check every reported file path and line number,
 then post one ranked summary on the board.
 ```
 
-（大意：一次只读 /swarm：用独立工人分别审计 flaviocopes.com 的内链、过大或未使用的图片，以及构建瓶颈；核查者核对路径和行号后，在板上贴一份排序摘要。）
+```caption
+一次只读 /swarm：用独立工人分别审计 flaviocopes.com 的内链、过大或未使用的图片，以及构建瓶颈；
+核查者核对路径和行号后，在板上贴一份排序摘要。
+```
 
 换成你自己的三个区域。保持这个形状：编号的轨道、只读、核查者核对路径和行号、一份排序后的摘要。
 
@@ -368,7 +388,10 @@ src/routes/orders.ts and src/routes/products.ts. Give each handler its own worke
 add tests next to each handler, and have a verifier run npm test when they finish.
 ```
 
-（大意：一次写代码的 /swarm：给三个 API 处理函数分别配工人做输入校验并就近补测试，完成后由核查者跑 npm test。）
+```caption
+一次写代码的 /swarm：给三个 API 处理函数分别配工人做输入校验并就近补测试，
+完成后由核查者跑 npm test。
+```
 
 <!-- prettier-ignore -->
 ```text
@@ -377,7 +400,10 @@ and the webhook sender in pkg/webhooks. Run the verifier on a different model
 than the workers, and have it check for race conditions and run go test -race ./...
 ```
 
-（大意：另一次写代码的 /swarm：给 HTTP 客户端和 webhook 发送器加指数退避重试；核查者换一个模型，检查竞态并跑 go test -race。）
+```caption
+另一次写代码的 /swarm：给 HTTP 客户端和 webhook 发送器加指数退避重试；
+核查者换一个模型，检查竞态并跑 go test -race。
+```
 
 第二句很重要。默认情况下，工人跑的是和你这次对话相同的模型。
 
@@ -480,7 +506,10 @@ gemini-api whoami
 gemini-api generate "Hello from my agent" --dry-run
 ```
 
-（大意：安装 gemini-api：macOS / Linux 用安装脚本，Windows 用 PowerShell，或用 go install。随后把密钥存进系统钥匙串，并用 whoami 和一次 --dry-run 生成来检查。）
+```caption
+安装 gemini-api：macOS / Linux 用安装脚本，Windows 用 PowerShell，或用 go install。
+随后把密钥存进系统钥匙串，并用 whoami 和一次 --dry-run 生成来检查。
+```
 
 > 教会你的 Agent 它的存在：
 
@@ -496,7 +525,10 @@ Use it to call Gemini models, generate or edit media, analyze files, or launch m
 4. Capture returned file paths (from media commands) and interaction IDs (from agent/model runs) to continue multi-step tasks.
 ```
 
-（大意：贴进 AGENTS.md 的说明：Agent 可通过 shell 调用 gemini-api；先看帮助再选命令，用 --dry-run 预览，需要离散 JSON 时关闭流式输出，并保存返回的文件路径和 interaction ID。）
+```caption
+贴进 AGENTS.md 的说明：Agent 可通过 shell 调用 gemini-api；
+先看帮助再选命令，用 --dry-run 预览，需要离散 JSON 时关闭流式输出，并保存返回的文件路径和 interaction ID。
+```
 
 它在设计上是无状态的。计划与上下文由你的 Agent 掌管；gemini-api 只负责发出调用，并返回一个文件路径或一个 interaction ID。
 
@@ -520,7 +552,12 @@ gemini-api tts "Welcome. Let's build something together." --out ./assets/welcome
 gemini-api music "Warm ambient music for a product walkthrough" --out ./assets/
 ```
 
-（大意：常用命令：后台启动 Deep Research 并查询状态；分析 PDF 或对比截图；以及用 Nano Banana 2.1、Omni 1.2 Flash、3.8 Flash TTS 和 Lyria 生成图像、视频、语音和音乐。）
+```caption
+常用命令：
+后台启动 Deep Research 并查询状态；
+分析 PDF 或对比截图；
+以及用 Nano Banana 2.1、Omni 1.2 Flash、3.8 Flash TTS 和 Lyria 生成图像、视频、语音和音乐。
+```
 
 ### 11 月 23 日的发布：工具可以返回视频
 
@@ -578,7 +615,11 @@ exec_turn = client.interactions.create(
 print(exec_turn.output_text)
 ```
 
-（大意：Interactions API 最小交接：Neon 制定把 REST 订单服务迁到 gRPC 的 3 步计划并存储会话，Hydrogen 通过 previous_interaction_id 接过同一条线程，只实现第 1 步。）
+```caption
+Interactions API 最小交接：
+Neon 制定把 REST 订单服务迁到 gRPC 的 3 步计划并存储会话，
+Hydrogen 通过 previous_interaction_id 接过同一条线程，只实现第 1 步。
+```
 
 > 完整的图：ADK 2.0 Workflow：
 
@@ -623,7 +664,11 @@ root_agent = Workflow(
 )
 ```
 
-（大意：ADK 2.0 工作流草图：Neon 规划者拆出 api / ui / tests 简报，三个 Hydrogen 工人并行，JoinNode 汇合后由 Neon 核查者按 Verdict schema 接受或驳回，驳回则有条件地回到规划者。）
+```caption
+ADK 2.0 工作流草图：
+Neon 规划者拆出 api / ui / tests 简报，三个 Hydrogen 工人并行，
+JoinNode 汇合后由 Neon 核查者按 Verdict schema 接受或驳回，驳回则有条件地回到规划者。
+```
 
 在工作流里，Agent 节点默认是 `mode="single_turn"`，意思是它看不到之前的对话。
 
@@ -693,7 +738,12 @@ Verifier on a different model: duration 20.0s ±0.2s, every cut lands on a beat 
 brand colors only from brief.md, audio peak below -1 dBFS. Reject with the scene number, not "make it better".
 ```
 
-（大意：影片 swarm：@film 写成带 window.seek(t) 的单文件，@copy 写不超过 9 个词的 4 句旁白，@sound 用 gemini-api 生成语音和音乐，@render 用 Playwright 和 ffmpeg 导出 mp4；换模型的核查者按时长、节拍、品牌色和音频峰值验收，驳回时指定场次。）
+```caption
+影片 swarm：
+@film 写成带 window.seek(t) 的单文件，@copy 写不超过 9 个词的 4 句旁白，
+@sound 用 gemini-api 生成语音和音乐，@render 用 Playwright 和 ffmpeg 导出 mp4；
+换模型的核查者按时长、节拍、品牌色和音频峰值验收，驳回时指定场次。
+```
 
 ## 提示词包
 
@@ -711,7 +761,11 @@ Give me: (1) a 10-line map of the codebase, (2) the 3 riskiest files and why, wi
 with owned paths, forbidden paths and a done condition for each.
 ```
 
-（大意：开场提示词：先读 AGENTS.md 和仓库、先不改文件，给出 10 行代码地图、3 个风险最高的文件及路径行号、能证明项目能跑的命令，并建议如何把目标拆成 2 到 4 条带所有权的工人轨道。）
+```caption
+开场提示词：先读 AGENTS.md 和仓库、先不改文件，
+给出 10 行代码地图、3 个风险最高的文件及路径行号、能证明项目能跑的命令，
+并建议如何把目标拆成 2 到 4 条带所有权的工人轨道。
+```
 
 - 2 · 只读审计 swarm
 
@@ -723,7 +777,11 @@ Every finding needs a repo-relative path and 1-based line number.
 Have a verifier on a different model cross-check every path and line, then post one ranked summary.
 ```
 
-（大意：通用只读审计 swarm 模板：为 N 个区域各派只读工人，每条发现都要有仓库相对路径和从 1 起算的行号，换模型的核查者核对后贴一份排序摘要。）
+```caption
+通用只读审计 swarm 模板：为 N 个区域各派只读工人，
+每条发现都要有仓库相对路径和从 1 起算的行号，
+换模型的核查者核对后贴一份排序摘要。
+```
 
 - 3 · 带所有权的功能 swarm
 
@@ -735,7 +793,11 @@ Done = <test command> and <typecheck command> pass.
 Verifier on a different model reads every diff and reruns both commands before accepting.
 ```
 
-（大意：带所有权的功能 swarm 模板：按轨道指定 @api、@ui、@tests 的路径，共享文件须征求 @coordinator，完成条件是测试和类型检查通过，换模型的核查者阅读每个 diff 并重跑命令。）
+```caption
+带所有权的功能 swarm 模板：按轨道指定 @api、@ui、@tests 的路径，共享文件须征求 @coordinator，
+完成条件是测试和类型检查通过，
+换模型的核查者阅读每个 diff 并重跑命令。
+```
 
 - 4 · 核查者系统提示词
 
@@ -748,7 +810,11 @@ Reject any number without a command or file behind it. Reply "[accepted]" or "[r
 naming the file and line. Never write "looks good".
 ```
 
-（大意：缩短版核查者提示词：只审查不修改，打开每条引用路径，重跑每条声称通过的命令，没有依据的数字一律驳回，回复 [accepted] 或 [rejected] 加编号修复，且点明文件和行号，不要写「looks good」。）
+```caption
+缩短版核查者提示词：只审查不修改，打开每条引用路径，重跑每条声称通过的命令，
+没有依据的数字一律驳回，回复 [accepted] 或 [rejected] 加编号修复，且点明文件和行号，
+不要写「looks good」。
+```
 
 - 5 · 工人简报
 
@@ -760,7 +826,11 @@ When finished, post "@verifier [done]" with: files changed, commands run with la
 anything you could not verify marked "not measured". If blocked for more than 2 attempts, tag @coordinator.
 ```
 
-（大意：工人简报模板：写明所有权和禁区、一句话任务、完成条件；完成后向 @verifier 汇报改动的文件、命令及最后 10 行输出，未核实的标成 not measured，两次以上受阻则标记 @coordinator。）
+```caption
+工人简报模板：写明所有权和禁区、一句话任务、完成条件；
+完成后向 @verifier 汇报改动的文件、命令及最后 10 行输出，
+未核实的标成 not measured，两次以上受阻则标记 @coordinator。
+```
 
 - 6 · 深入调试
 
@@ -773,7 +843,11 @@ Measure before you theorize: time each stage, show me the table, then rank cause
 Check the boring layers too (disk format, mount options, DNS, CPU governor). No fix until the cause is measured.
 ```
 
-（大意：深入调试提示词：写明精确症状和发生的机器，先测量再推测，把各阶段耗时列成表并按占比排序原因，连磁盘格式、挂载选项、DNS、CPU 调速器这些无聊层也要查，原因测清楚之前不要修。）
+```caption
+深入调试提示词：写明精确症状和发生的机器，
+先测量再推测，把各阶段耗时列成表并按占比排序原因，
+连磁盘格式、挂载选项、DNS、CPU 调速器这些无聊层也要查，原因测清楚之前不要修。
+```
 
 - 7 · 带 Gemini 媒体的落地页
 
@@ -786,7 +860,10 @@ and launch a managed research agent to investigate competing products.
 Incorporate the assets and findings into the page.
 ```
 
-（大意：落地页提示词：用 Gemini 生成吉祥物图和欢迎旁白，拉起一个托管研究 Agent 调查竞品，再把素材和发现写进页面。）
+```caption
+落地页提示词：用 Gemini 生成吉祥物图和欢迎旁白，拉起一个托管研究 Agent 调查竞品，
+再把素材和发现写进页面。
+```
 
 - 8 · 根据简报做动态影片
 
@@ -798,7 +875,11 @@ Beats at: <0.0, 2.4, 4.8 ...> seconds; every cut lands on a beat.
 Expose window.seek(t) that renders the exact frame at time t. Add a 2-line comment per scene with its time range.
 ```
 
-（大意：动态影片提示词：按给定时长、主题、分辨率和帧率写一个只用 Canvas + Three.js、只用指定颜色和字体的单文件，切点落在给定节拍上，暴露 window.seek(t)，并为每场加两行时间范围注释。）
+```caption
+动态影片提示词：按给定时长、主题、分辨率和帧率写一个只用 Canvas + Three.js、只用指定颜色和字体的单文件，
+切点落在给定节拍上，
+暴露 window.seek(t)，并为每场加两行时间范围注释。
+```
 
 - 9 · 把结果读一遍就够
 
@@ -809,7 +890,10 @@ and how, what was rejected and why, what is still unverified, and the one thing 
 Max 15 lines. No adjectives.
 ```
 
-（大意：只读一次的总结提示词：给没看过过程的人概括改了什么、如何核查、为何驳回、还有什么未核实，以及我应当亲手检查的一件事，最多 15 行，不要形容词。）
+```caption
+只读一次的总结提示词：给没看过过程的人概括改了什么、如何核查、为何驳回、还有什么未核实，以及我应当亲手检查的一件事，
+最多 15 行，不要形容词。
+```
 
 ### 它真正要花多少钱
 
