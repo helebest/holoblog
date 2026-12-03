@@ -159,7 +159,7 @@ Uzu 在 M5 路径上使用 16 到 32 个 token 的预算。本文后面用到的
 
 更长的并行草稿会引入连贯性问题。
 
-### 并行草稿生成的问题
+## 并行草稿生成的问题
 
 快速的并行草稿模型会一次预测多个未来位置。
 
@@ -525,13 +525,13 @@ Uzu 在多个层面上处理这个问题。
 
 如果你想深入了解，[Uzu 仓库](https://github.com/trymirai/uzu)包含引擎、本地服务器、构建说明，以及 Rust、Swift、Python 和 TypeScript 的绑定。
 
+![Uzu 的 GitHub README 截图：顶部是写着「UZU INFERENCE ENGINE」的横幅，下面是一排徽章（MIT 许可证、测试通过、版本 v0.5.30、支持 Python、TypeScript、Swift，平台为 iOS 和 macOS 等）。标题 uzu 之下写着：一个面向 AI 模型的高性能推理引擎，让你可以直接在应用里部署 AI，零延迟、完全的数据隐私、没有推理成本。主要特性包括简单的高层 API、统一的模型配置、可追溯的计算、利用 Apple 设备的统一内存，以及广泛的模型支持。](../../assets/images/karpathy-trick-faster-local-llms/03-uzu-readme.jpg)
+
 ```bash
 git clone https://github.com/trymirai/uzu.git
 ```
 
 先从本地服务器开始，运行本文的基准测试客户端，再把示例提示词换成实际产品中的请求。
-
-![Uzu 的 GitHub README 截图：顶部是写着「UZU INFERENCE ENGINE」的横幅，下面是一排徽章（MIT 许可证、测试通过、版本 v0.5.30、支持 Python、TypeScript、Swift，平台为 iOS 和 macOS 等）。标题 uzu 之下写着：一个面向 AI 模型的高性能推理引擎，让你可以直接在应用里部署 AI，零延迟、完全的数据隐私、没有推理成本。主要特性包括简单的高层 API、统一的模型配置、可追溯的计算、利用 Apple 设备的统一内存，以及广泛的模型支持。](../../assets/images/karpathy-trick-faster-local-llms/03-uzu-readme.jpg)
 
 [在 GitHub 上找到 Uzu →](https://github.com/trymirai/uzu)
 
