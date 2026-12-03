@@ -37,7 +37,7 @@ hideEditPost: true
 
 执掌 Alphabet 登月工厂 X 的 Astro Teller 多年来一直在说，实现 10 倍的提升往往比 10% 的提升更容易。10% 的提升仍在同一个框架之内，10 倍则是另一个框架。曾几何时，这只是给少数登月团队的建议，如今对任何做产品的团队来说都是常态。所以这篇文章我就直说了：对 Agent，要比感觉合理的更有雄心。很多时候，用今天的模型就能拿下目标的 10 倍甚至 100 倍版本，只是你和模型都以为行不通。接下来我们会探讨这背后的原因，以及你必须搭建起什么，才能确保它不会变成规模放大的 slop。
 
-如今做到 10 倍的产出很容易，但我想说，现在的目标应该是 10 倍经过验证的产出。所谓验证，我指的是做好三件事：确认工作成果是对的，判断它值不值得发布，以及在不值得时把它砍掉。（同事 Felix Rieseberg 的文章：[How to be more ambitious: A tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)）
+如今做到 10 倍的产出很容易，但我想说，现在的目标应该是 10 倍经过验证的产出。所谓验证，我指的是做好三件事：确认工作成果是对的，判断它值不值得发布，以及在不值得时把它砍掉。（同事 Felix Rieseberg 的文章：[如何更有雄心：写给配备了模型的人类的教程](/posts/how-to-be-more-ambitious/)）
 
 ## 通常你才是限制因素
 
