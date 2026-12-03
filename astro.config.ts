@@ -2,6 +2,7 @@ import {
   defineConfig,
   envField,
   fontProviders,
+  sharpImageService,
   svgoOptimizer,
 } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
@@ -15,7 +16,11 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { canonicalSitemap } from "./src/utils/canonicalSitemap";
-import { rehypeLeadImage } from "./src/utils/rehypeLeadImage";
+import {
+  POST_IMAGE_QUALITY,
+  POST_IMAGE_WIDTHS,
+  rehypeLeadImage,
+} from "./src/utils/rehypeLeadImage";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import {
   inlineTocDeprecation,
@@ -43,7 +48,12 @@ export default defineConfig({
   image: {
     layout: "constrained",
     responsiveStyles: true,
-    breakpoints: [480, 768, 1200],
+    breakpoints: POST_IMAGE_WIDTHS,
+    service: sharpImageService({
+      webp: {
+        quality: POST_IMAGE_QUALITY,
+      },
+    }),
   },
   markdown: {
     processor: unified({

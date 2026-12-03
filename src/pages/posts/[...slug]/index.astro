@@ -10,6 +10,12 @@ import { useTranslations } from "@/i18n";
 import { hasToc } from "@/utils/buildTocTree";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
+import {
+  MAX_POST_IMAGE_WIDTH,
+  POST_IMAGE_QUALITY,
+  POST_IMAGE_SIZES,
+  POST_IMAGE_WIDTHS,
+} from "@/utils/rehypeLeadImage";
 import { slugifyStr } from "@/utils/slugify";
 import { toTransitionName } from "@/utils/toTransitionName";
 import EditPost from "./_components/EditPost.astro";
@@ -171,8 +177,10 @@ const ogImage = ogImageUrl
               loading="eager"
               fetchpriority="high"
               decoding="sync"
-              widths={[480, 768, 1200]}
-              sizes="(max-width: 768px) 100vw, 768px"
+              width={Math.min(cover.width, MAX_POST_IMAGE_WIDTH)}
+              widths={POST_IMAGE_WIDTHS}
+              quality={POST_IMAGE_QUALITY}
+              sizes={POST_IMAGE_SIZES}
               class="max-h-112 w-full rounded-lg object-cover"
             />
           )}
