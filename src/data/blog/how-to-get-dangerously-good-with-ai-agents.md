@@ -1,5 +1,5 @@
 ---
-title: 如何把 AI Agent 用到危险地好（Claude、Grok Bot、Gemini 等）
+title: 如何把 AI Agent 用得出神入化（Claude、Grok Bot、Gemini 等）
 pubDatetime: 2026-12-04T01:48:00+08:00
 author: Greg Isenberg（@gregisenberg）
 sourceType: translation
