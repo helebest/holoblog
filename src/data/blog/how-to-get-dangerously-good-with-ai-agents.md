@@ -446,8 +446,4 @@ Greg Isenberg
 
 Host [@startupideaspod](https://x.com/startupideaspod)
 
-Writer gregisenberg.com
-
-Work with us: LateCheckout.Agency（打造 AI native 的产品与组织/工作流/软件）, Ideabrowser.com（这里获取创业点子真的免费）, BoringMarketing.com（前线部署式营销）
-
 <!-- prettier-ignore-end -->
