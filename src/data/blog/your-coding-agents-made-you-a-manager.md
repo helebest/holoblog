@@ -83,7 +83,7 @@ Check: run scripts/perf/team.sh and show before and after numbers.
 
 **反模式：** 每个会话都亲手纠正同一件事，或依赖只存在于你本机上的默会知识。
 
-把 CLAUDE.md 用到极致的团队，会时不时更新它，并把值得预防的错误教训写下来。有些团队甚至在代码评审里 @claude，把反馈变成永久策略。保持 CLAUDE.md 精炼。适合写进去的大概是这些：
+把 CLAUDE.md 用到极致的团队，会时不时更新它，并把值得预防的错误教训写下来。有些团队甚至在代码评审里 [@claude](https://x.com/claude)，把反馈变成永久策略。保持 CLAUDE.md 精炼。适合写进去的大概是这些：
 
 - 怎么验证某件事（确切命令）
 - 代码里容易误导人的地方
@@ -98,7 +98,7 @@ Check: run scripts/perf/team.sh and show before and after numbers.
 
 **反模式：** 用全大写写规则，给可选偏好定义 hooks，或在新模型早已成长之后，还守着旧模型时代的习惯。
 
-Andy Grove 的《高产出管理》（High Output Management）把这描述为任务相关成熟度（task-relevant maturity）：监督的力度，应当取决于一个人在那项具体任务上的过往表现，而不是他的整体能力。
+Andy Grove 的《高产出管理》（_High Output Management_）把这描述为任务相关成熟度（task-relevant maturity）：监督的力度，应当取决于一个人在那项具体任务上的过往表现，而不是他的整体能力。
 
 给新管理者的老忠告也是同一件事：给人多一点你还不那么舒服的余地，同时在背后托住他们，并要求他们负责。
 
