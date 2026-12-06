@@ -61,3 +61,19 @@ test("blockquote paragraphs keep hard line breaks and are start-aligned, not jus
   assert.match(declarations, /text-justify:\s*(?:auto|none|initial|unset);/);
   assert.doesNotMatch(declarations, /text-align:\s*justify/);
 });
+
+test("blockquote uses a Latin-first font stack before Noto Sans SC", () => {
+  const css = fs.readFileSync(TYPOGRAPHY_CSS_PATH, "utf8");
+  const start = css.indexOf("blockquote {");
+  assert.ok(start >= 0, "Expected a blockquote rule");
+  const slice = css.slice(start, start + 1200);
+  const family = slice.match(/font-family:\s*([^;]+);/);
+  assert.ok(family, "Expected font-family on blockquote");
+  const stack = family[1].replace(/\s+/g, " ");
+  const latin = stack.search(/system-ui|sans-serif|"Segoe UI"|Helvetica Neue/);
+  const cjk = stack.search(/Noto Sans SC/);
+  assert.ok(latin >= 0, "Expected a Latin or generic sans font in the stack");
+  assert.ok(cjk >= 0, "Expected Noto Sans SC to remain in the stack for CJK");
+  assert.ok(latin < cjk, "Latin/generic fonts must come before Noto Sans SC");
+  assert.match(slice, /white-space:\s*pre-wrap;/);
+});

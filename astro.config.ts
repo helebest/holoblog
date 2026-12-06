@@ -22,6 +22,7 @@ import {
   rehypeLeadImage,
 } from "./src/utils/rehypeLeadImage";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
+import { rehypeStraightQuotesInBlockquote } from "./src/utils/rehypeStraightQuotesInBlockquote";
 import { remarkPromptCaption } from "./src/utils/remarkPromptCaption";
 import {
   inlineTocDeprecation,
@@ -65,6 +66,7 @@ export default defineConfig({
         rehypeCallouts,
         rehypeTableWrapper,
         rehypeLeadImage,
+        rehypeStraightQuotesInBlockquote,
       ],
     }),
     shikiConfig: {
