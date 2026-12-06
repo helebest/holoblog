@@ -123,6 +123,15 @@
       p::after {
         content: none;
       }
+
+      /* Keep hard line breaks in prompt/file-tree quotes; don't justify typographic apostrophes. */
+      p {
+        white-space: pre-wrap;
+        text-align: start;
+        text-align-last: start;
+        text-justify: auto;
+        text-wrap: wrap;
+      }
     }
 
     details:not(.callout) {

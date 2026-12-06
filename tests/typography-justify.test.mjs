@@ -44,3 +44,20 @@ test("justification is scoped to body p/li and not applied to headings or inline
     /details\.toc-inline\s*\{[\s\S]*?li\s*\{\s*text-align:\s*start;\s*\}/
   );
 });
+
+test("blockquote paragraphs keep hard line breaks and are start-aligned, not justified", () => {
+  const css = fs.readFileSync(TYPOGRAPHY_CSS_PATH, "utf8");
+
+  const quoteP = css.match(/blockquote\s*\{[\s\S]*?\bp\s*\{([^}]*)\}/);
+  assert.ok(
+    quoteP,
+    "Expected `blockquote { p { ... } }` rule in typography.css"
+  );
+
+  const declarations = quoteP[1];
+  assert.match(declarations, /white-space:\s*pre-wrap;/);
+  assert.match(declarations, /text-align:\s*start;/);
+  assert.match(declarations, /text-align-last:\s*start;/);
+  assert.match(declarations, /text-justify:\s*(?:auto|none|initial|unset);/);
+  assert.doesNotMatch(declarations, /text-align:\s*justify/);
+});
