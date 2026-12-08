@@ -334,14 +334,4 @@ INT4 正是 7B 模型能在只有 4-6 GB 显存的笔记本 GPU 上运行的原�
 
 👉 轮到你了：你在部署中遇到的是 TTFT 瓶颈还是 ITL 瓶颈，什么办法对你有效？
 
----
-
-就到这里！
-
-如果你喜欢这篇教程：
-
-找到我 → [@_avichawla](https://x.com/_avichawla)
-
-每天，我都会分享关于 DS、ML、LLM 和 RAG 的教程与见解。
-
 <!-- prettier-ignore-end -->
