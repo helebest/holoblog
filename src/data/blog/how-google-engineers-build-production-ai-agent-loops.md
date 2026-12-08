@@ -35,7 +35,7 @@ AI 已经从自动补全单行代码，发展到像一名自主的软件工程�
 
 作者：Logan Hennessy（Google Cloud 高级开发者关系工程师）与 [@smithakolan](https://x.com/smithakolan)（Google Cloud 高级开发者关系工程师）
 
-<video src="/videos/how-google-engineers-build-production-ai-agent-loops/02-agent-loop-talk.mp4" poster="/videos/how-google-engineers-build-production-ai-agent-loops/02-agent-loop-talk-poster.jpg" preload="none" controls playsinline aria-label="视频（约 27 分钟）：多位 Google Cloud 工程师出镜，配合幻灯片讲解 Agent 循环的几个层次，画面中出现「Persistent memory」「Deterministic checks」「Review」等幻灯片标题。" style="width: 100%; height: auto"></video>
+视频：[在 X 上观看原视频（约 27 分钟）](https://x.com/GoogleCloudTech/status/2129999268446400616)
 
 ## 什么是 Agent 循环？
 
