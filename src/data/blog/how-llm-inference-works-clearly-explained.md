@@ -313,11 +313,11 @@ INT4 正是 7B 模型能在只有 4-6 GB 显存的笔记本 GPU 上运行的原�
 
 ![示意图：从左到右的流水线。Tokenize（text → integer IDs）① Embed (+ RoPE)（IDs → vectors, position folded in）② Prefill（compute-bound phase，GPU compute，compute-bound, fills KV cache, TTFT）③ Decode loop（memory-bound phase，per token 循环箭头，GPU memory bandwidth，memory-bound, reads KV cache, ITL）④ Detokenize（IDs → characters）⑤ Stream（tokens to user, one at a time）。下方连出 KV cache。便签：Long prompts hurt TTFT. Long outputs hurt ITL. Quantize weights and KV cache for the biggest wins. 人物气泡：slow to start or slow to stream?](../../assets/images/how-llm-inference-works-clearly-explained/10-full-inference-path.png)
 
-1. <strong>Tokenize：</strong>文本经 BPE 变成整数 ID。
-2. <strong>Embed：</strong>ID 变成向量。RoPE 编码位置。
-3. <strong>Prefill：</strong>所有输入 token 并行通过每一层。计算受限。填充 KV 缓存。输出第一个 token。
-4. <strong>Decode loop：</strong>每步一个 token：为新 token 投影 Q，在缓存的 K/V 上做注意力，运行 FFN，采样。把新的 K/V 追加到缓存。内存受限。
-5. <strong>Detokenize：</strong>token ID 映射回文本并流式输出。
+- <strong>Tokenize：</strong>文本经 BPE 变成整数 ID。
+- <strong>Embed：</strong>ID 变成向量。RoPE 编码位置。
+- <strong>Prefill：</strong>所有输入 token 并行通过每一层。计算受限。填充 KV 缓存。输出第一个 token。
+- <strong>Decode loop：</strong>每步一个 token：为新 token 投影 Q，在缓存的 K/V 上做注意力，运行 FFN，采样。把新的 K/V 追加到缓存。内存受限。
+- <strong>Detokenize：</strong>token ID 映射回文本并流式输出。
 
 ---
 
