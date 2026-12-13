@@ -46,6 +46,10 @@ hideEditPost: true
 
 > 视频的整体构思是这样的：一开始，我们停在 [launch film channel] 里正在制作的那段视频的某一帧上。接着出现一个 CUA 光标，画面上出现视频播放界面，我们拉远镜头，展示更多制作这段视频的 Codex 线程界面；我们切换到新对话，点击模型选择器，一段动画效果把 6.2 Astra 变成 6.3 Astra。然后我们在提示框里发起一个任务（这里我们想看到一个示例），接着再从应用侧边栏里挑出另外两个示例，它们应该展示模型不同的优势。我们甚至可以让其中一个是 3D 打印设计，然后展示它被 3D 打印出来的画面。最后一件事，是在模型选择器里为一个任务切换到 persistent 模式并把它发出去。所以我们也需要为这个准备一个示例用例。
 
+英文原文：
+
+> the overall concept of the video will be that we are starting on a frame of the video that we are creating in the [launch film channel]. Then a CUA cursor appears and the video playback UI appears on the frame, we zoom out and show more of the Codex thread UI where the video was created, we switch to new chat and the model selector gets clicked and an animation effect changes the 6.2 Astra to 6.3 Astra. From there we fire of a task in the prompt box (this is where we want to see one example), then we have two more examples that we pick from the sidebar of the app that should show different strengths of the model. We could possibly even have one that's a 3D printing design and then we show footage of it being 3D printed. The last thing will be switching for a task in the model picker to persistent mode and fire it off. So we'll need an example use case for that as well.
+
 可以看到，在反复迭代的过程中有几处发生了变化，但它为我打下了正确的基础。
 
 ### 开始制作视频
@@ -55,6 +59,10 @@ Astra 在 18 分钟内给出了 14 个想法。
 我们的创意团队一直在做一个红色汽车在雨中行驶的镜头。在另一个 Slack 频道里，一位抢先体验的测试者分享了他在另一个频道里做的一款赛车游戏。Astra 建议我们用这条提示词把两者连起来。
 
 > 把这个镜头变成一款赛车游戏。保留雨。
+
+英文原文：
+
+> Turn this shot into a racing game. Keep the rain.
 
 我让 Codex 把暂停的那一帧作为附件。前一刻你还在看一辆车在雨中行驶，几秒之后，你已经坐在方向盘后面，挡风玻璃上的雨刷来回摆动。
 
@@ -68,7 +76,15 @@ Astra 在 18 分钟内给出了 14 个想法。
 
 > 我们开始做真正的视频吧。它应该是一支引人入胜的精彩集锦式视频（把这个库作为参考 [motion library URL]）。尤其要以最近的音频 / 视频感知组件为灵感。要有逼真的 Codex 应用界面，但不用重建整个界面。dots 场景就是更简约界面的好例子。你可以只关注必要的关键组件。遵循完整的构思。提醒一下，构思如下：
 
+英文原文：
+
+> Let's go and create the actual video. It should be an engaging sizzle style video (leverage this library as references [motion library URL]). Use especially the more recent Audio / Video perception components as inspiration. with realistic Codex app UI without rebuilding the entire UI though. The dots scenes are a good example of more minimal UI. You can focus on the key components that are necessary instead. Follow the full concept. As a reminder here it is:
+
 > 视频的整体构思是这样的：一开始，我们停在 [launch film channel] 里正在制作的那段视频的某一帧上。接着出现一个 CUA 光标，画面上出现视频播放界面，我们拉远镜头，展示更多制作这段视频的 Codex 线程界面；我们切换到新对话，点击模型选择器，一段动画效果把 6.2 Astra 变成 6.3 Astra。然后我们在提示框里发起一个任务（这里我们想看到一个示例），接着再从应用侧边栏里挑出另外两个示例，它们应该展示模型不同的优势。我们甚至可以让其中一个是 3D 打印设计，然后展示它被 3D 打印出来的画面。最后一件事，是在模型选择器里为一个任务切换到 persistent 模式并把它发出去。所以我们也需要为这个准备一个示例用例。
+
+英文原文：
+
+> the overall concept of the video will be that we are starting on a frame of the video that we are creating in the [launch film channel]. Then a CUA cursor appears and the video playback UI appears on the frame, we zoom out and show more of the Codex thread UI where the video was created, we switch to new chat and the model selector gets clicked and an animation effect changes the 6.2 Astra to 6.3 Astra. From there we fire of a task in the prompt box (this is where we want to see one example), then we have two more examples that we pick from the sidebar of the app that should show different strengths of the model. We could possibly even have one that's a 3D printing design and then we show footage of it being 3D printed. The last thing will be switching for a task in the model picker to persistent mode and fire it off. So we'll need an example use case for that as well.
 
 ### 第一轮之后
 
@@ -106,13 +122,25 @@ Astra 在 18 分钟内给出了 14 个想法。
 
 > 对于 3D 示例，我们能不能试一个多用一点物理、物理工程的？所以我在想，让它设计一个新的，比如说部件，我也不知道，比如机械臂之类的。然后，或者基本上提示词就是，我们需要设计一个新的手臂之类的。也许是一个多材料的手臂，就是在机械臂末端抓取的那种，就是爪子那部分。然后我们看到 Codex 真的去运行一个物理仿真，看看它根据材料之类的，是不是有合适的抓握力。然后我们看到 3D 打印机用这种多材料把它打印出来。然后我们再进入看到它实际运作的画面。而且这一切都应该超级写实
 
+英文原文：
+
+> For the 3D example, can we try one that uses a bit more physics, physical engineering? So I'm thinking about having it design a new like component for, I don't know, like a robotics arm or something. And then, or like basically the prompt being like we need to design like a new arm or something. Maybe like a multi-material arm that like grasps at the end of like the robotic arm, like the claw part. And then we see Codex actually like run a physics simulation to see if it has like the right grip strength based on the materials and stuff. And then we see the 3D printer printing it out with like the multi-material. And then we go into seeing it live in action. And it all should be like super photorealistic
+
 由于渲染时间很长，我还常常在晚上收工前一口气发出一堆反馈，让模型慢慢处理。而且因为 **Persistent 模式**能感知时间，我可以给它设一个截止时间。有一天晚上，Codex 已经在 Persistent 模式下处理着两版剪辑，我在八分钟内给它发了五条消息。从赛车游戏到实验室，每个部分我都有反馈。下面是我最后的收尾。
 
 > 你可以用子 Agent 来分头推进。所有事情加起来，你总共有 6.5 小时
 
+英文原文：
+
+> You can use subagents to divide and conquer. In total for all things you have 6.5h
+
 大约 45 分钟后，我通过 Codex remote 看了看正在进行的工作，决定再引导一下。
 
 > 对于 3D 演示结尾处工作室里的机械臂，如果需要，可以用 imagegen 生成一个更逼真的参考，然后再完美地实现出来。另外也考虑一下更逼真的景深
+
+英文原文：
+
+> For the robot arm in the studio at the end of the 3D demo use imagegen if you need to create a more realistic reference to then implement perfectly. Also consider a more realistic depth of field
 
 Codex 用 ImageGen 为实验室生成了一张参考图，然后回到 Blender 里，匹配从窗户透进来的光线。它甚至推算出，相机的焦点落在砝码上「1 kg」刻字后方大约一厘米处。
 
