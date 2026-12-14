@@ -11,7 +11,7 @@ ogImage: ../../assets/images/how-to-use-systems-thinking-to-win-at-life/01-icebe
 
 > 本文翻译转载。
 >
-> 原文：英文小册子《How to Use Systems Thinking to Win at Life》。原文没有公开链接，也未署名作者。
+> 原文：英文小册子《How to Use Systems Thinking to Win at Life》。
 
 ---
 
