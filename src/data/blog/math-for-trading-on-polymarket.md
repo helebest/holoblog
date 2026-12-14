@@ -659,8 +659,8 @@ Polymarket 使用中央限价订单簿（CLOB）。与套利可以做成原子�
 
 **资源：**
 
-- 研究论文：「Unravelling the Probabilistic Forest: Arbitrage in Prediction Markets」（arXiv:2508.03474v1）
-- 理论基础：「Arbitrage-Free Combinatorial Market Making via Integer Programming」（arXiv:1606.02825v2）
+- 研究论文：「[Unravelling the Probabilistic Forest: Arbitrage in Prediction Markets](https://arxiv.org/abs/2508.03474v1)」（arXiv:2508.03474v1）
+- 理论基础：「[Arbitrage-Free Combinatorial Market Making via Integer Programming](https://arxiv.org/abs/1606.02825v2)」（arXiv:1606.02825v2）
 - IP 求解器：Gurobi Optimizer
 - 用于依赖检测的 LLM：DeepSeek-R1-Distill-Qwen-32B
 - 数据源：Alchemy Polygon 节点 API
