@@ -61,10 +61,18 @@ test("site domain, brand, socials, and navigation render as expected", () => {
     "your-username",
     "author@example.com",
   ];
+  // Translated posts may quote placeholder domains verbatim inside code blocks.
+  // Skip only the "example.com" check on those posts' own pages.
+  const exampleComAllowedPages = new Set([
+    "posts/rethinking-claude-code-best-practices/index.html",
+  ]);
   for (const filePath of textOutputs) {
     const rel = path.relative(DIST, filePath).replaceAll("\\", "/");
     const content = fs.readFileSync(filePath, "utf8");
     for (const placeholder of forbiddenPlaceholders) {
+      if (placeholder === "example.com" && exampleComAllowedPages.has(rel)) {
+        continue;
+      }
       assert.equal(
         content.includes(placeholder),
         false,
