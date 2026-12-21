@@ -68,7 +68,7 @@ hideEditPost: true
 >
 > 译自法语｜喀麦隆，教师　[阅读访谈](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#transcript-r1-9vl7o7ba-anthropic-34)
 
-另一些受访者已经在收入上依赖 AI。[乌干达一位](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-z2ty4v9q)从事数据工作的人说，AI 为他们节省了大量时间，于是他们又接了一份工作。没有这份收入，他们就无法养活家人，也无法供家人上学。
+另一些受访者已经在收入上依赖 AI。[乌干达一位从事数据工作的人](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-z2ty4v9q)说，AI 为他们节省了大量时间，于是他们又接了一份工作。没有这份收入，他们就无法养活家人，也无法供家人上学。
 
 不出所料，在高收入地区，AI 价格引起的抱怨较少。受访者更多描述的是他们希望 AI 具备的功能，或抱怨使用额度用完了。有些人分享了 AI 犯的错误如何让他们在工作中付出代价。[美国的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-s3t9jedh)在担任专家证人的工作中使用了 AI。AI 在一份研究简报中留下了错误的脚注，还引用了一个网络论坛；对方律师发现了这些问题，这位受访者最终被移出了该案。
 
@@ -76,13 +76,13 @@ hideEditPost: true
 
 <em>图 3。各国主要因成本而希望更容易获得 AI 的人数比例，对照人均（劳动年龄人口）GDP 绘制。气泡表示至少有 15 人给出这一回答的国家。</em>
 
-<strong>AI 进步的速度。</strong>支持放慢或暂停 AI 开发的声音在北美、西欧和大洋洲更为常见，而支持加快开发的声音在中亚和东亚更为常见。主张加快进度的人常常提到他们本人或其国家已经面临的压力。例如，日本人希望 AI 接手工作或缓解劳动力短缺的可能性，大约是美国人的两倍。[一位办公室职员](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-1xnwt2xh)说，他们想把自己生活中尽可能多的事情交给 AI，并希望这项技术「快点把劳动从人类手里接过去」。[韩国的一位程序员](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-b3iqjxl0)认为大规模失业不可避免，并表示国家越快度过这一阶段，就越早能实现某种形式的基本收入。另一些人则在 AI 的风险与它能为科学带来的好处之间权衡：
+<strong>AI 进步的速度。</strong>支持放慢或暂停 AI 开发的声音在北美、西欧和大洋洲更为常见，而支持加快开发的声音在中亚和东亚更为常见。主张加快进度的人常常提到他们本人或其国家已经面临的压力。例如，日本人希望 AI 接手工作或缓解劳动力短缺的可能性，大约是美国人的两倍。[一位办公室职员](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-1xnwt2xh)描述了他们如何想把自己生活中尽可能多的事情交给 AI，并希望这项技术「快点把劳动从人类手里接过去」。[韩国的一位程序员](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-b3iqjxl0)认为大规模失业不可避免，并表示国家越快度过这一阶段，就越早能实现某种形式的基本收入。另一些人则在 AI 的风险与它能为科学带来的好处之间权衡：
 
 > ……AI 毁灭人类的情形确实存在，但那是概率问题。如果放慢 AI 的发展，科学也会随之放慢，这意味着本可以挽救的生命将无法得到挽救。这不是概率问题；一旦放慢，这就是必然的。
 >
 > 译自日语｜日本　[阅读访谈](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#transcript-r1-8uwjieab-anthropic-26)
 
-在北美、西欧和大洋洲，大多数呼吁放慢速度的人仍然提到了 AI 的好处，但担心它的开发方式。「真不敢相信我会这么说，」[一位创始人](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-plm97tli)说，他 98% 的代码都是用 AI 写的，「慢下来。」
+在北美、西欧和大洋洲，大多数呼吁放慢速度的人仍然提到了 AI 的好处，但担心它的开发方式。「真不敢相信我会这么说，」[一位创始人](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-plm97tli)说，这位创始人 98% 的代码都是用 AI 写的，「慢下来。」
 
 ![图 4：发散条形图，题为「东亚的人倾向于加快 AI 发展；北美、西欧和大洋洲的人倾向于放慢 AI 发展」。按地区列出希望 AI 放慢或暂停的比例（左侧，灰色）和希望 AI 加快的比例（右侧，蓝色）：东亚 2.3% 对 8.0%，大洋洲 6.8% 对 3.3%，西欧 5.3% 对 3.2%，北美 5.9% 对 4.0%。](../../assets/images/what-half-a-million-people-want-from-ai/04-figure-4-pace.png)
 
@@ -138,7 +138,7 @@ hideEditPost: true
 
 在软件领域，人们大多对前端开发和桌面应用等工作持正面态度，但提及代码审查时，有三分之二是负面的。[法国的一位首席开发者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-7tu39n32)说，看着一款产品被打造出来，就像读一本让人爱不释手的好书。但他们每天要做的代码审查从大约一次增加到多达 10 次，「一种认知疲劳」随之而来。
 
-我们还考察了情感支持和陪伴这一大类，其中包括用 AI 进行自我反思（90% 为正面）以及讨论政治和社会议题（40% 为正面）。[日本的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-aruwcyvt)很看重这样一点：当自己对一篇新闻报道发表带有偏见的看法时，AI 会敦促他们停下来想一想；但他们也觉得，当话题涉及政治正确时，AI 还没有试图理解自己的意思，就直接反驳。
+我们还考察了情感支持和陪伴这一大类，其中包括用 AI 进行自我反思（90% 为正面）以及讨论政治和社会议题（40% 为正面）。[日本的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-aruwcyvt)很看重这样一点：当他们对一篇新闻报道发表带有偏见的看法时，AI 会敦促他们停下来想一想；但他们也觉得，当话题涉及政治正确时，AI 会在没有试图理解他们意思的情况下反驳他们。
 
 <strong>按使用者划分。</strong>谁在使用 AI 也很重要。相比看待他人使用 AI，受访者对自己使用 AI 的评价往往更正面。我们听到的关于 AI 改善某人生活的事例，几乎全都是亲身经历。但当人们讲述 AI 让事情变得更糟的经历时，24% 的事例是关于别人，或关于 AI 整体的，这一比例是 AI 让事情变得更好的事例中同类占比的六倍。[^3] [巴西的一位医生](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-9pbt8wto)说：
 
@@ -170,11 +170,11 @@ hideEditPost: true
 >
 > 译自西班牙语｜阿根廷　[阅读访谈](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#transcript-r1-fd2ag68y-worse-22)
 
-有些人提到，AI 已经给他们的人际关系带来了压力。[美国的一位平面设计师](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-kcjpxctb)的朋友大多是艺术家或支持艺术家的人，因为这位设计师与 AI 聊天机器人进行角色扮演而加以指责。对方回忆，朋友们说：「你用的正是那个让你失去自由职业工作的东西。」
+有些人提到，AI 已经给他们的人际关系带来了压力。[美国的一位平面设计师](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-kcjpxctb)的朋友大多是艺术家或为艺术家提供支持的人，他们因为这位设计师与 AI 聊天机器人进行角色扮演而指责这位设计师。他们回忆朋友们说：「你用的正是那个让你失去自由职业工作的东西。」
 
 对另一些人来说，AI 减轻了人际关系中的压力，或在别人无法给予安慰时提供了慰藉。[日本的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-rbnrbgb0)说，在双方都处境艰难时，向伴侣寻求安慰常常引发争吵。这位受访者现在把更沉重的情绪交给 AI，并说这一改变似乎也帮到了伴侣。
 
-<strong>艺术。</strong>希望保护艺术的人认为，艺术需要人类经验，也源于人类经验。[一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-hqrvdsvv)说，表演者应该稍微跑一点调，稍微乱一点节奏，因为「艺术之所以成为艺术，正因为它是人的」。另一些人担心艺术和文化，担心一切都会开始变得千篇一律。对有些人来说，这种担忧是经济上的，担心艺术家将无法再以此谋生。[波兰的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-8ixm5k6l)一生都在学习成为插画师，把 AI 描述为一种用自己偶像的作品训练出来、却反过来让插画师失去客户的东西。少数人说，表面上看，AI 让艺术变得更「容易获得」，但 AI 艺术缺少必要的人性：
+<strong>艺术。</strong>希望保护艺术的人认为，艺术需要人类经验，也源于人类经验。[一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-hqrvdsvv)说，表演者应该稍微跑一点调，稍微乱一点节奏，因为「艺术之所以成为艺术，正因为它是人的」。另一些人担心艺术和文化，担心一切都会开始变得千篇一律。对有些人来说，这种担忧是经济上的，担心艺术家将无法再以此谋生。[波兰的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-8ixm5k6l)一生都在学习成为插画师，他们把 AI 描述为一种用自己偶像的作品训练出来、却让插画师失去客户的东西。少数人说，表面上看，AI 让艺术变得更「容易获得」，但 AI 艺术缺少必要的人性：
 
 > ……当然，我同意 AI 让事情变得更容易获得，但我不认为 AI 创造的任何东西能像源于人类奋斗的作品那样美。所以我认为 AI 不应该完全取代人类的创造力。
 >
@@ -190,7 +190,7 @@ hideEditPost: true
 
 <em>图 10。在 215,038 位提到过度依赖 AI 的人中，各组所占的百分比。</em>
 
-日本和韩国的一些人描述了失去自己语言的感受。[日本的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-ib9kzfkg)的所有消息回复都由 AI 代写，对方说「真正的我最近没有出现在这个世界上」。[韩国的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-d0sm88qp)因为向 AI 询问该如何回应一则死讯而自责。[日本的另一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-7ql112mb)说：
+日本和韩国的一些人描述了失去自己话语的感受。[日本的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-ib9kzfkg)的所有消息回复都由 AI 代写，他们说「真正的我最近没有出现在这个世界上」。[韩国的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-d0sm88qp)因为向 AI 询问该如何回应一则死讯而自责。[日本的另一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-7ql112mb)说：
 
 > 我已经不再思考了。起初，我会多花一步，自己稍微想一想，列出要点后再交给 AI，但最近我连这点都不想了，直接就问。感觉就像小学生说「去问问妈妈吧」。
 >
@@ -208,7 +208,7 @@ hideEditPost: true
 
 <em>图 11。每个地区按其最常见的回答着色。列表显示最常见的回答，以占受访者的百分比表示。人们常常提到不止一件事，因此百分比之和不等于 100。</em>
 
-<strong>教育和学习。</strong>在教育方面，许多人的诉求存在直接冲突：有些人希望学生在没有 AI 帮助的情况下独立思考，另一些人则希望 AI 以更个性化的方式辅助教学。
+<strong>教育和学习。</strong>在教育方面，许多人的诉求存在直接冲突：有些人希望学生在没有 AI 帮助的情况下独立思考，另一些人则希望 AI 以更个性化的方式帮助教导学生。
 
 许多希望学生独立思考的人表示，AI 应当受到限制或被挡在学校之外。[喀麦隆的一位护士](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-bcc7lk41)建议让 AI 只在下午 5 点之后可用，这样大家白天都能自己思考。
 
@@ -256,9 +256,9 @@ hideEditPost: true
 >
 > 译自西班牙语｜墨西哥　[阅读访谈](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#transcript-r1-6fw1tl8m-change-22)
 
-还有人提到希望 AI 取代政治家来治理国家。[波兰的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-qtxx30tg)希望政治由无法被贿赂、并为全人类服务的软件来管理，就像 AI 订阅服务为付费用户服务一样。
+还有人提到希望 AI 取代政治家来治理国家。[波兰的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-qtxx30tg)希望政治由无法被贿赂、并为全人类服务的软件来管理，就像 AI 订阅为付费的人服务一样。
 
-<strong>科学与技术。</strong>除了我们问题中列举的例子，科学研究进展，尤其是医学研究，是人们对 AI 最常见的期望。希望 AI 推动科学发展的诉求在北美、大洋洲和欧洲最为常见。治愈癌症的诉求尤其频繁，癌症被提及的次数超过任何其他疾病。另一些人希望 AI 帮助攻克罕见病，因为治愈这些疾病的动力不足。[澳大利亚的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-36v5inhv)有位朋友从事「孤儿病」研究，即那些因过于罕见而难以靠治疗获利的疾病，这位受访者希望 AI 能提供帮助。还有人希望 AI 改变科学研究的方式。[台湾的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-pp2oi43f)希望 AI 操作实验室仪器，因为出生率下降导致实验室人手减少。对[美国的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-nl43uui2)来说，期望很简单：
+<strong>科学与技术。</strong>除了我们问题中列举的例子，科学研究进展，尤其是医学研究，是人们对 AI 最常见的期望。希望 AI 推动科学发展的诉求在北美、大洋洲和欧洲最为常见。治愈癌症的诉求尤其频繁，癌症被提及的次数超过任何其他疾病。另一些人希望 AI 帮助攻克罕见病，因为治愈这些疾病的动力较少。[澳大利亚的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-36v5inhv)有位朋友从事「孤儿病」研究，即那些因过于罕见而难以靠治疗获利的疾病，这位受访者希望 AI 能提供帮助。还有人希望 AI 改变科学研究的方式。[台湾的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-pp2oi43f)希望 AI 操作实验室仪器，因为出生率下降导致实验室人手减少。对[美国的一位受访者](https://www.anthropic.com/institute/your-thoughts-on-ai/explore/#read=r1-nl43uui2)来说，期望很简单：
 
 > 我希望人们少一些死亡和痛苦。我希望学到更多。有太多东西是我想知道的。
 >
