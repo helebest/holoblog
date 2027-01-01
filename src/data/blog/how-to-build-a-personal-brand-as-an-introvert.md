@@ -347,7 +347,10 @@ hideEditPost: true
 我最喜欢用的一个简单提示词是这样的：
 
 ```text
-I want you to break down why this post worked. The psychological tactics, the macro and micro structure, and the attention mechanics. Act like you’re teaching me how to write good posts as a guide.
+I want you to break down why this post worked.
+The psychological tactics, the macro and micro structure,
+and the attention mechanics.
+Act like you’re teaching me how to write good posts as a guide.
 ```
 
 ```caption
